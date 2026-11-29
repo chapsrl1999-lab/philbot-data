@@ -4063,3 +4063,16 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - **Hyperliquid officiel** : Statuspage « All Systems Operational », L1/API opérationnels, aucun incident le 29 novembre; maintenance du 28 novembre terminée, aucune fenêtre future affichée dans les 24 h.
 - **Référentiel** : #63, #64 et #65 toujours ouvertes; #77 fermée. Aucune réparation automatique supposée.
 - **Décision** : alerte indépendante publiée pour la hausse des 499 CONTINUATION et l'absence de preuve native de livraison Telegram de l'avis Swing UNI. Action immédiate : diagnostiquer hors garde la saturation/latence simultanée du lot 12:00 et confirmer le statut du batch sans rejouer les signaux; vérifier le `message_id` natif de l'avis Swing. Les cinq positions B&C restent une priorité de réconciliation native BloFin, mais ne constituent pas une nouvelle alerte à ce passage.
+
+
+## Garde indépendante — 2026-11-29 12 h 39 min 06 s America/Toronto (2026-11-29T17:39:06.747Z) — contrôle court post-alerte
+
+- Lecture seule stricte; aucune mutation LIVE, aucun ordre, stop, replay, variable, déploiement ou plafond modifié.
+- À 12:38:04 HNE, Health est inchangé : CRITICAL, 5/5 sources, 50/55 positions suivies, 21/21 conformité contrat, RAFALE3 4/4, Triple 29/29 avec 2 protections selon contrat, Swing 17/17, RECENT40 0; les cinq B&C AERO/BTC/ENA/ETH/SUI restent `POSITION_UNTRACKED` sans nouvelle position ni aggravation de protection observée.
+- Guardian conserve exactement 7 incidents actifs : R20 `EXECUTION_NOT_READY`, cinq `POSITION_UNTRACKED`, et `EXTRA_SOURCE_UNHEALTHY`. **R20 BOT BLOQUÉ / TRADING IMPOSSIBLE**, état connu.
+- CONTINUATION : aucun nouveau lot depuis 12:00 HNE. Les 4×499 de 12:00 restent la dernière aggravation déjà notifiée; aucun nouveau 499 dans la fenêtre post-alerte. Les requêtes GET de supervision répondent 200, sans prouver la complétude du batch. Strict 78/78 NON VÉRIFIÉ, aucun replay.
+- Telegram : rappels ETH/BTC encore `TG-CACHÉ`, `accepted=true deliveryVerified=false receipt=none`; défaut déjà couvert par l'alerte précédente, aucune nouvelle preuve de livraison native. Pas de nouvel avis d'entrée dans cette fenêtre.
+- B&C : cycles 12:25, 12:30 et 12:35 HNE réguliers, `regimeReady=true`, `missing=0`, `real.positions=0`, sans erreur. R20 : 34×200 sur `/monitor`, 17×200 sur `/guardian`, sans preuve de readiness native.
+- RECENT40 inchangé : 178×409 / 0×2xx sur 1 h; 4 271×409 / 0×2xx sur 24 h. Aucun trade manqué déduit.
+- Aucun nouveau déploiement dans les quatre projets; aucun nouveau FAILED/CRASHED. Gmail : aucun nouveau mail Railway. Hyperliquid officiel : tous systèmes opérationnels, aucun incident le 29 novembre, aucune maintenance future affichée.
+- Décision : aucune nouvelle panne ni aggravation après l'alerte de 12:21 HNE. Aucune notification répétitive envoyée.
