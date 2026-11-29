@@ -4032,3 +4032,19 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - **Hyperliquid officiel** : [Statuspage](https://hyperliquid.statuspage.io/) affiche tous les systèmes, L1 et API opérationnels, aucun incident le 29 novembre. La maintenance réseau du 28 novembre 03:00–03:20 HNE est marquée terminée; aucune fenêtre future affichée dans les 24 h.
 - **Référentiel** : #63, #64 et #65 ouvertes; #77 fermée. 
 - **Décision** : alerte indépendante urgente publiée pour l'aggravation SUI et l'absence de preuve de livraison Telegram. Action immédiate recommandée : lecture native BloFin individuelle et attribution MANUEL/B&C des cinq positions, sans modifier d'ordre; vérifier en priorité que chaque protection correspond exactement à la position (OID, sens, quantité, trigger, reduceOnly). Aucune mutation LIVE effectuée.
+
+
+## Garde indépendante — 2026-11-29 10 h 42 min 35 s America/Toronto (2026-11-29T15:42:35.862Z) — contrôle différentiel
+
+- **Mode** : lecture seule stricte. Aucun ordre, stop, variable, service, déploiement, risque, replay, verrou ni plafond modifié.
+- **Visibilité Railway** : les identifiants d'environnement et de service ont été régénérés par Railway; l'inventaire frais des quatre projectId a permis de rétablir les lectures. Cette rotation d'identifiants n'est pas une panne de bots.
+- **Health / Guardian** : à 10:41:07 HNE, état inchangé depuis l'alerte de 10:18 : Health CRITICAL, 5/5 sources, 48/53 positions suivies, cinq `POSITION_UNTRACKED` B&C/BLOFIN_R1 (AERO, BTC, ENA, ETH, SUI), aucune nouvelle position. Guardian à 10:41:08 HNE conserve 7 incidents actifs : R20 `EXECUTION_NOT_READY`, les cinq positions non suivies, et `EXTRA_SOURCE_UNHEALTHY`. R20 reste **BOT BLOQUÉ / TRADING IMPOSSIBLE**.
+- **Protections** : les cinq positions gardent des triggers SL/TP visibles mais toujours `size=0`, `reduceOnly=null`, `orderId=null`; intégrité native individuelle non certifiée, sans conclure à des stops absents. RAFALE3 reste 4/4 suivies-protégées; Triple 28/28 avec 1 protection selon contrat; Swing 16/16; RECENT40 0.
+- **B&C** : cycles 10:20, 10:25, 10:30, 10:35 et 10:40 HNE réguliers, `regimeReady=true`, `missing=0`, `real.positions=0`, aucune erreur. L'écart entre moteur et cinq positions natives non attribuées persiste; ownership MANUEL/B&C non prouvé.
+- **Telegram** : rappel AERO à 10:41:07 HNE encore `TG-CACHÉ`, `accepted=true`, `deliveryVerified=false`, `receipt=none`; aucun `message_id` natif. Défaut déjà alerté à 10:18, sans nouvelle aggravation.
+- **RECENT40** : 1 h = 178 POST `/candles` en 409 et 0 accepté; 24 h = 4 271 en 409 et 0 accepté. Checkpoint inchangé : 63/63 reçus, `lastBatchComplete=false`, `lastProcessedAt=1795168800000`. Panne active connue #63/#64, aucun nombre de trades manqués déduit.
+- **CONTINUATION** : aucun nouveau lot horaire depuis 10:00 HNE; strict 78/78 reste NON VÉRIFIÉ, aucun replay.
+- **Déploiements / disponibilité** : aucun nouveau déploiement après 10:18 HNE dans les quatre projets; aucun nouveau FAILED/CRASHED. R20 répond 48×200 sur `/monitor` et 24×200 sur `/guardian` dans la fenêtre, sans que ces HTTP200 prouvent readiness ou protections natives.
+- **Gmail / coûts** : aucun nouveau courriel Railway d'arrêt, limite, ressources ou failure. Dernier usage confirmé reste 50,05 USD du 23 novembre; hard cap courant non vérifié.
+- **Hyperliquid officiel** : Statuspage « All Systems Operational », L1 et API opérationnels, aucun incident le 29 novembre; maintenance du 28 novembre terminée, aucune fenêtre future affichée dans les 24 h.
+- **Décision** : aucune nouvelle panne ni aggravation significative depuis l'alerte de 10:18 HNE. Aucune notification répétitive envoyée. La lecture native BloFin et l'attribution des cinq positions demeurent l'action de maintenance prioritaire, hors de cette garde en lecture seule.
