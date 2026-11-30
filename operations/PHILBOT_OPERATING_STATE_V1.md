@@ -4420,3 +4420,16 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - Facturation: aucun nouveau mail Railway depuis l'avis du 30 nov. 03:48 HNE, usage 60,02 USD / limite 80 USD (75,0 %), cycle au 4 déc.; aucun hard stop actuel observé.
 - Hyperliquid officiel à ce passage: tous systèmes opérationnels, aucun incident le 30 nov. et aucune maintenance future visible dans les 24 h.
 - Action immédiate recommandée (hors garde, sans mutation automatique): restaurer/inspecter l'adapter de lecture RAFALE2_SWING, puis comparer nativement les 19 positions et leurs stops avant toute conclusion opérationnelle. Aucun ordre, replay, rollback, changement de risque ou désactivation de protection effectué.
+
+
+## Garde indépendante — 2026-11-30 16:33 America/Toronto
+
+- Contrôle différentiel strictement en lecture seule depuis l'alerte de 16:03. Aucun ordre, stop, replay, variable, service, déploiement, verrou ou plafond modifié.
+- **RAFALE2_SWING / BloFin : incident déjà alerté, toujours actif sans changement significatif.** À 16:33:47 HNE, Health reste `ok=false positions=0 tracked=0 protected=0 incidents={"SOURCE_UNAVAILABLE":1}`; couverture globale 4/5 sources et 42/46 positions. Guardian conserve le WARNING. Les 19 positions auparavant visibles restent non réconciliées; aucune fermeture ni absence de stop n'est déduite.
+- Railway reste accessible: services prioritaires des quatre projets LIVE, derniers déploiements SUCCESS, aucun patch staged. `philbot-rafale2-blofin` répond encore en HTTP200; la perte de couverture demeure métier, non une coupure générale Railway.
+- **CONTINUATION** : lot de 16 h désormais vérifié absent après la borne +5 min; 31 GET `/blofin/diag-positions` HTTP200 et zéro POST `/continuation/webhook` entre 16:03 et 16:33. Panne active connue, **BOT BLOQUÉ / TRADING IMPOSSIBLE**; pas de répétition avant le prochain bilan six-heures sauf aggravation.
+- RAFALE3 16:30: 17/17, zéro signal, zéro erreur, moteur `ouverts=11`; Health natif 9/9 suivi/protégé. B&C cycles 16:05–16:30 complets, `missing=0`, `regimeReady=true`, aucune erreur compte; quatre positions B&C restent untracked. Triple 16:09: 12 pièces, aucune entrée/sortie dans le cycle, deux actifs ignorés pour flux BloFin absent.
+- RECENT40: zéro POST `/candles` sur 1 h et 24 h; checkpoint Health inchangé `lastBatchComplete=false`, 63/63 reçus. Incident connu #63/#64, aucun trade manqué déduit.
+- Telegram: rappels B&C ENA/SUI/ETH à 16:10, 16:17 et 16:23 filtrés, `deliveryVerified=false`, `receipt=none`, sans `message_id`; défaut déjà alerté, non résolu. Le résumé global `telegram=VERIFIED` ne certifie pas ces rappels.
+- Aucun nouveau mail Railway: dernier avis 60,02/80 USD, sans hard stop confirmé. Hyperliquid officiel reste tous systèmes opérationnels, aucun incident le 30 nov. ni maintenance future visible sous 24 h.
+- Décision: aucun nouveau défaut distinct ni aggravation depuis 16:03; aucune nouvelle notification utilisateur. Surveillance horaire complémentaire seulement.
