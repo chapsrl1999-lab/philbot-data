@@ -4448,3 +4448,20 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - Telegram Health: rappels B&C encore filtrés, `accepted=true deliveryVerified=false receipt=none`, sans `message_id`; défaut déjà alerté, non résolu. Le résumé `telegram=VERIFIED` ne certifie pas ces rappels.
 - Railway/Gmail/marché: quatre projets accessibles, services prioritaires LIVE, derniers déploiements SUCCESS, aucun patch staged. Aucun nouveau mail après 60,02/80 USD; aucun hard stop confirmé. Hyperliquid officiel: tous systèmes opérationnels, aucun incident le 30 nov. ni maintenance future visible sous 24 h.
 - Publication: bilan de panne active CONTINUATION émis conformément à la cadence six-heures; l'action prioritaire reste la restauration contrôlée d'un lot complet, sans replay ni désactivation de protections.
+
+
+## Garde indépendante — 2026-11-30 18:48 America/Toronto
+
+- Mode : contrôle externe strictement en lecture seule; aucun ordre, replay, changement de risque, service, protection ou variable.
+- NOUVEL INCIDENT CRITIQUE LIVE — RAFALE2_SWING / BLOFIN / ZEC :
+  - première preuve Health à 18:25:53 EST : `EXIT_FAILURE`, motif `AA_FLIP`, `CLOSE_EXPECTED_BUT_STILL_OPEN`; la position ZEC SHORT, propriétaire `RAFALE2-SWING-ZEC-60-SHORT`, reste présente.
+  - à 18:26:53 EST, la source Swing redevient lisible (5/5 sources) mais expose `CLOSE_EXPECTED_BUT_STILL_OPEN=2`, `CLOSE_UNCONFIRMED=2`, `EXECUTION_FAILED=1`; Guardian confirme à 18:26:08 EST.
+  - persistance confirmée à 18:47:51 EST : Health `CRITICAL`, 61/65 positions, 19/19 Swing suivies/protégées selon le contrat interne, ZEC toujours propriétaire; aucune preuve individuelle de stop natif ZEC, taille ou prix d'entrée n'est fournie par ces journaux. Ne pas assimiler `protected=19` à une certification de stops natifs.
+  - le service `philbot-rafale2-blofin` reste LIVE, déploiement `SUCCESS`, `/health` HTTP 200 : ce n'est pas une coupure Railway, mais une sortie métier échouée et non confirmée.
+  - notification : deux tentatives Health `accepted=true` mais `deliveryVerified=false`, `receipt=none`; aucun `message_id` Telegram natif pour cette alerte. Défaut de livraison non résolu.
+- Déploiement Health récent : commit installé `080faad00009ae1f05a0b3e053f9cab16cf788dc`, déploiement `b2d25043-763d-4abc-baa7-3f2810cfa14f` créé à 18:44:32 EST, SUCCESS; après redémarrage, l'incident ZEC persiste (preuve 18:45:11 puis 18:47:51), donc aucun statut « réparé ».
+- CONTINUATION : entre 18:18 et 18:47 EST, seulement des GET `/blofin/diag-positions` HTTP 200, aucun POST `/continuation/webhook`; blocage déjà rapporté à 18:18, pas de répétition séparée.
+- RECENT40 : POST `/candles` = 0 sur 1 h et 24 h; scan toujours incomplet 63/63, `lastBatchComplete=false`.
+- FinOps Gmail : aucun nouvel avis Railway depuis le courriel du 30 novembre 03:48 EST (60,02 USD / limite 80 USD, >75 %, cycle finissant le 4 décembre); aucun nouveau hard stop confirmé.
+- Hyperliquid officiel : « All Systems Operational », aucun incident le 30 novembre et aucune maintenance future affichée dans les 24 h au moment du contrôle.
+- Décision : alerte urgente ChatGPT requise immédiatement pour la sortie ZEC échouée et l'absence de preuve de livraison Telegram. Action humaine immédiate recommandée : vérifier nativement sur BloFin que la position ZEC est encore ouverte, son exposition exacte et toute protection native; traiter la cause de l'échec de clôture sans replay de signal périmé ni désactivation de protection.
