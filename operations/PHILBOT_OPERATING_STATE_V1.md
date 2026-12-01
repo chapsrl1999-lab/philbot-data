@@ -1865,3 +1865,13 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - **Gmail / coûts :** aucun nouveau courriel Railway depuis les avis du 30 novembre. Dernier montant confirmé : 60,02/80 USD (>75 %), cycle au 4 décembre; aucun hard stop actuel, arrêt de déploiements ou nouvelle limite n'est confirmé.
 - **Marché :** [Hyperliquid Status](https://hyperliquid.statuspage.io/) affiche All Systems Operational, L1/API opérationnels, aucun incident le 1er décembre et aucune maintenance annoncée dans les 24 h.
 - **Décision :** aucune nouvelle panne réelle ni aggravation significative confirmée. Pas d'alerte répétée; les incidents actifs et l'escalade consignés à 13:45 restent applicables.
+
+
+## Garde indépendante — 2026-12-01 16:30 America/Toronto — contrôle rapproché
+
+- Nouveau relevé strictement en lecture seule sept minutes après celui de 16:23; aucune mutation et aucune alerte répétée.
+- Railway inchangé : zesty-learning conserve seulement l'auxiliaire connu `philbot-personal-snapshots` offline, 0 failure récente; DP60 4/4 services ONLINE, R20 et RECENT40 ONLINE côté infrastructure. Aucun nouveau mail Railway ni nouvel avis de coût/hard stop.
+- RAFALE3 reste LIVE avec 19 états locaux, 0 pending, risque 23,21 %, sans erreur fraîche; le différentiel natif reste NON RÉCONCILIÉ. Bande/Cycle reste LIVE sans position/ordre local ni `unprotected`; Duo synchronisé à 16:30:12 EST, source directe, `lastError=null`.
+- Health à 16:30:36 EST conserve R20 `EXECUTION_NOT_READY` / `R20_AGENT_NOT_VERIFIED`, DRAIN_ONLY, `controlDataUsable=false` : **R20 BOT BLOQUÉ / TRADING IMPOSSIBLE pour les nouvelles entrées.** Telegram reste sans reçu natif. RECENT40 reste DISABLED/BLOCKED avec checkpoint figé et conflit DYDX 15m : **BOT BLOQUÉ / TRADING IMPOSSIBLE**.
+- Journaux structurés et métriques HTTP détaillées toujours indisponibles par le connecteur; surveillance indépendante partiellement indisponible, sans en déduire une panne. Hyperliquid officiel demeure All Systems Operational, aucun incident le 1er décembre et aucune maintenance annoncée.
+- **Décision :** aucune nouvelle panne ni aggravation confirmée depuis 16:23; pas de notification.
