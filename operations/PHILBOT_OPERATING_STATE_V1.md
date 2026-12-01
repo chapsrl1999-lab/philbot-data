@@ -4564,3 +4564,15 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - Telegram: rappels B&C seulement `TG-CACHÉ`, pas de nouveau `message_id`; aucun nouveau défaut de relais prouvé.
 - Gmail Railway inchangé; aucun nouveau hard stop ou avis de coût. Hyperliquid officiel All Systems Operational, aucune maintenance future affichée dans les 24 h.
 - Décision: aucun nouveau défaut ni changement significatif; aucune alerte publiée.
+
+
+## Garde indépendante — 2026-12-01 03:14 America/Toronto
+
+- Contrôle différentiel strictement lecture seule depuis 02:20 EST.
+- Railway inchangé: aucun échec récent; zesty-learning conserve uniquement l'auxiliaire `philbot-personal-snapshots` hors ligne déjà connu; DP60, R20 et RECENT40 sont Online au niveau plateforme.
+- RAFALE3: nouveau signal UNI LONG 30m à 02:31:02 EST, entrée remplie à 02:31:02.854 et stop natif posé à 02:31:04.932, soit environ 2,1 s après le remplissage. Health observe ensuite 11/11 positions suivies et protégées; aucun `UNEXPECTED_PENDING_ORDERS`, aucun échec d'exécution. Notification Telegram du trade non recherchée séparément dans ce passage; ne pas inférer sa livraison du seul `telegram=VERIFIED` global.
+- Health 03:13:58 EST: CRITICAL, 5/5 sources, 61/65 positions suivies, conformité 29/29, `nativeSL=15/11`, 0 échec d'exécution, 0 pipeline figé. Swing 18/18, Triple 32/32, quatre B&C SUI/ENA/AERO/ETH toujours non suivies.
+- Guardian inchangé: R20_HL `EXECUTION_NOT_READY` (**BOT BLOQUÉ / TRADING IMPOSSIBLE**), quatre B&C `POSITION_UNTRACKED`, warning R20 et contrôle retrait HTTP 401.
+- CONTINUATION: uniquement GET diagnostics HTTP 200, aucun POST webhook. RECENT40: 0 POST `/candles` sur 1 h et 24 h, scan incomplet 63/63 et checkpoint inchangé.
+- Gmail Railway inchangé; aucun nouveau hard stop ou avis de coût. Hyperliquid officiel All Systems Operational, aucune maintenance future affichée dans les 24 h.
+- Décision: la nouvelle position RAFALE3 est couverte selon les preuves Health et moteur; aucun nouveau défaut justifiant une alerte.
