@@ -4538,3 +4538,15 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - Hyperliquid officiel: All Systems Operational, API et L1 opérationnels, aucun incident le 1er décembre et aucune maintenance future affichée dans les 24 h.
 - Escalade maintenance exploitable: reprendre via #64 pour R20 et les quatre B&C non suivies, puis #63 pour RECENT40 et l'absence de POST; vérifier nativement stops/positions avant toute conclusion. Aucune réparation automatique supposée, aucun changement live effectué.
 - Décision: bilan six heures publié; aucune nouvelle panne urgente distincte ni exposition sans stop confirmée dans cette fenêtre.
+
+
+## Garde indépendante — 2026-12-01 00:53 America/Toronto
+
+- Contrôle différentiel strictement lecture seule depuis le bilan six heures de 00:23 EST.
+- Aucun changement Railway: zesty-learning 21 services avec seulement l'auxiliaire `philbot-personal-snapshots` hors ligne déjà connu; DP60 4/4 sans incident; R20 et RECENT40 Online; 0 échec récent.
+- Health 00:52:55 EST inchangé: CRITICAL, 5/5 sources, 60/64 positions suivies, conformité 28/28, `nativeSL=14/10`, 0 échec d'exécution, 0 pipeline figé. RAFALE3 10/10 protégées, Swing 18/18, Triple 32/32 suivies; les quatre B&C SUI/ENA/AERO/ETH restent `POSITION_UNTRACKED`.
+- Guardian inchangé: R20_HL `EXECUTION_NOT_READY` (**BOT BLOQUÉ / TRADING IMPOSSIBLE**), quatre B&C non suivies et warning R20; le contrôle secondaire retrait reste HTTP 401.
+- CONTINUATION: 31 GET diagnostics HTTP 200, aucun POST webhook. RECENT40: 0 POST `/candles` sur 1 h et 24 h, scan toujours incomplet 63/63. Aucun nouveau décompte de trades manqués.
+- Telegram: nouveau rappel B&C AERO seulement `TG-CACHÉ`, sans `message_id`; pas de preuve de livraison, comportement connu. Aucune nouvelle panne de relais démontrée.
+- Gmail Railway inchangé; aucun nouveau hard stop ou avis de coût. Hyperliquid officiel demeure All Systems Operational sans maintenance future affichée dans les 24 h.
+- Décision: aucun nouveau défaut ni changement significatif depuis le bilan précédent; aucune alerte publiée.
