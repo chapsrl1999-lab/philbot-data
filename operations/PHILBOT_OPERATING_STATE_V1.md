@@ -4499,3 +4499,12 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - Gmail Railway : aucun nouveau courriel depuis l'alerte du 30 novembre 03:48 EST (60,02 USD / limite 80 USD).
 - Hyperliquid officiel : All Systems Operational, aucun incident le 1er décembre et aucune maintenance future affichée dans les 24 h.
 - Décision : aucun nouveau défaut ou changement significatif; ne pas publier d'alerte.
+
+
+## Garde indépendante — 2026-11-30 21:32 America/Toronto
+
+- Contrôle différentiel court, strictement lecture seule.
+- Aucun changement depuis 21:23 EST : Health 5/5 sources, 59/63 positions, 27/27 conformité, 0 échec d'exécution et 0 pipeline figé; Guardian conserve uniquement R20_HL `EXECUTION_NOT_READY` et les quatre `POSITION_UNTRACKED` B&C déjà connus.
+- CONTINUATION : 9 GET diagnostics HTTP 200, aucun POST webhook. RECENT40 : 0 POST `/candles` sur 1 h.
+- Gmail Railway inchangé; Hyperliquid officiel toujours All Systems Operational, aucune maintenance future affichée.
+- Aucun nouveau défaut; aucune alerte publiée.
