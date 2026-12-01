@@ -4521,3 +4521,20 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - Hyperliquid officiel: All Systems Operational, API et L1 opérationnels, aucun incident le 30 novembre/1er décembre et aucune maintenance future affichée dans les 24 h.
 - HWR/OUTSIDER restent `cronReady` sans preuve runtime fraîche dans ce passage; disponibilité métier fraîche NON VÉRIFIÉE, sans assimiler ce manque de preuve à une panne.
 - Décision: aucun nouveau défaut réel persistant ni exposition sans stop confirmée; aucune alerte utilisateur publiée.
+
+
+## Garde indépendante — 2026-12-01 00:23 America/Toronto — bilan six heures
+
+- Contrôle strictement lecture seule; Railway, Health/Guardian, journaux d'exécution, métriques HTTP RECENT40, Gmail Railway et statut officiel Hyperliquid vérifiés.
+- Railway: zesty-learning 21 services, uniquement `philbot-personal-snapshots` auxiliaire hors ligne déjà connu, 0 échec récent; DP60 4/4 sans incident; R20 et RECENT40 Online. Aucun déploiement LIVE en échec ni travail de déploiement en cours.
+- Health 00:21:54 EST: CRITICAL, 5/5 sources, 60/64 positions suivies, conformité contrat 28/28, `nativeSL=14/10`, 0 échec d'exécution, 0 pipeline figé. RAFALE3 10/10 protégées; RAFALE2_SWING 18/18; TRIPLE 32/32 suivies avec 2 protections contractuelles; B&C 4 positions SUI/ENA/AERO/ETH toujours non suivies.
+- Guardian 00:18:15 EST: 6 incidents actifs, 5 critiques + 1 warning: R20_HL `EXECUTION_NOT_READY`, quatre B&C `POSITION_UNTRACKED`, et `EXTRA_SOURCE_UNHEALTHY` R20. **BOT BLOQUÉ / TRADING IMPOSSIBLE pour R20_HL.** Vérification Control de retrait continue de répondre HTTP 401; la source principale Guardian reste `source=ok`.
+- RAFALE3: scans 30m 23:30 et 00:00 et scan 1h 00:00 terminés sans erreur (`traites=17/31`, `erreurs=0`, aucun signal nouveau). L'incident pending transitoire précédent n'a pas récidivé; couverture Health reste 10/10.
+- CONTINUATION: 55 GET `/blofin/diag-positions` HTTP 200 entre 23:28 et 00:22 EST, toujours aucun POST `/continuation/webhook`; blocage métier non résolu, sans preuve de lot 78/78 ni de fréquence 499 exploitable.
+- RECENT40: POST `/candles` = 0 sur 1 h et 24 h; `lastBatchComplete=false`, 63/63 contextes reçus, checkpoint `lastProcessedAt` toujours figé. Incident actif connu #63, aucun nombre de trades manqués déduit.
+- HWR/OUTSIDER: services `cronReady`, aucun log runtime frais dans l'intervalle; disponibilité métier fraîche NON VÉRIFIÉE. Aucun échec exécuteur >5 min n'est démontré par ces données.
+- Telegram: Health affiche `telegram=VERIFIED` grâce aux reçus natifs disponibles, mais les rappels B&C `TG-CACHÉ` n'ont pas de nouveau `message_id`; ne pas les considérer livrés. Aucun nouveau défaut de relais confirmé dans la fenêtre.
+- Gmail: aucun nouveau mail Railway après le build Health échoué du 30 novembre 18:42 EST déjà réconcilié; aucune nouvelle alerte coût/hard stop. Dernier seuil connu: 60,02 USD sur 80 USD, cycle finissant le 4 décembre; cap courant non vérifié par relevé de facturation direct.
+- Hyperliquid officiel: All Systems Operational, API et L1 opérationnels, aucun incident le 1er décembre et aucune maintenance future affichée dans les 24 h.
+- Escalade maintenance exploitable: reprendre via #64 pour R20 et les quatre B&C non suivies, puis #63 pour RECENT40 et l'absence de POST; vérifier nativement stops/positions avant toute conclusion. Aucune réparation automatique supposée, aucun changement live effectué.
+- Décision: bilan six heures publié; aucune nouvelle panne urgente distincte ni exposition sans stop confirmée dans cette fenêtre.
