@@ -4484,3 +4484,18 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - Gmail Railway : aucun nouveau courriel après l'alerte du 30 novembre 03:48 EST (60,02 USD / limite 80 USD).
 - Hyperliquid officiel : All Systems Operational, aucun incident le 1er décembre et aucune maintenance future affichée dans les 24 h.
 - Décision : aucune nouvelle panne ou aggravation; ne pas publier d'alerte. La résolution ZEC est conservée comme preuve de reprise.
+
+
+## Garde indépendante — 2026-11-30 21:23 America/Toronto
+
+- Mode strictement lecture seule; aucun ordre, replay, changement de risque, service, protection ou variable.
+- Railway : zesty-learning, DP60, R20 et Recent40 accessibles. Services prioritaires observés ONLINE/SUCCESS; aucun nouvel échec de déploiement dans les deux dernières heures. `philbot-personal-snapshots` reste OFFLINE avec notification critique, service auxiliaire déjà observé et non assimilé sans preuve à une panne des bots LIVE.
+- Health/Guardian : état métier stable par rapport au contrôle précédent. Health à 21:10 EST : 5/5 sources, 59 positions natives / 63 attendues, conformité 27/27, aucune exécution échouée ni pipeline figé; RAFALE3 9/9 suivies/protégées, Swing 18/18 conformes, Triple 32 positions dont 2 protections contractuelles. Les quatre positions BANDE_CYCLE_BLOFIN (SUI, ENA, AERO, ETH) demeurent `POSITION_UNTRACKED`; Guardian conserve aussi R20_HL `EXECUTION_NOT_READY`. **BOT BLOQUÉ / TRADING IMPOSSIBLE pour R20_HL**, incident déjà connu, sans aggravation nouvelle.
+- ZEC Swing : aucune récidive après la clôture confirmée au contrôle précédent.
+- Telegram : liste mensuelle Swing livrée avec `message_id=20971`; clôtures STOP Triple ADA et TRUMP livrées avec `message_id=20972` et `20973`. Les rappels techniques des positions B&C non suivies restent filtrés sans reçu natif, comportement déjà connu.
+- CONTINUATION : 103 GET `/blofin/diag-positions` HTTP 200 entre 19:39 et 21:22 EST, aucun POST `/continuation/webhook`; panne active déjà signalée, sans preuve nouvelle justifiant une alerte répétée avant le prochain bilan six heures.
+- RECENT40 : POST `/candles` = 0 sur 1 h et 24 h; scan toujours incomplet `lastBatchComplete=false`, 63/63, incident connu.
+- HWR et OUTSIDER : services cron `cronReady`, aucune nouvelle sortie runtime dans l'intervalle; disponibilité métier fraîche non prouvée, donc NON VÉRIFIÉE, sans transformer ce silence en panne nouvelle.
+- Gmail Railway : aucun nouveau courriel depuis l'alerte du 30 novembre 03:48 EST (60,02 USD / limite 80 USD).
+- Hyperliquid officiel : All Systems Operational, aucun incident le 1er décembre et aucune maintenance future affichée dans les 24 h.
+- Décision : aucun nouveau défaut ou changement significatif; ne pas publier d'alerte.
