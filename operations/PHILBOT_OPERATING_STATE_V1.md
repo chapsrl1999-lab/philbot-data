@@ -4589,3 +4589,13 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - CONTINUATION: uniquement GET diagnostics HTTP 200, aucun POST webhook. RECENT40: 0 POST `/candles` sur 1 h et 24 h, scan incomplet 63/63 et checkpoint inchangé.
 - Gmail Railway inchangé; aucun nouveau hard stop ou avis de coût. Hyperliquid officiel All Systems Operational, aucune maintenance future affichée dans les 24 h.
 - Décision: les deux sources ont récupéré en moins d'une minute et les protections sont restées cohérentes; aucune nouvelle panne persistante justifiant une alerte.
+## Garde indépendante — 2026-12-01 04:40 America/Toronto
+
+- Contrôle différentiel strictement en lecture seule depuis 04:08 EST.
+- Railway inchangé : aucun échec récent sur les quatre projets surveillés; seul `philbot-personal-snapshots`, auxiliaire déjà connu, reste hors ligne.
+- Health à 04:39:54 EST : sources 5/5, positions 61/65, conformité contractuelle 29/29, `nativeSL=15/11`, `noNativeSL=0`, `executionFailures=0`, `pipelineStalls=0`. RAFALE3 11/11, Swing 18/18, Triple 32/32; quatre positions BANDE_CYCLE_BLOFIN restent `POSITION_UNTRACKED`.
+- Guardian inchangé : R20 reste `EXECUTION_NOT_READY` — BOT BLOQUÉ / TRADING IMPOSSIBLE; quatre positions B&C non suivies; avertissement `EXTRA_SOURCE_UNHEALTHY` pour R20 et lectures secondaires Control HTTP 401.
+- Aucune récidive de `SOURCE_UNAVAILABLE` dans cette fenêtre.
+- CONTINUATION : uniquement des GET `/blofin/diag-positions` HTTP 200, aucun POST webhook observé. RECENT40 : 0 POST `/candles` sur 1 h et 24 h; lot toujours incomplet 63/63.
+- Gmail Railway inchangé : aucun nouvel avis de hard stop; dernier relevé 60,02 USD / 80 USD, cycle au 4 décembre. Hyperliquid officiel : tous systèmes opérationnels, aucune maintenance annoncée dans les 24 h.
+- Décision : aucune nouvelle panne ni aggravation significative confirmée; aucune alerte envoyée.
