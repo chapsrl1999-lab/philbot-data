@@ -4467,3 +4467,20 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - Décision : alerte urgente ChatGPT requise immédiatement pour la sortie ZEC échouée et l'absence de preuve de livraison Telegram. Action humaine immédiate recommandée : vérifier nativement sur BloFin que la position ZEC est encore ouverte, son exposition exacte et toute protection native; traiter la cause de l'échec de clôture sans replay de signal périmé ni désactivation de protection.
 
 - Complément inventaire Railway 18:49 EST : DP60 (4/4 services), R20 (1/1) et Recent40 (1/1) sont ONLINE sans échec dans l'heure; zesty-learning compte 21 services, Health est ONLINE mais a eu un déploiement FAILED à 18:41:36 EST (`82d14c01-ee4f-455f-810c-c1ebe558660d`) avant le SUCCESS 18:44:32. L'échec de déploiement n'est pas une coupure active, et le redéploiement réussi n'a pas résolu l'incident ZEC. Un service auxiliaire `philbot-personal-snapshots` est OFFLINE avec notification critique, non assimilé à une panne des bots LIVE prioritaires sans preuve métier supplémentaire.
+
+
+## Garde indépendante — 2026-11-30 19:39 America/Toronto
+
+- Mode strictement lecture seule; aucun ordre, replay, changement de risque, service, protection ou variable.
+- RÉSOLUTION OBSERVÉE ZEC / RAFALE2_SWING / BLOFIN :
+  - à 19:00:46 EST, ZEC SHORT était encore présent dans la liste des propriétaires Swing.
+  - à 19:01:16 EST, le relais Swing a publié la sortie SHORT ZEC, raison `AA_FLIP`, avec accusé Telegram natif `message_id=20970`.
+  - à 19:01:46 EST, Health a classé l'ancien `SORTIE BLOQUÉE` comme résolu après 35 minutes; les messages de résolution Health eux-mêmes ont été filtrés `TG-CACHÉ`, mais la notification de clôture métier Swing possède bien le reçu natif.
+  - à 19:02:04 EST, Guardian a retiré `CLOSE_EXPECTED_BUT_STILL_OPEN`, `CLOSE_UNCONFIRMED` et `EXECUTION_FAILED`; de 19:24 à 19:37 EST, plusieurs cycles Health successifs confirment Swing 18 positions, 18 suivies, 18 conformes au contrat et aucun incident d'exécution. Cela prouve la disparition de ZEC de la vue native observée, sans transformer les 18 protections contractuelles Swing en garantie de stops natifs.
+- État restant : Health est toujours CRITICAL uniquement pour les 4 positions BANDE_CYCLE_BLOFIN non attribuées (SUI, ENA, AERO, ETH) et Guardian conserve R20_HL `EXECUTION_NOT_READY`; incidents déjà connus, sans nouvelle aggravation.
+- CONTINUATION : aucun POST `/continuation/webhook` entre 18:49 et 19:37 EST; uniquement des GET `/blofin/diag-positions` HTTP 200. Blocage actif déjà signalé à 18:18, sans nouvelle preuve justifiant une alerte horaire répétée.
+- RECENT40 : POST `/candles` = 0 sur 1 h et 24 h; scan toujours `lastBatchComplete=false`, 63/63, incident connu.
+- Railway : DP60 4/4 services ONLINE; R20 et Recent40 ONLINE; zesty-learning prioritaire accessible. Aucun nouvel échec actif depuis le déploiement Health déjà consigné.
+- Gmail Railway : aucun nouveau courriel après l'alerte du 30 novembre 03:48 EST (60,02 USD / limite 80 USD).
+- Hyperliquid officiel : All Systems Operational, aucun incident le 1er décembre et aucune maintenance future affichée dans les 24 h.
+- Décision : aucune nouvelle panne ou aggravation; ne pas publier d'alerte. La résolution ZEC est conservée comme preuve de reprise.
