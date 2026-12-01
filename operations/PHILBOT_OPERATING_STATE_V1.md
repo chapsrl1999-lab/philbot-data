@@ -4672,3 +4672,19 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - **Gmail / coûts :** aucun nouveau courriel Railway; restent le build Health échoué du 30 novembre déjà récupéré et l'alerte 60,02/80 USD (>75 %), cycle au 4 décembre. Aucun hard stop actuel confirmé.
 - **Marché :** Hyperliquid officiel affiche All Systems Operational, L1/API opérationnels, aucun incident le 1er décembre et aucune maintenance future affichée.
 - **Décision :** aucune nouvelle panne ni aggravation confirmée. Pas de répétition de l'alerte RAFALE3; réconciliation native toujours prioritaire. Reprendre les journaux structurés au prochain passage dès que l'action du connecteur redevient disponible.
+
+
+## Garde indépendante — 2026-12-01 11:28 America/Toronto
+
+- Contrôle strictement en lecture seule depuis 10:23 EST. Aucun ordre, stop, replay, variable, déploiement, plafond, risque ou verrou modifié.
+- **Visibilité Railway encore partielle :** l'action de lecture des journaux structurés n'est toujours pas exposée par le connecteur. États d'environnement, déploiements et endpoints publics vérifiés; cette lacune est une surveillance indépendante partiellement indisponible, pas une panne de bots.
+- **RAFALE3 / Hyperliquid :** endpoint public à 11:26 EST : `ok=true`, mode LIVE, `halted=null`, `noNew=false`, 19 états ouverts, 0 pending, risque ouvert 23,21 %, dernières barres 30m/1h à 11:00 EST. Le compteur local augmente de 17 à 19 depuis 10:23. Aucun déploiement récent : commit live Railway toujours `de67e613ea23a9d2ad390e4436eaa5ff51f3add2` depuis le 26 novembre.
+- La lecture native complète Health reste token-protégée et les journaux d'entrées/stops sont indisponibles dans ce passage. Les deux nouveaux états locaux ne peuvent donc pas être certifiés contre positions, fills et stops natifs. Le différentiel local/native signalé à 08:18 reste actif mais son évolution est **NON VÉRIFIÉE**; aucune exposition sans stop n'est affirmée sans preuve native.
+- **Bande & Cycle / BloFin :** endpoint public : `ok=true`, mode LIVE, aucun halt, dernière clôture 11:00. Aucune position/ordre local et aucun `unprotected`; quatre positions étrangères SUI/ENA/AERO/ETH et leurs ordres stop/cible restent bloquants, connus. Duo synchronisé à 11:26:24, feed relais, `lastError=null`; une minute incomplète 54/62 à 10:45 est historique et le cycle courant est revenu.
+- **R20 :** Health public courant conserve `EXECUTION_NOT_READY`, `R20_AGENT_NOT_VERIFIED`, mode DRAIN_ONLY et `controlDataUsable=false`. **R20 BOT BLOQUÉ / TRADING IMPOSSIBLE pour les nouvelles entrées.** Telegram R20 reste sans reçu natif.
+- **CONTINUATION :** Signer `ok=true`, composant `ready=true`, mode OBSERVE, `failClosed=false`, commit `4c760d6d85ff53983c9a8bea8aacc50bac3b263c`. Lot 11:00, taux POST et 499 NON VÉRIFIÉS faute de journaux; 78/78 strict non confirmé.
+- **RECENT40 :** état inchangé : OBSERVATION_ONLY, DISABLED/BLOCKED, `modelReady=false`, `telegramDeliveryStatus=NOT_TESTED`, 63/63 séries mais checkpoint figé, `FEED_CONFLICT_REQUIRES_REVIEW` DYDX 15m et `fullOhlcValidated=false`. Incident connu #63; taux POST `/candles` 1 h/24 h non vérifiables dans ce passage.
+- **Railway :** zesty-learning 21 services avec seulement `philbot-personal-snapshots` auxiliaire hors ligne, 0 failure récente; DP60, R20 et RECENT40 sans incident infrastructure. Patches staged zesty/R20 vides.
+- **Gmail / coûts :** aucun nouveau courriel Railway. Dernier avis : 60,02/80 USD (>75 %), cycle au 4 décembre; aucun hard stop actuel confirmé.
+- **Marché :** Hyperliquid officiel All Systems Operational, L1/API opérationnels, aucun incident le 1er décembre et aucune maintenance future affichée.
+- **Décision :** aucun nouveau défaut réel confirmé. Pas d'alerte répétée; priorité à la réconciliation native des 19 états locaux RAFALE3 et à la reprise des journaux structurés au prochain passage.
