@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 276731)
-... 58347 bytes omitted ...
-
 # PHILBOT_OPERATING_STATE_V1
 
 Version d'état opérationnel initialisée le 12 novembre 2026 après lecture de la révision courante (blob vide, SHA 3f0a81c68cf94f84d1450d0037915f89b06c9e3b). Les anciennes affirmations de mise à jour ne sont pas retenues comme preuve : ce fichier était vide au début du contrôle du 12/11.
@@ -824,17 +821,7 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 
 ### Health, Guardian et protections
 - Health au dernier cycle 16:11:48.099Z : WARNING, sources=7/7, positions=64/64, contractConformity=34/34, nativeSL requis=20/20, noNativeSL=0, executionFailures=0, pipelineStalls=0, critical=0, warning=1, telegram=RELAY_ACCEPTED. Répartition : RAFALE3 10/10; TRIPLE 30 suivies, protected=5 agrégé; RAFALE2_SWING 14/14; HYBRID 4/4; OUTSIDER 6/6; Recent40 0; Bande/Cycle 0.
-- Ne pas dire « 64 positions avec SL » : 20/20 concerne uniquement le sous-ensemble contractuellement requis. Les OID/trigger/reduceOnly individuels ne sont pas tous exposés par ces logs.
-- Deux nouvelles positions OUTSIDER sont apparues après décisions STX LONG à 16:01:02.632Z et AAVE LONG à 16:01:11.470Z. He…142152 tokens truncated…ette preuve ne signifie pas 44 SL natifs : 6/6 sont les protections natives requises, les autres expositions suivent leurs contrats distincts.
-- **OUTSIDER** : cycle 15 min traité jusqu’à 17:45:00Z, synchronisé, `admissionQualified=true`, `lastError=null`, modèles novembre valide et décembre préparé. Aucune nouvelle décision LIVE dans cette fenêtre; XLM/HBAR restent couvertes 2/2 selon Health. OID, déclencheurs et `reduceOnly` natifs ne sont toujours pas exposés.
-- **R20 Shadow** : Guardian maintient uniquement `EXECUTION_NOT_READY` CRITICAL et `EXTRA_SOURCE_UNHEALTHY` WARNING, avec `source=ok`. **BOT BLOQUÉ / TRADING IMPOSSIBLE.** Entre 17:30Z et 17:57Z, 81 requêtes HTTP ont répondu 200; les lectures `/monitor` principales restent lentes, environ 3,2–3,3 s, sans nouvelle indisponibilité. Positions et stops natifs restent non vérifiés.
-- **Scans** : RAFALE3 a terminé le scan 30 min de 17:30Z à 17/17, 0 erreur, mais la divergence connue `ouverts=5` contre Health natif 4/4 demeure. B&C est plat, cycles 5 min sains, dernière clôture 17:55Z sans erreur. TRIPLE est online sans nouvelle ligne métier dans la fenêtre; Health maintient sa couverture inchangée.
-- **CONTINUATION** : métriques POST sur 1 h = 75 réponses 2xx, 0 réponse 4xx/5xx. Le contrat strict 78/78 reste **NON VÉRIFIÉ**; le lot de 18:00Z n’était pas encore exigible pendant cette fenêtre et ne doit pas être déclaré validé.
-- **RECENT40** : `POST /candles` reste à 178 réponses 4xx / 0 réponse 2xx sur 1 h et 4 287 réponses 4xx / 0 réponse 2xx sur 24 h. `lastBatchComplete=false`, 63/63 reçus, aucun actif manquant, mais `lastProcessedAt` reste figé au 20 novembre. Panne active connue #63/#64, sans nouvelle preuve de correction ni aggravation significative; les 409 ne sont ni des webhooks acceptés ni un compte de trades manqués.
-- **DP60** : 60 lectures `GET /snapshot` 2xx sur 1 h; aucune nouvelle panne plateforme. La vérification native `reduceOnly` reste hors couverture.
-- **Facturation / Gmail** : aucun nouveau courriel Railway après l’avis d’usage de 50,05 USD reçu à 02:16:11Z; aucun hard stop, arrêt de déploiements ni warning de ressources nouveau. Hard cap courant non vérifié.
-- **Hyperliquid officiel** : tous les systèmes, L1 et API sont opérationnels; aucun incident signalé le 24 novembre et aucune maintenance future affichée dans les 24 h.
-- **Telegram** : résumé Health `VERIFIED`, mais aucun `message_id` Telegram natif n’est exposé; livraison indépendante toujours non prouvée, défaut connu non renotifié comme nouveau.
+- Ne pas dire « 64 positions avec SL » : 20/20 concerne uniquement le sous-ensemble contractuellement requis. Les OID/trigger/reduc…700 tokens truncated…omme nouveau.
 - **Référentiel** : issues #63, #64 et #65 toujours ouvertes; #77 fermée. Aucun changement de qualification.
 - **Décision** : aucune nouvelle panne critique, coupure généralisée, exposition sans protection confirmée, hard limit ou nouveau défaut Telegram. **Aucune alerte urgente envoyée.**
 
@@ -1829,3 +1816,17 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - **Gmail / coûts :** aucun nouveau courriel Railway depuis le contrôle précédent. Restent le build Health échoué du 30 novembre, déjà récupéré, et l'avis 60,02/80 USD (>75 %), cycle au 4 décembre; aucun hard stop actuel confirmé.
 - **Marché :** [Hyperliquid Status](https://hyperliquid.statuspage.io/) affiche tous systèmes, L1 et API opérationnels, aucun incident le 1er décembre et aucune maintenance annoncée dans les 24 h.
 - **Décision :** aucune nouvelle panne ni aggravation significative confirmée. Pas de répétition de l'alerte RAFALE3; réconciliation native toujours prioritaire et reprise des journaux structurés requise dès que l'action redevient disponible.
+
+
+## Garde indépendante — 2026-12-01 12:42 America/Toronto
+
+- Contrôle différentiel strictement en lecture seule depuis 12:11 EST. Aucun ordre, stop, replay, variable, déploiement, plafond, risque ou verrou modifié.
+- **Railway :** états d'environnement inchangés et 0 failure récente sur les quatre projets. Zesty conserve seulement l'auxiliaire connu `philbot-personal-snapshots` hors ligne; DP60, R20 et RECENT40 n'ont aucun incident d'infrastructure. Les patches staged zesty/R20 restent vides et non appliqués.
+- **Surveillance indépendante partiellement indisponible :** l'action de lecture des journaux structurés n'est toujours pas exposée. Les attributs `event/error/halted`, les POST/499 CONTINUATION et les taux POST `/candles` RECENT40 1 h/24 h ne sont donc pas renouvelés; cette lacune n'est pas une panne de bots.
+- **RAFALE3 / Hyperliquid à 12:41 EST :** endpoint public `ok=true`, LIVE, `halted=null`, `noNew=false`, 19 états ouverts, 0 pending, risque 23,21 %. La barre 30 min avance à 12:30; le compteur local reste stable. Le différentiel local/native signalé à 08:18 reste NON RÉCONCILIÉ faute de lecture native complète, sans nouvelle aggravation prouvée ni exposition sans stop affirmée.
+- **Bande & Cycle / BloFin :** endpoint public `ok=true`, LIVE, aucune position/ordre local et aucun `unprotected`; les quatre positions étrangères SUI/ENA/AERO/ETH et leurs ordres stop/cible restent bloquants et connus. Duo synchronisé à 12:41:39 EST via relais, `lastError=null`, aucune position locale.
+- **R20 / Health :** `EXECUTION_NOT_READY`, `R20_AGENT_NOT_VERIFIED`, DRAIN_ONLY et `controlDataUsable=false` persistent. **R20 BOT BLOQUÉ / TRADING IMPOSSIBLE pour les nouvelles entrées.** Telegram reste `deliveryVerified=false`, sans reçu natif.
+- **CONTINUATION / RECENT40 :** Signer demeure `ready=true`, OBSERVE, `failClosed=false`, commit `4c760d6d85ff53983c9a8bea8aacc50bac3b263c`; strict 78/78 NON VÉRIFIÉ. RECENT40 demeure OBSERVATION_ONLY, DISABLED/BLOCKED, `modelReady=false`, checkpoint figé, conflit DYDX 15m et `fullOhlcValidated=false`; incident connu #63.
+- **Gmail / coûts :** aucun nouveau courriel Railway; dernier usage confirmé 60,02/80 USD (>75 %), cycle au 4 décembre, sans hard stop actuel confirmé.
+- **Marché :** [Hyperliquid Status](https://hyperliquid.statuspage.io/) affiche tous systèmes/L1/API opérationnels, aucun incident le 1er décembre et aucune maintenance annoncée dans les 24 h.
+- **Décision :** aucune nouvelle panne ni aggravation significative confirmée; aucune alerte répétée.
