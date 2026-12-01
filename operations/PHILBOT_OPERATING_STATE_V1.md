@@ -4550,3 +4550,17 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - Telegram: nouveau rappel B&C AERO seulement `TG-CACHÉ`, sans `message_id`; pas de preuve de livraison, comportement connu. Aucune nouvelle panne de relais démontrée.
 - Gmail Railway inchangé; aucun nouveau hard stop ou avis de coût. Hyperliquid officiel demeure All Systems Operational sans maintenance future affichée dans les 24 h.
 - Décision: aucun nouveau défaut ni changement significatif depuis le bilan précédent; aucune alerte publiée.
+
+
+## Garde indépendante — 2026-12-01 02:20 America/Toronto
+
+- Contrôle différentiel strictement lecture seule depuis 00:53 EST.
+- Railway inchangé: zesty-learning 21 services avec seulement `philbot-personal-snapshots` hors ligne déjà connu; DP60 4/4 sans incident; R20 et RECENT40 Online; aucun échec récent.
+- Health au dernier cycle observé: CRITICAL, 5/5 sources, 60/64 positions suivies, conformité 28/28, `nativeSL=14/10`, 0 échec d'exécution, 0 pipeline figé. RAFALE3 10/10 protégées, Swing 18/18, Triple 32/32 suivies; quatre B&C SUI/ENA/AERO/ETH toujours `POSITION_UNTRACKED`.
+- Guardian inchangé: R20_HL `EXECUTION_NOT_READY` (**BOT BLOQUÉ / TRADING IMPOSSIBLE**), quatre B&C non suivies, warning R20; contrôle secondaire retrait toujours HTTP 401.
+- RAFALE3: cycles 1h et 30m de 01:00 et 02:00 EST complets, respectivement 31 et 17 actifs traités, 0 signal, 0 erreur; aucune récidive de pending inattendu.
+- CONTINUATION: uniquement GET `/blofin/diag-positions` HTTP 200 jusqu'à 02:19, aucun POST webhook. RECENT40: 0 POST `/candles` sur 1 h et 24 h, scan incomplet 63/63 et checkpoint inchangé.
+- HWR/OUTSIDER: aucun log runtime frais; disponibilité métier NON VÉRIFIÉE, sans preuve d'échec exécuteur.
+- Telegram: rappels B&C seulement `TG-CACHÉ`, pas de nouveau `message_id`; aucun nouveau défaut de relais prouvé.
+- Gmail Railway inchangé; aucun nouveau hard stop ou avis de coût. Hyperliquid officiel All Systems Operational, aucune maintenance future affichée dans les 24 h.
+- Décision: aucun nouveau défaut ni changement significatif; aucune alerte publiée.
