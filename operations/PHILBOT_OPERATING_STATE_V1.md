@@ -4508,3 +4508,16 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - CONTINUATION : 9 GET diagnostics HTTP 200, aucun POST webhook. RECENT40 : 0 POST `/candles` sur 1 h.
 - Gmail Railway inchangé; Hyperliquid officiel toujours All Systems Operational, aucune maintenance future affichée.
 - Aucun nouveau défaut; aucune alerte publiée.
+
+
+## Garde indépendante — 2026-11-30 23:30 America/Toronto
+
+- Contrôle différentiel strictement lecture seule depuis 21:32 EST; Railway, journaux métier, Gmail Railway et statut officiel Hyperliquid vérifiés.
+- Railway: zesty-learning 21 services, 1 auxiliaire déjà connu hors ligne (`philbot-personal-snapshots`), 0 échec récent; DP60 4/4 sans incident; R20 et RECENT40 Online. Aucun déploiement LIVE en échec dans la fenêtre.
+- Health au dernier cycle 23:28:54 EST: 5/5 sources, 60/64 positions suivies, conformité contrat 28/28, `nativeSL=14/10`, 0 échec d'exécution, 0 pipeline figé. RAFALE3 = 10/10 positions suivies et protégées; Swing = 18/18; les quatre B&C SUI/ENA/AERO/ETH restent `POSITION_UNTRACKED` (incident connu). Guardian conserve R20_HL `EXECUTION_NOT_READY` — **BOT BLOQUÉ / TRADING IMPOSSIBLE** — et les quatre B&C non suivies, sans aggravation persistante.
+- RAFALE3: nouvel incident transitoire `UNEXPECTED_PENDING_ORDERS` détecté par Health 23:01:49–23:03:49 EST et Guardian 23:02:17; le journal moteur montre `ENTREE_PLACEE` ASTER SHORT à 23:01:06, puis `STOP_POSE` à 23:04:33. La position n'apparaît dans Health qu'au cycle 23:04:45, déjà 10/10 protégée. L'écart correspond donc à l'ordre d'entrée encore pending avant exécution; aucune exposition sans stop n'est confirmée. Notification de trade livrée avec `message_id=20978`. Pas d'alerte urgente, mais conserver l'écart de contrat Guardian afin d'éviter les faux positifs sur les ordres d'entrée attendus.
+- CONTINUATION: uniquement 116 GET `/blofin/diag-positions` HTTP 200 dans la fenêtre, aucun POST `/continuation/webhook`; panne active connue, pas de preuve nouvelle. RECENT40: 0 POST `/candles` sur 1 h et 24 h; incident connu, pas de nouveau décompte de trades manqués.
+- Gmail: courriel Railway `Build failed for zesty-learning` à 18:42:10 EST, service `philbot-health`, déploiement `82d14c01-ee4f-455f-810c-c1ebe558660d`. Le service LIVE courant est SUCCESS et les cycles Health se poursuivent; échec de build sans impact LIVE confirmé. Aucune nouvelle alerte de coût ou hard stop; dernier montant connu 60,02 USD / limite 80 USD, cycle finissant le 4 décembre.
+- Hyperliquid officiel: All Systems Operational, API et L1 opérationnels, aucun incident le 30 novembre/1er décembre et aucune maintenance future affichée dans les 24 h.
+- HWR/OUTSIDER restent `cronReady` sans preuve runtime fraîche dans ce passage; disponibilité métier fraîche NON VÉRIFIÉE, sans assimiler ce manque de preuve à une panne.
+- Décision: aucun nouveau défaut réel persistant ni exposition sans stop confirmée; aucune alerte utilisateur publiée.
