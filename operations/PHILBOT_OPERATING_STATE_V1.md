@@ -4643,3 +4643,16 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - Hyperliquid officiel : All Systems Operational, L1/API opérationnels, aucune maintenance annoncée dans les 24 h. Ce statut plateforme ne résout pas l'incohérence de registre RAFALE3.
 - **Risque et action immédiate :** comparer en lecture seule les 17 états locaux RAFALE3 avec les 14 positions natives du MAIN_ADDRESS et de tout sous-compte, puis avec fills, ordres ouverts, OID, quantités et `reduceOnly` des stops. Identifier l'état local surnuméraire avant toute nouvelle conclusion métier; ne pas rejouer de signal périmé ni modifier les ordres depuis cette garde.
 - **Notification :** alerte urgente indépendante publiée en français à 08:18 EST. La livraison Telegram native de cette alerte n'est pas prouvée.
+
+
+## Garde indépendante — 2026-12-01 08:36 America/Toronto
+
+- Contrôle différentiel strictement en lecture seule depuis l'alerte RAFALE3 de 08:18 EST. Aucun ordre, stop, replay, variable, déploiement, plafond, risque ou verrou modifié.
+- **RAFALE3 : incohérence active inchangée, pas de nouvelle aggravation.** Le scan 30 min de 08:30 EST s'est terminé avec 17/17 actifs traités, 0 signal, 0 erreur et `ouverts=17`. Health continue de lire 14 positions natives, 14 suivies et 14 protégées. Le différentiel local/native reste donc de trois; aucune fermeture ni nouvelle entrée n'a été observée depuis l'alerte.
+- Health à 08:35:03 EST : CRITICAL, sources 5/5, positions 63/67, conformité 31/31, `nativeSL=18/14`, `noNativeSL=0`, 0 échec d'exécution et 0 pipeline figé. Les quatre B&C SUI/ENA/AERO/ETH restent non suivies; Triple 32/32 et Swing 17/17.
+- Guardian inchangé : R20 `EXECUTION_NOT_READY` (**BOT BLOQUÉ / TRADING IMPOSSIBLE**), quatre B&C `POSITION_UNTRACKED`, warning R20; source principale `ok`, contrôle secondaire retrait HTTP 401.
+- CONTINUATION : aucun POST `/continuation/webhook` sur la dernière heure; 78/78 strict NON VÉRIFIÉ. RECENT40 : 0 POST `/candles` sur 1 h et 24 h, checkpoint toujours `lastBatchComplete=false`, 63/63 reçus.
+- B&C : cycles 08:20, 08:25, 08:30 et 08:35 terminés sur source directe avec `missing=0`, `regimeReady=true`, `real.positions=0`, `real.error=null`, `floorHit=false`.
+- Railway : zesty-learning 21 services, seul l'auxiliaire `philbot-personal-snapshots` hors ligne, 0 failure récente; DP60, R20 et RECENT40 sans incident infrastructure ni failure. HWR/OUTSIDER n'ont aucun journal runtime frais dans cette courte fenêtre; disponibilité métier fraîche non renouvelée, sans en déduire une panne.
+- Gmail : aucun nouveau courriel Railway; restent seulement le build Health échoué du 30 novembre, déjà récupéré, et l'alerte 60,02/80 USD. Hyperliquid officiel demeure All Systems Operational, API/L1 opérationnels, aucun incident le 1er décembre et aucune maintenance future affichée.
+- Décision : aucune nouvelle panne ni aggravation depuis l'alerte de 08:18; ne pas répéter l'alerte. La réconciliation native RAFALE3 reste l'action prioritaire de maintenance autorisée.
