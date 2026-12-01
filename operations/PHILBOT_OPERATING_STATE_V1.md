@@ -4576,3 +4576,16 @@ Contrôle hors Railway effectué le 16 novembre 2026 de 14:52 à 14:58 America/T
 - CONTINUATION: uniquement GET diagnostics HTTP 200, aucun POST webhook. RECENT40: 0 POST `/candles` sur 1 h et 24 h, scan incomplet 63/63 et checkpoint inchangé.
 - Gmail Railway inchangé; aucun nouveau hard stop ou avis de coût. Hyperliquid officiel All Systems Operational, aucune maintenance future affichée dans les 24 h.
 - Décision: la nouvelle position RAFALE3 est couverte selon les preuves Health et moteur; aucun nouveau défaut justifiant une alerte.
+
+
+## Garde indépendante — 2026-12-01 04:08 America/Toronto
+
+- Contrôle différentiel strictement lecture seule depuis 03:14 EST.
+- Railway inchangé: aucun échec récent; zesty-learning conserve uniquement `philbot-personal-snapshots` hors ligne déjà connu; DP60, R20 et RECENT40 Online au niveau plateforme.
+- Guardian a observé à 03:15:15 EST deux `SOURCE_UNAVAILABLE` transitoires pour BANDE_CYCLE_BLOFIN et TRIPLE_MOTEUR, portant brièvement l'état à 9 incidents (7 critiques, 2 warnings). Les deux sources sont revenues dès 03:16:15; aucun nouvel échec d'exécution, pipeline figé ou perte de protection n'apparaît dans Health. Incident transitoire enregistré, sans panne persistante confirmée.
+- Health 04:07:53 EST: CRITICAL, 5/5 sources, 61/65 positions suivies, conformité 29/29, `nativeSL=15/11`, 0 échec d'exécution, 0 pipeline figé. RAFALE3 reste 11/11 protégées, Swing 18/18, Triple 32/32; quatre B&C SUI/ENA/AERO/ETH restent non suivies.
+- RAFALE3: cycles 03:30 et 04:00 EST complets, aucun échec. Un signal ADA LONG à 03:31 a été correctement rejeté par `SENS_OPPOSE_MEME_COMPTE`; aucune nouvelle position ni ordre de rattrapage.
+- Guardian courant inchangé: R20_HL `EXECUTION_NOT_READY` (**BOT BLOQUÉ / TRADING IMPOSSIBLE**), quatre B&C `POSITION_UNTRACKED`, warning R20 et contrôle secondaire retrait HTTP 401.
+- CONTINUATION: uniquement GET diagnostics HTTP 200, aucun POST webhook. RECENT40: 0 POST `/candles` sur 1 h et 24 h, scan incomplet 63/63 et checkpoint inchangé.
+- Gmail Railway inchangé; aucun nouveau hard stop ou avis de coût. Hyperliquid officiel All Systems Operational, aucune maintenance future affichée dans les 24 h.
+- Décision: les deux sources ont récupéré en moins d'une minute et les protections sont restées cohérentes; aucune nouvelle panne persistante justifiant une alerte.
