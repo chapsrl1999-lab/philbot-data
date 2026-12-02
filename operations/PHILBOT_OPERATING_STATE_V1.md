@@ -1921,3 +1921,17 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - **Coûts :** aucun nouveau mail Railway depuis le 30 novembre. Dernier niveau confirmé : 60,02/80 USD (>75 %), cycle au 4 décembre; pas de hard stop actuel démontré.
 - **Marché :** [Hyperliquid Status](https://hyperliquid.statuspage.io/) affiche All Systems Operational, L1/API opérationnels, aucun incident le 2 décembre et aucune maintenance à venir affichée.
 - **Escalade maintenance exploitable :** vérifier l'autorisation de l'agent R20 et réconcilier Control avec le compte natif avant toute réactivation; pour RECENT40, conserver le verrou et produire la preuve native/checkpoint prévue dans #63. Pour Telegram, exiger un `message_id` natif. Aucun replay de signal périmé.
+
+
+## Garde indépendante — 2026-12-01 21:06 America/Toronto — différentiel post-bilan
+
+- Contrôle strictement en lecture seule; aucune mutation live.
+- Railway inchangé : 0 nouvelle failure dans les quatre projets, priorités visibles ONLINE/Ready; `philbot-personal-snapshots` reste l'auxiliaire connu offline. Aucun nouveau déploiement prioritaire depuis le bilan de 19:54.
+- RAFALE3 : `ok=true`, LIVE, `halted=null`, 19 états locaux, 0 pending, risque 23,21 %, barres 30m/60m à 21:00 HNE. Le moteur progresse; divergence local/native toujours NON RÉCONCILIÉE faute de lecture native complète.
+- BANDE_CYCLE_BLOFIN : `ok=true`, LIVE, clôture 21:00 HNE, 0 position/ordre local et 0 `unprotected`; positions étrangères SUI/ENA/AERO/ETH et ordres stop/cible inchangés. Duo synchronisé à 21:06:38 HNE, `lastError=null`; retard BTC ponctuel à 20:54 sans panne exécuteur >5 min démontrée.
+- R20 : Health à 21:06:45 HNE reste CRITICAL `EXECUTION_NOT_READY` / `R20_AGENT_NOT_VERIFIED`, `controlDataUsable=false`, DRAIN_ONLY. **BOT BLOQUÉ / TRADING IMPOSSIBLE.** Telegram reste sans reçu ni `message_id` natif.
+- RECENT40 : contrôle rafraîchi à 21:07 HNE, toujours OBSERVATION_ONLY, DISABLED/BLOCKED, `modelReady=false`, checkpoint figé et conflit DYDX 15m. **BOT BLOQUÉ / TRADING IMPOSSIBLE.**
+- CONTINUATION : Signer `ok=true`, `ready=true`, OBSERVE, `failClosed=false`; batch 78/78 et POST/499 toujours NON VÉRIFIÉS faute de métriques/journaux exposés.
+- Gmail/coûts : aucun nouveau courriel Railway; dernier niveau confirmé 60,02/80 USD, cycle au 4 décembre, pas de hard stop démontré.
+- Hyperliquid officiel : All Systems Operational, L1/API opérationnels, aucun incident du 2 décembre ni maintenance affichée.
+- Conclusion : aucune nouvelle panne réelle ou aggravation depuis le bilan actif de 19:54 HNE; aucune nouvelle notification.
