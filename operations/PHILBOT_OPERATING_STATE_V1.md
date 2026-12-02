@@ -2225,3 +2225,16 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - Hyperliquid officiel : page d'état « All Systems Operational »; Frontend, L1 et API opérationnels, aucun incident le 2 décembre. L'historique n'affiche que la maintenance terminée du 28 novembre; aucune nouvelle fenêtre future dans les 24 h n'est établie.
 - Couverture : attributs structurés complets des logs Railway, métriques HTTP RECENT40/CONTINUATION et vérification native individuelle des positions/stops RAFALE3, DP60 et OUTSIDER restent indisponibles; **surveillance indépendante partiellement indisponible**, sans en déduire une panne supplémentaire.
 - Conclusion : aucune nouvelle panne réelle, coupure générale ni aggravation critique depuis 16:14 HNE. Aucune alerte urgente ni répétition du bilan actif avant l'intervalle d'environ six heures.
+
+
+## Contrôle différentiel — 2026-12-02 17:42:04 HNE (America/Toronto) — GARDE INDÉPENDANTE, LECTURE SEULE
+
+- Contrôle rapproché demandé après le relevé de 17:32 HNE. Railway : aucun nouveau déploiement, FAILED/CRASHED, changement de service prioritaire ni coupure dans les quatre projets.
+- RAFALE3 reste `ok=true`, LIVE, `halted=null`, 19 états ouverts, 0 pending, risque 23,21 %; dernières clôtures inchangées 17:30 HNE (30m) et 17:00 HNE (60m), sans nouvelle erreur.
+- BANDE_CYCLE_BLOFIN reste `ok=true`, LIVE, `halted=null`, 0 position/ordre local, 0 `unprotected`; DUO synchronisé à 17:42:04 HNE, `lastError=null`. Les positions étrangères et leurs ordres stop/cible restent visibles sans garantie native individuelle supplémentaire.
+- R20 reste CRITICAL `EXECUTION_NOT_READY` / `R20_AGENT_NOT_VERIFIED`, `controlDataUsable=false`, DRAIN_ONLY malgré le moteur direct `ok=true` et source prête : **BOT BLOQUÉ / TRADING IMPOSSIBLE**. Incident actif connu, inchangé.
+- RECENT40 reste OBSERVATION_ONLY, BLOCKED/DISABLED, `modelReady=false`, conflit DYDX 15m `FEED_CONFLICT_REQUIRES_REVIEW`, 0 ordre soumis : **BOT BLOQUÉ / TRADING IMPOSSIBLE**. Les métriques POST /candles 1 h/24 h restent NON VÉRIFIÉES.
+- Guardian reste READ_ONLY et stockage monté; Telegram `RELAY_ACCEPTED` sans `receipt` ni `deliveryVerified`, et contrôle retraits toujours `lastSuccessAt=0` / HTTP 401. CONTINUATION reste ready/OBSERVE; 78/78 et fréquence 499 non vérifiés.
+- Gmail : aucun nouveau mail Railway; seule correspondance récente, build Health échoué le 30 novembre puis récupéré. Hyperliquid officiel reste « All Systems Operational », aucun incident le 2 décembre ni nouvelle maintenance dans les 24 h établie.
+- Couverture partielle inchangée : logs structurés complets, métriques HTTP et vérification native individuelle de tous les stops non accessibles. Cette indisponibilité partielle n'est pas assimilée à une panne.
+- Conclusion : aucune nouvelle panne réelle, coupure générale, erreur LIVE critique, hard-stop, aggravation Telegram ni source santé inaccessible depuis 17:32 HNE. Aucune alerte urgente ni bilan actif répété.
