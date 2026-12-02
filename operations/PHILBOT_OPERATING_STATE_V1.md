@@ -1975,3 +1975,18 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - Health à 23:30:47 HNE conserve R20 CRITICAL `EXECUTION_NOT_READY` / `R20_AGENT_NOT_VERIFIED`, DRAIN_ONLY, `controlDataUsable=false` : **BOT BLOQUÉ / TRADING IMPOSSIBLE.** Telegram reste sans reçu ni `message_id` natif.
 - RECENT40 et CONTINUATION ne sont pas requalifiés : blocage/checkpoint connu et lot 78/78/POST 499 toujours non vérifiables avec la couverture actuelle. Journaux structurés et métriques HTTP détaillées restent indisponibles; surveillance indépendante partiellement indisponible.
 - Conclusion : aucune nouvelle panne réelle ni aggravation depuis 23:26 HNE; aucune notification.
+
+
+## Garde indépendante — 2026-12-02 01:23 America/Toronto — différentiel horaire
+
+- Contrôle strictement en lecture seule; aucune mutation live, aucun ordre, replay, réarmement ou changement de protection.
+- Railway : services prioritaires visibles ONLINE/Ready, 0 failure récente; DP60 4/4 ONLINE, R20 et RECENT40 ONLINE côté infrastructure. Patches staged zesty/R20 anciens et vides. Les noms exacts `philbot-snapback-v10r1` et `rafale2-blofin-dp60` ne sont toujours pas retournés.
+- RAFALE3 : `ok=true`, LIVE, `halted=null`, 19 états locaux, 0 pending, risque 23,21 %, barres 30m/60m à 01:00 HNE. Le moteur progresse; divergence local/native toujours NON RÉCONCILIÉE faute de lecture native complète.
+- BANDE_CYCLE_BLOFIN : `ok=true`, LIVE, clôture 01:00 HNE, 0 position/ordre local et 0 `unprotected`; positions étrangères SUI/ENA/AERO/ETH et ordres stop/cible inchangés. Duo synchronisé à 01:22:25 HNE par relais, `lastError=null`; un retard BTC ponctuel à 00:44 n'a pas figé l'exécuteur.
+- R20 : Health généré à 01:22:51 HNE reste CRITICAL `EXECUTION_NOT_READY` / `R20_AGENT_NOT_VERIFIED`, `controlDataUsable=false`, DRAIN_ONLY. **BOT BLOQUÉ / TRADING IMPOSSIBLE.** Telegram reste `receipt=null`, `deliveryVerified=false`, sans `message_id` natif. Incident actif connu, sans aggravation nouvelle.
+- RECENT40 : toujours OBSERVATION_ONLY, DISABLED/BLOCKED, `modelReady=false`, checkpoint figé, conflit DYDX 15m et `fullOhlcValidated=false`. **BOT BLOQUÉ / TRADING IMPOSSIBLE.** Issue #63 active inchangée. Taux POST /candles 1 h/24 h NON VÉRIFIÉS faute de métriques; aucun rejet n'est assimilé à un trade manqué.
+- CONTINUATION : Signer `ok=true`, actif; `ready=true`, OBSERVE, `failClosed=false`, commit `4c760d6d85ff53983c9a8bea8aacc50bac3b263c`. Batch 78/78, POST webhook et 499 NON VÉRIFIÉS faute de journaux/métriques exposés.
+- Couverture : journaux Railway structurés et métriques HTTP détaillées indisponibles; surveillance indépendante partiellement indisponible, sans en déduire une panne. Couverture native individuelle des positions/stops RAFALE3, DP60 et OUTSIDER non renouvelée.
+- Gmail/coûts : aucun nouveau courriel Railway depuis le 30 novembre. Dernier montant confirmé 60,02/80 USD (>75 %), cycle au 4 décembre; aucun hard stop courant ni arrêt de déploiements démontré.
+- Hyperliquid officiel : All Systems Operational, L1/API opérationnels, aucun incident le 2 décembre et aucune maintenance future affichée.
+- Conclusion : aucune nouvelle panne réelle ni aggravation critique depuis 23:31 HNE; aucune alerte répétée. Prochain bilan périodique des pannes actives au passage suivant si elles persistent, proche de l'intervalle de six heures depuis 19:54 HNE.
