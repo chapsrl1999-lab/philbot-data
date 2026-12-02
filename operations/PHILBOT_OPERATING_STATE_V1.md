@@ -1990,3 +1990,14 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - Gmail/coûts : aucun nouveau courriel Railway depuis le 30 novembre. Dernier montant confirmé 60,02/80 USD (>75 %), cycle au 4 décembre; aucun hard stop courant ni arrêt de déploiements démontré.
 - Hyperliquid officiel : All Systems Operational, L1/API opérationnels, aucun incident le 2 décembre et aucune maintenance future affichée.
 - Conclusion : aucune nouvelle panne réelle ni aggravation critique depuis 23:31 HNE; aucune alerte répétée. Prochain bilan périodique des pannes actives au passage suivant si elles persistent, proche de l'intervalle de six heures depuis 19:54 HNE.
+
+
+## Garde indépendante — 2026-12-02 01:41 America/Toronto — contrôle rapproché
+
+- Relevé strictement en lecture seule après celui de 01:23; aucune mutation live, aucun ordre, replay, réarmement ou changement de protection.
+- Railway inchangé : services prioritaires visibles ONLINE/Ready, aucune failure récente; DP60 4/4 ONLINE, R20 et RECENT40 ONLINE côté infrastructure.
+- RAFALE3 reste `ok=true`, LIVE, `halted=null`, 19 états locaux, 0 pending, risque 23,21 %; barre 30m avancée à 01:30 HNE et barre 60m à 01:00. Aucune nouvelle erreur fraîche.
+- R20 Health généré à 01:41:52 HNE reste CRITICAL `EXECUTION_NOT_READY` / `R20_AGENT_NOT_VERIFIED`, DRAIN_ONLY, `controlDataUsable=false` : **BOT BLOQUÉ / TRADING IMPOSSIBLE.** Telegram reste `receipt=null`, `deliveryVerified=false`, sans `message_id` natif. Incident actif connu, inchangé.
+- Gmail : aucun nouveau courriel Railway sur la fenêtre rapprochée. Hyperliquid officiel demeure All Systems Operational, sans incident courant ni maintenance future affichée.
+- RECENT40, CONTINUATION et la couverture native individuelle ne sont pas requalifiés : blocage/checkpoint connu, lot 78/78/POST 499 et métriques HTTP détaillées toujours NON VÉRIFIÉS. Surveillance indépendante partiellement indisponible, sans en déduire une panne supplémentaire.
+- Conclusion : aucune nouvelle panne réelle ni aggravation critique depuis 01:23 HNE; aucune nouvelle notification. Le bilan actif périodique demeure dû au prochain passage proche de l'intervalle de six heures depuis 19:54 HNE.
