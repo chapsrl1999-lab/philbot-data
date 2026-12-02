@@ -2018,3 +2018,14 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - **Marché :** Hyperliquid Statuspage affiche « All Systems Operational », L1/API opérationnels, aucun incident le 2 déc. et aucune maintenance future affichée.
 - **Référentiel :** #63, #64 et #65 restent ouverts; #77 est fermé/completed depuis le 31 oct., conformément à la migration volontaire RAFALE3. Aucune clôture des incidents actifs n'est supposée.
 - **Escalade exploitable :** vérifier l'autorisation de l'agent R20 et réconcilier Control avec le compte natif avant toute réactivation; pour RECENT40, garder le verrou et produire la preuve checkpoint/native prévue dans #63; pour Telegram, exiger un `message_id` natif. Aucun replay de signal périmé.
+
+
+## Garde indépendante — 2026-12-02 03:37 America/Toronto — contrôle rapproché
+
+- Relevé strictement en lecture seule dix-neuf minutes après le bilan actif de 03:18; aucune mutation et aucune alerte répétée.
+- Railway inchangé : priorités visibles ONLINE/Ready, 0 failure récente; DP60 4/4 ONLINE, R20 et RECENT40 ONLINE côté infrastructure. Patches zesty/R20 toujours anciens, staged et vides.
+- RAFALE3 reste LIVE, `halted=null`, 19 états locaux, 0 pending, risque 23,21 %; barre 30m avancée à 03:30 HNE et barre 60m à 03:00. Aucune nouvelle erreur fraîche.
+- Health généré à 03:37:55 HNE conserve R20 CRITICAL `EXECUTION_NOT_READY` / `R20_AGENT_NOT_VERIFIED`, DRAIN_ONLY, `controlDataUsable=false` : **BOT BLOQUÉ / TRADING IMPOSSIBLE.** Telegram reste sans reçu ni `message_id` natif. Incident inchangé depuis le bilan de 03:18.
+- Gmail : aucun nouveau courriel Railway. Hyperliquid officiel reste All Systems Operational, L1/API opérationnels, sans incident le 2 déc. ni maintenance future affichée.
+- RECENT40, CONTINUATION, les métriques HTTP et la couverture native individuelle ne sont pas requalifiés dans ce contrôle rapproché; surveillance indépendante partiellement indisponible.
+- Conclusion : aucune nouvelle panne réelle ni aggravation critique depuis 03:18 HNE; aucune nouvelle notification.
