@@ -1965,3 +1965,13 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - Gmail/coûts : aucun nouveau mail Railway depuis le 30 novembre. Dernier montant confirmé 60,02/80 USD (>75 %), cycle au 4 décembre; aucun hard stop courant ni arrêt de déploiements démontré.
 - Hyperliquid officiel : All Systems Operational, L1/API opérationnels, aucun incident le 2 décembre et aucune maintenance future affichée.
 - Conclusion : aucune nouvelle panne réelle ni aggravation critique depuis 21:55 HNE; pas de nouvelle alerte urgente ni de répétition du bilan actif avant l'échéance ~6 h.
+
+
+## Garde indépendante — 2026-12-01 23:31 America/Toronto — contrôle rapproché
+
+- Nouveau relevé strictement en lecture seule cinq minutes après celui de 23:26; aucune mutation et aucune alerte répétée.
+- Railway inchangé : priorités visibles ONLINE/Ready, 0 failure récente; DP60 4/4 ONLINE, R20 et RECENT40 ONLINE côté infrastructure. Aucun nouveau mail Railway. Hyperliquid officiel reste All Systems Operational sans maintenance future affichée.
+- RAFALE3 reste LIVE, 19 états locaux, 0 pending, risque 23,21 %, barre 30m avancée à 23:30 HNE et barre 60m à 23:00; aucune nouvelle erreur fraîche.
+- Health à 23:30:47 HNE conserve R20 CRITICAL `EXECUTION_NOT_READY` / `R20_AGENT_NOT_VERIFIED`, DRAIN_ONLY, `controlDataUsable=false` : **BOT BLOQUÉ / TRADING IMPOSSIBLE.** Telegram reste sans reçu ni `message_id` natif.
+- RECENT40 et CONTINUATION ne sont pas requalifiés : blocage/checkpoint connu et lot 78/78/POST 499 toujours non vérifiables avec la couverture actuelle. Journaux structurés et métriques HTTP détaillées restent indisponibles; surveillance indépendante partiellement indisponible.
+- Conclusion : aucune nouvelle panne réelle ni aggravation depuis 23:26 HNE; aucune notification.
