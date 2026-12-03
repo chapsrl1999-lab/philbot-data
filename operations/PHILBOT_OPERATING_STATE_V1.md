@@ -2430,3 +2430,16 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - **Gmail / coûts :** aucun nouveau courriel Railway le 3 décembre; aucun avis usage, hard-stop, ressources, arrêt ou failure nouveau. GitHub #63/#64/#65 restent ouverts et inchangés; #77 reste fermé.
 - **Hyperliquid officiel :** tous systèmes opérationnels, aucun incident le 3 décembre et aucune maintenance future dans les 24 h affichée.
 - **Risque / action immédiate :** la couverture indépendante des sources Health, positions et protections agrégées est rompue; les moteurs directs ne montrent pas de coupure générale mais ne certifient pas tous les stops natifs ni les services HWR/OUTSIDER/DP60/Snapback. Restaurer l'accès en lecture à Health ou fournir une route de garde authentifiée, puis vérifier deux cycles complets et les protections natives avant toute conclusion de santé. Ne pas lever les verrous R20/RECENT40 et ne rejouer aucun signal.
+
+
+## Recontrôle rapproché — 2026-12-03 06 h 32 min 50 s EST
+
+- **Lecture seule :** aucune mutation Railway, bot, ordre, stop, replay, risque, protection ou plafond monétaire.
+- **Health central :** perte d'accès déjà alertée à 06:16 EST toujours identique à 06:31:36.092 EST : `ok=false`, `error=unauthorized`, `status=CRITICAL`; le bilan complet reste indisponible. **SURVEILLANCE INDÉPENDANTE PARTIELLEMENT INDISPONIBLE**, sans preuve de coupure générale.
+- **R20 :** incident connu inchangé : Health/Guardian DRAIN_ONLY, `EXECUTION_NOT_READY`, `R20_AGENT_NOT_VERIFIED`, `controlDataUsable=false` — **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Health/Guardian**. Endpoint direct toujours frais et contradictoire (`ok=true`, `ordersEnabled=true`, 60/60, source prête, pending 0, `lastError=null`).
+- **RAFALE3 :** LIVE sain au niveau moteur, 10 positions, 0 pending, risque 21,26 %, 34 clôtures, 4 ajouts; barre 30m avancée à 06:30 EST, 60m à 06:00, aucune erreur nouvelle.
+- **B&C :** LIVE, clôture 06:00 EST, DUO frais à 06:32:04 EST, `lastError=null`; équité stable à 17,09 USD, 0 position/ordre local et 0 `unprotected`; SUI/ENA/AERO et leurs stop/cible visibles. WATCH inchangée.
+- **RECENT40 :** BLOCKED/DISABLED, conflit DYDX 15m, modèle non prêt, lot du 20 novembre, 63/63, 0 ordre — **BOT BLOQUÉ / TRADING IMPOSSIBLE**. RailQL et taux `POST /candles` 1 h/24 h restent NON VÉRIFIÉS.
+- **Guardian / Telegram :** Guardian READ_ONLY, volume monté; Telegram toujours `RELAY_ACCEPTED`, `receipt=null`, `deliveryVerified=false`, sans aggravation nouvelle.
+- **Railway / Gmail / Hyperliquid :** aucun nouveau déploiement FAILED/CRASHED dans les quatre projets depuis l'alerte; aucun nouveau courriel Railway le 3 décembre; Hyperliquid officiel reste opérationnel, sans incident en décembre ni maintenance future affichée.
+- **Conclusion :** aucune nouvelle aggravation depuis l'alerte de 06:16 EST; alerte identique non répétée. Restaurer l'accès de garde Health puis valider deux cycles complets et les protections natives avant de déclarer la couverture rétablie.
