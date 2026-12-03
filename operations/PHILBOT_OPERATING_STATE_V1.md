@@ -2518,3 +2518,17 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - **GitHub :** #63/#64/#65 demeurent les référentiels actifs; #77 reste un suivi de migration volontaire, sans interprétation de reprise suspecte.
 - **Hyperliquid officiel :** tous systèmes opérationnels, aucun incident le 3 décembre et aucune maintenance future affichée dans les 24 h. Cette page ne certifie pas les exécutions ni les stops PhilBot.
 - **Action d'escalade :** restaurer un accès Health strictement en lecture ou une route de garde authentifiée, puis vérifier deux cycles Health/Guardian, les scans métier et les protections natives avant de déclarer la couverture rétablie. Pour REBOND/ÉLAN, attendre deux cycles postdéploiement et ne rejouer aucun signal périmé.
+
+
+## Recontrôle rapproché — 2026-12-03 12 h 40 min 43 s EST
+
+- **Lecture seule :** aucune mutation Railway, bot, ordre, stop, replay, risque, protection, variable, déploiement ou plafond monétaire.
+- **Health central :** défaut d'accès déjà alerté et bilanté à six heures toujours identique : `ok=false`, `error=unauthorized`, `status=CRITICAL`. Le fragment frais généré à 12:40:43 EST n'expose que R20. **SURVEILLANCE INDÉPENDANTE PARTIELLEMENT INDISPONIBLE**, sans preuve de coupure générale.
+- **R20 :** Health/Guardian continue DRAIN_ONLY avec `EXECUTION_NOT_READY`, `R20_AGENT_NOT_VERIFIED`, `controlDataUsable=false` — **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Health/Guardian**. Endpoint moteur direct frais mais contradictoire : `ok=true`, `ordersEnabled=true`, source prête, seed 60/60, budget d'entrée valide, pending 0, `lastError=null`. Verrou à conserver.
+- **RAFALE3 :** LIVE, `ok=true`, `halted=null`, 10 positions, 0 pending, risque 22,62 %, 34 clôtures et 5 ajouts; barres 30m à 12:30 et 60m à 12:00 EST. Aucune erreur nouvelle depuis le 28 novembre. Stops individuels et sous-comptes non recertifiés.
+- **B&C :** LIVE, `ok=true`, `halted=null`, clôture 12:00 EST; équité 20,09 USD, 0 position/ordre local et 0 `unprotected`. ENA/AERO et leurs stop/cible restent visibles. DUO frais à 12:40:04 EST, `lastError=null`. La variation d'équité depuis 11:29 n'est pas attribuée à un fill incohérent sans preuve native.
+- **RECENT40 :** OBSERVATION_ONLY, BLOCKED/DISABLED, `modelReady=false`, 63/63, lot du 20 novembre, conflit DYDX 15m `FEED_CONFLICT_REQUIRES_REVIEW`, 0 ordre — **BOT BLOQUÉ / TRADING IMPOSSIBLE**. Taux `POST /candles` 1 h/24 h et 409 NON VÉRIFIÉS.
+- **Guardian / Telegram / CONTINUATION :** Guardian `ok=true`, READ_ONLY, stockage monté; R20 frais `ok=false`/DRAIN_ONLY. Telegram `RELAY_ACCEPTED`, `receipt=null`, `deliveryVerified=false`, sans aggravation nouvelle. CONTINUATION `ready=true`, OBSERVE, commit `4c760d6d85ff53983c9a8bea8aacc50bac3b263c`; lot 78/78 et 499/1 h NON VÉRIFIÉS.
+- **Railway :** aucun nouveau FAILED/CRASHED depuis 12:23 EST. Déploiement REBOND/ÉLAN `1319e80a52bb93b09352c56ce458ce25a880cf3b` toujours SUCCESS mais sans domaine public; deux cycles métier et protections toujours NON VÉRIFIÉS.
+- **Gmail / coûts / Hyperliquid :** aucun nouveau courriel Railway le 3 décembre. Hyperliquid officiel reste opérationnel, sans incident aujourd'hui ni maintenance future affichée.
+- **Conclusion :** aucune nouvelle aggravation depuis le bilan de 12:23 EST; alerte identique non répétée.
