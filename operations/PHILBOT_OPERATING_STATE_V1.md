@@ -2367,3 +2367,18 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - **Hyperliquid officiel :** page d'état « All Systems Operational »; Frontend, L1 et API opérationnels, aucun incident en décembre et aucune maintenance future dans les 24 h affichée. La maintenance du 28 novembre est terminée.
 - **Couverture :** logs structurés complets, métriques HTTP RECENT40/CONTINUATION et certification native individuelle de tous les stops restent indisponibles. **Surveillance indépendante partiellement indisponible**, sans en déduire une panne supplémentaire.
 - **Conclusion :** aucune nouvelle panne réelle, coupure générale, erreur LIVE critique, source Health inaccessible, hard-stop ou défaut Telegram nouvellement aggravé depuis 00:55 EST. L'évolution d'équité B&C est conservée comme WATCH non confirmée; aucune alerte urgente envoyée.
+
+
+## Contrôle différentiel rapproché — 2026-12-03 02:58:33 EST
+
+- **Lecture seule :** aucun ordre, stop, replay, réarmement, changement de bot/risque/protection, variable, déploiement ou plafond monétaire.
+- **Railway :** quatre projets relus; aucun nouveau déploiement, FAILED/CRASHED, attente ou coupure générale depuis 02:23 EST. Les patches vides historiques restent non appliqués.
+- **Health central (02:56:30 EST) :** CRITICAL limité au blocage connu R20 — `EXECUTION_NOT_READY`, `R20_AGENT_NOT_VERIFIED`, `controlDataUsable=false`, DRAIN_ONLY. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Health/Guardian.** La lecture directe R20 a été refusée par la politique d'accès du navigateur lors de cette passe; **surveillance indépendante partiellement indisponible** pour ce seul endpoint, sans conclure à une panne supplémentaire.
+- **RAFALE3 :** LIVE, `ok=true`, `halted=null`, `noNew=false`, 14 positions, 0 pending, risque 23,66 %, 30 clôtures et 4 ajouts. La barre 30m a avancé à 02:30 EST et la 60m reste saine à 02:00 EST; aucune erreur nouvelle depuis le 28 novembre. Stops individuels et sous-comptes non recertifiés par cet endpoint.
+- **B&C / BloFin :** WATCH précédente inchangée : équité stable à 22,35 USD, 0 position/ordre local, 0 `unprotected`, 7 trades locaux. SUI/ENA/AERO et leurs stop/cible restent visibles; DUO frais à 02:57:04 EST, retard ~4,1 s, `lastError=null`. Aucun nouveau fill incohérent, stop absent ou défaut LIVE confirmé.
+- **RECENT40 :** toujours OBSERVATION_ONLY, BLOCKED/DISABLED, `modelReady=false`, lot du 20 novembre, 63/63, `fullOhlcValidated=false`, conflit DYDX 15m, 0 ordre. **BOT BLOQUÉ / TRADING IMPOSSIBLE.** RailQL non activé; acceptation `POST /candles` 1 h/24 h et 409 NON VÉRIFIÉS.
+- **Guardian / Telegram :** Guardian `ok=true`, READ_ONLY, volume monté; R20 lu `ok=false`/DRAIN_ONLY. Telegram reste `RELAY_ACCEPTED`, `receipt=null`, `deliveryVerified=false`; aucune preuve native de livraison ni aggravation nouvelle. Retraits : `lastSuccessAt=0`, Control HTTP 401.
+- **CONTINUATION :** `ready=true`, OBSERVE, commit `4c760d6d85ff53983c9a8bea8aacc50bac3b263c`; lot 78/78, POST webhook et 499/1 h NON VÉRIFIÉS.
+- **Gmail / coûts :** aucun nouveau courriel Railway le 3 décembre; aucun avis usage, hard-stop, ressources, arrêt ou failure nouveau. GitHub #63/#64/#65 restent ouverts et #77 fermé, sans mise à jour nouvelle.
+- **Hyperliquid officiel :** tous systèmes opérationnels; aucun incident en décembre ni maintenance future dans les 24 h affichée.
+- **Conclusion :** aucune nouvelle panne réelle, coupure générale, erreur LIVE critique, hard-stop ou défaut Telegram nouvellement aggravé depuis 02:23 EST. Aucune alerte urgente; bilan actif R20/RECENT40 non répété avant l'intervalle d'environ six heures.
