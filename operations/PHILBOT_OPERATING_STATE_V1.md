@@ -2488,3 +2488,18 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - **Incidents / Gmail / coûts :** GitHub #63/#64/#65 ouverts inchangés, #77 fermé. Aucun nouveau courriel Railway le 3 décembre; aucun avis usage, hard-stop, ressources, arrêt ou failure. Le cap actuel et la tendance de facturation restent non vérifiables par ces lectures.
 - **Hyperliquid officiel :** tous systèmes opérationnels, aucun incident le 3 décembre et aucune maintenance future affichée dans les 24 h.
 - **Conclusion :** aucune nouvelle panne critique, coupure générale, exposition sans stop ni aggravation Telegram confirmée depuis 08:59 EST. La panne de couverture Health reste active; aucune notification répétitive.
+
+
+## Contrôle indépendant — 2026-12-03 11 h 31 min 45 s EST
+
+- **Lecture seule :** aucune mutation Railway, bot, ordre, stop, replay, risque, protection ou plafond monétaire.
+- **Railway :** aucun nouveau déploiement FAILED/CRASHED dans les quatre projets. Le cron horaire `philbot-reveil-ombre` a terminé SUCCESS à 11:09:03 EST; les déploiements prioritaires restent inchangés. Un état Railway SUCCESS n'est pas retenu comme preuve de disponibilité métier.
+- **Health central :** le défaut d'accès alerté à 06:16 EST persiste : `ok=false`, `error=unauthorized`, `status=CRITICAL`; seul l'incident R20 est encore exposé. **SURVEILLANCE INDÉPENDANTE PARTIELLEMENT INDISPONIBLE**, sans en déduire une panne générale. Aucune aggravation nouvelle démontrée.
+- **R20 :** Health/Guardian maintient DRAIN_ONLY, `EXECUTION_NOT_READY`, `R20_AGENT_NOT_VERIFIED`, `controlDataUsable=false` — **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Health/Guardian**. L'endpoint direct reste frais et contradictoire : `ok=true`, `ordersEnabled=true`, source prête et dans le budget d'entrée, seed 60/60, pending 0, `lastError=null`. Divergence non réconciliée; verrou à conserver.
+- **RAFALE3 / Hyperliquid :** moteur LIVE, `ok=true`, `halted=null`; barres 30m et 60m avancées à 11:00 EST. Aucune erreur nouvelle publiée. Positions, stops natifs individuels et sous-comptes non recertifiés pendant l'indisponibilité Health.
+- **B&C / BloFin :** LIVE, `ok=true`, `halted=null`, clôture 11:00 EST; équité 22,07 USD, 0 position/ordre local et 0 `unprotected`. DUO frais à 11:29:04 EST, `lastError=null`. Aucun fill incohérent ni exposition sans protection démontrée.
+- **RECENT40 :** OBSERVATION_ONLY, BLOCKED/DISABLED, `modelReady=false`, lot du 20 novembre, conflit DYDX 15m `FEED_CONFLICT_REQUIRES_REVIEW`, 0 ordre — **BOT BLOQUÉ / TRADING IMPOSSIBLE**. RailQL reste indisponible : taux d'acceptation `POST /candles` 1 h/24 h et 409 NON VÉRIFIÉS; ne pas convertir les rejets en trades manqués.
+- **Guardian / Telegram / CONTINUATION :** Guardian `ok=true`, READ_ONLY; R20 lu `ok=false`/DRAIN_ONLY. Telegram demeure sans reçu natif ni `message_id` prouvé (`deliveryVerified=false`), avertissement connu sans aggravation. CONTINUATION répond `ok=true`, commit `4c760d6d85ff53983c9a8bea8aacc50bac3b263c`; lot 78/78, POST webhook et 499/1 h NON VÉRIFIÉS.
+- **Gmail / coûts :** aucun nouveau courriel Railway le 3 décembre; aucun avis usage, hard-stop, ressources, arrêt ou failure. Le cap et l'usage courants restent non vérifiés.
+- **Hyperliquid officiel :** tous systèmes opérationnels, aucun incident en décembre et aucune maintenance future dans les 24 h affichée.
+- **Conclusion :** aucune nouvelle panne critique, coupure générale, exposition sans stop ni aggravation Telegram confirmée depuis 10:09 EST. L'incident de couverture Health reste actif; alerte identique non répétée avant changement significatif ou bilan d'environ six heures.
