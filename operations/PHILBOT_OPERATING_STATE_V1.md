@@ -2765,3 +2765,12 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - Guardian `ok=true`, READ_ONLY, stockage monté; retraits HTTP401 inchangés. Telegram reste `RELAY_ACCEPTED`, `receipt=null`, `deliveryVerified=false` : livraison native NON VÉRIFIÉE, sans aggravation. Signer/CONTINUATION reste `ready=true`, OBSERVE, commit `4c760d6d85ff53983c9a8bea8aacc50bac3b263c`; 78/78 strict et fréquence 499 NON VÉRIFIÉS.
 - Gmail : aucun nouveau mail Railway depuis le 3 décembre. Usage/hard limit courants inconnus. #63/#64/#65 ouverts, #77 fermé. Hyperliquid officiel : All Systems Operational, aucun incident le 4 décembre, aucune maintenance annoncée dans les 24 h.
 - Conclusion : aucune nouvelle panne réelle, coupure générale, exposition sans stop, hard limit ni aggravation Telegram confirmée depuis 04:43 EST. Pas de renotification avant le prochain bilan de blocage à six heures, sauf changement significatif.
+
+
+## Vérification rapprochée — 2026-12-04 06:39:33 EST
+
+- Passage indépendant strictement en lecture seule, comparé à 06:31 EST; aucune mutation live.
+- Railway : quatre projets accessibles, `staged=null`, aucun changement de déploiement, 0 échec récent; seul l’auxiliaire snapshots reste en alerte connue. Health central inchangé : unauthorized/CRITICAL, R20 DRAIN_ONLY avec `EXECUTION_NOT_READY/R20_AGENT_NOT_VERIFIED` — **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Health/Guardian** — tandis que l’endpoint direct reste prêt; contradiction non résolue, verrou maintenu.
+- RAFALE3 LIVE inchangé (10 positions, pending 0, risque 22,62 %, barres fraîches). Bande/Cycle LIVE inchangé à 15,36 USD, sans position/ordre local ni `unprotected`; ENA/AERO et stop/cible étrangers toujours visibles. Recent40 reste BLOCKED/DISABLED avec conflit DYDX : **BOT BLOQUÉ / TRADING IMPOSSIBLE**. Guardian/Telegram inchangé : `RELAY_ACCEPTED`, sans reçu ni `message_id`; livraison NON VÉRIFIÉE.
+- RailQL reste indisponible; `POST /candles` 1 h/24 h, 409/checkpoint, CONTINUATION 78/78 strict et 499 restent NON VÉRIFIÉS. Aucun nouveau mail Railway, aucun changement #63/#64/#65/#77, aucun incident/maintenance Hyperliquid annoncé dans les 24 h.
+- Conclusion : aucune nouvelle panne critique, exposition sans stop, hard limit ou aggravation de notification depuis 06:31 EST; aucune alerte répétitive.
