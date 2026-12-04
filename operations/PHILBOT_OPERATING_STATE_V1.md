@@ -2866,3 +2866,16 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - Recent40 et CONTINUATION inchangés : Recent40 BLOCKED/DISABLED avec feedConflict DYDX (**BOT BLOQUÉ / TRADING IMPOSSIBLE**); taux POST 1 h/24 h, 409/checkpoint, 78/78 strict et fréquence 499 restent NON VÉRIFIÉS.
 - Gmail : aucun nouveau mail Railway; aucun avis de hard limit, resource warning ou arrêt. Hyperliquid officiel : All Systems Operational, L1/API opérationnelles, aucun incident le 4 décembre, aucune maintenance annoncée dans les 24 h.
 - Conclusion : aucune nouvelle panne critique, exposition sans stop, coupure générale, hard limit ni aggravation Telegram confirmée depuis 13:30 EST. Pas de renotification; poursuivre la preuve des deux prochains cycles V2.
+
+
+## Garde horaire — 2026-12-04 14:44:20 EST
+
+- Contrôle indépendant strictement en lecture seule; aucune mutation live.
+- Railway : quatre projets accessibles, `staged=null`, aucun nouveau déploiement depuis 13:35 EST et aucun nouvel échec prioritaire. Gmail sans nouveau courriel Railway de coût, hard limit, ressources ou arrêt.
+- RAFALE3 reste LIVE, `halted=null`, 10 positions, pending 0, risque 22,62 %. V2 et M15 ACTIF restent chacun à 0 position, 0 attente et 0 risque propre; barres V2/60m à 14:00 EST, 30m/M15 à 14:30 EST.
+- L'incident V2 ASTER/LIT reste actif et inchangé : ASTER timeout à 14:02:44 et 14:05:23 EST; LIT `KLINE_INVALID` à 14:02:54 et 14:05:30 EST. Le bornage des réessais fonctionne, sans preuve de données valides. Aucune nouvelle exposition, ordre incohérent ou stop absent n'est confirmé. Incident déjà signalé à 13:30 EST : pas de renotification identique avant le bilan à six heures, sauf aggravation.
+- Health central reste `unauthorized/CRITICAL`; R20 reste DRAIN_ONLY avec `EXECUTION_NOT_READY/R20_AGENT_NOT_VERIFIED` — **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Health/Guardian**. Telegram reste `RELAY_ACCEPTED`, `receipt=null`, `deliveryVerified=false`; livraison native NON VÉRIFIÉE. Retraits HTTP401.
+- Bande/Cycle/BloFin reste LIVE, `halted=null`, équité 13,02 USD, aucune position/ordre/unprotected locale; ENA/AERO et stop/cible étrangers toujours visibles. DUO frais, `lastError=null`.
+- Recent40 reste BLOCKED/DISABLED avec feedConflict DYDX (**BOT BLOQUÉ / TRADING IMPOSSIBLE**); métriques POST 1 h/24 h et 409/checkpoint NON VÉRIFIÉES faute de RailQL. CONTINUATION 78/78 strict et fréquence 499 NON VÉRIFIÉS.
+- Hyperliquid officiel : All Systems Operational, L1/API opérationnelles, aucun incident le 4 décembre et aucune maintenance annoncée dans les 24 h.
+- Conclusion : aucune nouvelle panne critique, exposition sans stop, coupure générale, hard limit ni aggravation Telegram confirmée depuis le contrôle précédent. Maintenir le fail-closed par actif et les protections; attendre deux cycles V2 consécutifs sans erreur avant de qualifier l'incident résolu.
