@@ -2854,3 +2854,15 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - Gmail : aucun nouveau mail Railway depuis le 3 décembre; aucun nouvel avis de hard limit, resource warning ou arrêt. Usage/hard limit courants restent inconnus.
 - Hyperliquid officiel : All Systems Operational, L1/API opérationnelles, aucun incident le 4 décembre et aucune maintenance annoncée dans les 24 h.
 - Diagnostic/escalade exploitable : la limitation des réessais a fonctionné, mais la source de données V2 ASTER/LIT reste défaillante au cycle suivant. Maintenir le fail-closed par actif et tous les verrous/protections; lors d'une maintenance autorisée, corriger ou exclure explicitement la source de ces deux actifs, puis exiger deux cycles V2 consécutifs sans erreur avant validation. Ne rejouer aucun signal périmé.
+
+
+## Vérification rapprochée — 2026-12-04 13:58:05 EST
+
+- Passage indépendant strictement en lecture seule, comparé au suivi de 13:30 EST; aucune mutation live.
+- Railway : quatre projets accessibles, `staged=null`. Aucun nouveau déploiement bot LIVE. Nouveau déploiement auxiliaire `philbot-suivi` SUCCESS à 13:35:43 EST, commit `eea6a358a58d99e9d0fc2ff3d1413553224237ed`; il ajoute une alerte Telegram unique de seuil Triple <360 USD, explicitement sans action. Endpoint Suivi `ok=true/configured=true`. Aucun résultat métier postdéploiement ni livraison Telegram native n'est certifié par ce seul SUCCESS.
+- RAFALE3 reste LIVE, `halted=null`, 10 positions, pending 0, risque 22,62 %. V2 et M15 ACTIF restent chacun à 0 position, 0 attente et 0 risque propre. M15 a progressé jusqu'à 13:45 EST et 30m jusqu'à 13:30 EST. Aucune nouvelle erreur après ASTER/LIT de 13:05:30 EST; l'incident V2 persistant signalé à 13:30 n'est pas déclaré résolu avant deux cycles V2 consécutifs sains.
+- Central Health reste `unauthorized/CRITICAL` et R20 reste DRAIN_ONLY avec `EXECUTION_NOT_READY/R20_AGENT_NOT_VERIFIED` — **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Health/Guardian**. Guardian reste READ_ONLY; retraits HTTP401. Telegram reste `RELAY_ACCEPTED`, sans reçu ni `message_id`, livraison native NON VÉRIFIÉE.
+- Bande/Cycle/BloFin reste LIVE, `halted=null`, équité 12,65 USD, sans position/ordre/unprotected locale; ENA/AERO et leurs stop/cible étrangers restent visibles. DUO frais à 13:57 EST, `lastError=null`.
+- Recent40 et CONTINUATION inchangés : Recent40 BLOCKED/DISABLED avec feedConflict DYDX (**BOT BLOQUÉ / TRADING IMPOSSIBLE**); taux POST 1 h/24 h, 409/checkpoint, 78/78 strict et fréquence 499 restent NON VÉRIFIÉS.
+- Gmail : aucun nouveau mail Railway; aucun avis de hard limit, resource warning ou arrêt. Hyperliquid officiel : All Systems Operational, L1/API opérationnelles, aucun incident le 4 décembre, aucune maintenance annoncée dans les 24 h.
+- Conclusion : aucune nouvelle panne critique, exposition sans stop, coupure générale, hard limit ni aggravation Telegram confirmée depuis 13:30 EST. Pas de renotification; poursuivre la preuve des deux prochains cycles V2.
