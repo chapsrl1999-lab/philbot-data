@@ -2619,3 +2619,13 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - **Référentiels GitHub :** #63, #64 et #65 restent ouverts; #77 est fermé. Aucun changement récent de ticket ne constitue une preuve de reprise.
 - **Hyperliquid officiel :** tous systèmes opérationnels, aucun incident le 3 décembre et aucune maintenance future affichée dans les 24 h. Cette page ne certifie pas les exécutions ni les stops PhilBot.
 - **Action immédiate :** restaurer une route Health strictement en lecture ou l'authentification de garde, puis réconcilier deux cycles Health/Guardian avec R20 et recertifier positions/stops natifs des moteurs LIVE. Conserver les verrous actuels; aucun replay ni réarmement.
+
+
+## Recontrôle rapproché — 2026-12-03 19 h 34 min 55 s EST
+
+- **Lecture seule :** aucune mutation Railway, bot, ordre, stop, replay, risque, protection, variable, déploiement ou plafond monétaire.
+- **Comparaison au bilan de 19:30 EST :** aucun nouveau déploiement, FAILED/CRASHED, courriel Railway, incident Hyperliquid, exposition locale sans protection ni aggravation Telegram.
+- **Health / R20 :** Health central reste `ok=false`, `error=unauthorized`, `status=CRITICAL`; R20 demeure DRAIN_ONLY avec `EXECUTION_NOT_READY` / `R20_AGENT_NOT_VERIFIED` — **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Health/Guardian**. Endpoint direct toujours contradictoire : `ok=true`, `ordersEnabled=true`, source prête, seed 60/60, pending 0, `lastError=null`. **Surveillance indépendante partiellement indisponible**; verrou conservé.
+- **Moteurs directs :** RAFALE3 LIVE `ok=true`, 10 positions, 0 pending, barres 30m à 19:30 et 60m à 19:00 EST. B&C LIVE `ok=true`, équité 20,40 USD, 0 position/ordre local, 0 `unprotected`, DUO frais à 19:35 EST. RECENT40 reste BLOCKED/DISABLED, modèle non prêt, 63/63, conflit DYDX, 0 ordre. Guardian READ_ONLY reste joignable; Telegram `deliveryVerified=false`. CONTINUATION reste ready/OBSERVE.
+- **Railway / Gmail / Hyperliquid :** les quatre inventaires sont inchangés, aucun patch staged selon `describe-environment`; aucun nouveau courriel Railway. Hyperliquid officiel reste entièrement opérationnel, sans maintenance future affichée.
+- **Conclusion :** bilan de six heures publié à 19:30; aucune nouvelle preuve justifiant une seconde notification quatre minutes plus tard.
