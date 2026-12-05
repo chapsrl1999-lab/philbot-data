@@ -3305,3 +3305,16 @@ Contrôle externe strictement en lecture seule des bots. Révision de départ re
 - Recent40 `POST /candles` : 0 sur 1 h et 24 h; aucun 409 ni webhook accepté. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h et 24 h; 78/78 et 499 restent NON VÉRIFIÉS. Issues #63/#64/#65 restent ouvertes.
 - Gmail : aucun nouveau courriel Railway de hard limit, arrêt, warning ressources ou failure dans les deux dernières heures; usage/cap courants non accessibles, aucun plafond supposé.
 - Hyperliquid officiel à 09:22 EST : All Systems Operational. La maintenance réseau du 5 décembre 03:30–03:50 EST est terminée; aucune fenêtre future affichée dans les 24 h.
+
+
+## Suivi indépendant — 2026-12-05 09:38:57 EST (America/Toronto)
+
+Contrôle de confirmation strictement en lecture seule. Révision de départ relue : blob `95f981caf4485f791da0c105889e08263884d922`. Aucune mutation LIVE effectuée.
+
+- CASCADE/QUATRE : le passage `floorHit=false` signalé à 09:22 n'était pas un artefact d'un seul cycle. Quatre relevés successifs postdéploiement à 09:20, 09:25, 09:30 et 09:35 EST restent `floorHit=false`, avec 2 positions réelles, équité 306,83 → 308,48 USD, flux direct, `missing=0`, aucune erreur réelle. Les 5 slots simulés restent stables. La valeur effective de `CASCADE_FLOOR_USDT` demeure masquée; la réconciliation demandée reste nécessaire, sans répétition d'alerte identique à cette passe.
+- REBOND : aucun nouveau cycle depuis celui de 09:08–09:09; les 48 stops selon 8×U restent la dernière preuve disponible. Le deuxième cycle postdéploiement reste NON VÉRIFIÉ et est attendu vers 10:05 EST.
+- Health jusqu'à 09:37:44 EST : OK, 5/5 sources, 46/46 positions, conformité 20/20, 6/6 SL natifs requis, zéro critique/warning, Telegram `VERIFIED`; CASCADE et REBOND restent hors couverture.
+- Guardian à 09:33:12 EST : R20 `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING, inchangé. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 a 180/180 HTTP 2xx sur 1 h.
+- RAFALE3 : clôture 09:30 EST traitée 16/16, zéro erreur et zéro signal. Aucun nouveau journal Triple dans la courte fenêtre.
+- Recent40 `POST /candles` : 0 sur 1 h et 24 h. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h. Aucun nouveau déploiement ni courriel Railway critique.
+- Hyperliquid officiel à 09:38 EST : All Systems Operational; maintenance du matin terminée, aucune fenêtre future affichée.
