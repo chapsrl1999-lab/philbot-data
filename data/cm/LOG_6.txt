@@ -1,0 +1,5 @@
+DIESELCMDUSD : cette passe 0 reçus, 6 vides, 0 en erreur ; en main 2079 jours (9 années finies), 48692 heures (110 mois finis)
+XAGUSD : cette passe 5 reçus, 0 vides, 1 en erreur ; en main 3420 jours (11 années finies), 69897 heures (142 mois finis)
+FRAIDXEUR : cette passe 4 reçus, 0 vides, 1 en erreur ; en main 2863 jours (11 années finies), 45319 heures (142 mois finis)
+NZDUSD : cette passe 0 reçus, 0 vides, 3 en erreur ; en main 3437 jours (11 années finies), 72732 heures (140 mois finis)
+356 s
