@@ -1,0 +1,4 @@
+COCOACMDUSD : cette passe 1 reçus, 0 vides, 0 en erreur ; en main 2052 jours (9 années finies), 22226 heures (110 mois finis)
+LIGHTCMDUSD : cette passe 0 reçus, 0 vides, 0 en erreur ; en main 3412 jours (11 années finies), 70504 heures (143 mois finis)
+HKGIDXHKD : cette passe 0 reçus, 0 vides, 0 en erreur ; en main 2716 jours (11 années finies), 43316 heures (143 mois finis)
+17 s
