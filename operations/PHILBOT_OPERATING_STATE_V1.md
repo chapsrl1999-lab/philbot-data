@@ -3196,3 +3196,34 @@ Contrôle externe strictement en lecture seule. Fenêtre principale : 03:31–04
 - Recent40 `POST /candles` : 0 sur 1 h et 24 h. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h et 24 h; état strict 78/78 et 499 NON VÉRIFIÉ.
 - Aucun nouveau déploiement. Gmail : aucun nouveau mail Railway de limite, arrêt, ressources ou failure. Hyperliquid officiel : All Systems Operational, aucun incident le 5 décembre et aucune maintenance future affichée.
 - L'alerte indépendante de 04:20 EST n'est pas répétée : aucune aggravation ni nouvelle panne. Aucun ordre, replay, modification de risque ou protection effectué.
+
+
+## Garde horaire — 2026-12-05 06:30 EST (America/Toronto)
+
+Contrôle indépendant hors Railway, strictement en lecture seule sur les bots. Fenêtre principale : 04:47–06:30 EST (09:47–11:30Z). Révision de départ relue : blob `37e596d7b45846d677f146c98d6e430c5c3e8b63`.
+
+### Conclusion
+
+- **Aucune nouvelle panne critique ni aggravation exigeant une alerte utilisateur.** Aucune récidive de l'indisponibilité transitoire Hyperliquid observée à 03:39–03:42 EST. Le bilan CASCADE/QUATRE de six heures n'est pas encore échu; prochain bilan vers 07:14 EST sans correction, ou immédiatement en cas d'aggravation.
+- Aucun ordre, replay, changement de risque, rollback, déploiement ou désactivation effectué.
+
+### Preuves métier et Railway
+
+- **Health 06:28 EST** : OK, 5/5 sources, 46/46 positions suivies, conformité 20/20, 6/6 SL natifs requis, zéro échec d'exécution, zéro pipeline figé, zéro critique/warning, Telegram `VERIFIED`. RAFALE3 est lu à six positions suivies/protégées. Couverture partielle inchangée : CASCADE, REBOND, HWR et OUTSIDER exclus.
+- **RAFALE3/Hyperliquid LIVE** : clôtures 05:00, 05:30 et 06:00 EST traitées; 31/31 actifs 1 h et 16/16 actifs 30 min, zéro erreur de cycle et zéro signal. LITUSDT `KLINE_INVALID` persiste, anomalie connue. Les journaux moteur indiquent sept slots ouverts alors que Health lit six positions natives; aucune `POSITION_GHOST` ni exposition sans stop n'est émise par Health, mais cette différence de sémantique n'est pas considérée comme une preuve individuelle complète.
+- **Guardian 06:18 EST** : CRITICAL inchangé, source ok; R20_HL `EXECUTION_NOT_READY` + `EXTRA_SOURCE_UNHEALTHY`. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** Withdrawal Control reste 401. R20 répond 179/179 en 2xx sur 1 h, sans 4xx/5xx ni requête >5 s; disponibilité HTTP distincte du blocage métier.
+- **TRIPLE/BloFin LIVE** : cycle 05:09 EST, quatre entrées short (SOL P190, XRP P200, BNB P190, TAO P200) avec stop/cible déclarés; cycle 06:09 sans entrée/sortie, 110 actifs, six `FLUX_ABSENT_BLOFIN`. Health lit 26 positions, dont deux marquées protégées; agrégat global 20/20 conforme et 6/6 SL natifs requis. Aucun `message_id` individuel n'est exposé dans ces journaux; `telegram=VERIFIED` reste une preuve globale, pas l'accusé natif de chaque entrée.
+- **REBOND/BloFin LIVE** : cycle 06:10 EST, équité 568,60 USD, 48 positions, exposition 1 004,54 USD (1,77×), 48 stops déclarés, aucune erreur. OID/reduceOnly natifs individuels non exposés; Health ne couvre pas REBOND.
+- **CASCADE/QUATRE Bitunix LIVE** : cadence 5 min, flux direct, `missing=0`, aucune erreur; à 06:25 EST, équité réelle 306,97 USD, deux positions réelles, cinq simulées et `floorHit=true`. Admissions toujours bloquées; incident actif connu inchangé.
+- **Bande/Cycle BloFin** : cycle LIVE 06:02 EST sans signal, position ni ordre, équité 9,71 USD; cadence directe sans erreur.
+- Hybrid R4, Outsider, Signer, DP60-readonly et Recent40 n'ont pas produit de journal métier nouveau dans la fenêtre; ce silence n'est pas transformé en panne.
+- Déploiements : aucun nouveau déploiement créé depuis le contrôle précédent. Derniers déploiements prioritaires restent SUCCESS; aucun FAILED/CRASHED nouveau.
+
+### HTTP, coûts, incidents et marché
+
+- Recent40 `POST /candles` : 0 requête sur 1 h et 24 h; aucun webhook accepté ni 409. État volontairement BLOCKED/DISABLED inchangé; issue #63 ouverte.
+- CONTINUATION `POST /continuation/webhook` : 0 requête sur 1 h et 24 h; lot 78/78 et fréquence 499 restent NON VÉRIFIÉS.
+- Gmail : aucun nouveau courriel Railway de hard limit, arrêt, warning de ressources ou failure dans les deux dernières heures. Usage et cap actuels non exposés; aucun cap courant supposé.
+- Issues #63, #64 et #65 restent ouvertes, sans preuve de résolution modifiant l'état de reprise.
+- Hyperliquid officiel à 06:30 EST : All Systems Operational, L1/API opérationnelles, aucun incident le 5 décembre et aucune maintenance future affichée dans les 24 h. La panne externe 08:39–08:47Z déjà corrélée à l'alerte de 04:20 EST est résolue et non renotifiée.
+- Cette garde horaire est complémentaire et ne garantit ni détection immédiate ni livraison Telegram; une surveillance externe plus fréquente reste nécessaire.
