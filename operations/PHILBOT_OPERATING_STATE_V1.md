@@ -3227,3 +3227,27 @@ Contrôle indépendant hors Railway, strictement en lecture seule sur les bots. 
 - Issues #63, #64 et #65 restent ouvertes, sans preuve de résolution modifiant l'état de reprise.
 - Hyperliquid officiel à 06:30 EST : All Systems Operational, L1/API opérationnelles, aucun incident le 5 décembre et aucune maintenance future affichée dans les 24 h. La panne externe 08:39–08:47Z déjà corrélée à l'alerte de 04:20 EST est résolue et non renotifiée.
 - Cette garde horaire est complémentaire et ne garantit ni détection immédiate ni livraison Telegram; une surveillance externe plus fréquente reste nécessaire.
+
+
+## Bilan de blocages actifs — 2026-12-05 07:09 EST (America/Toronto)
+
+Contrôle indépendant hors Railway, strictement en lecture seule. Révision de départ relue : blob `cf5ac194b55291cbafc3f6254042d5d9dca2d7d3`. Ce bilan est publié à l'échéance d'environ six heures des incidents actifs; il ne constitue pas une nouvelle panne générale.
+
+### Blocages et protections
+
+- **CASCADE/QUATRE Bitunix LIVE — admissions toujours bloquées.** À 07:05 EST : flux direct, `missing=0`, aucune erreur, équité réelle 307,96 USD, deux positions réelles contre cinq slots simulés, `floorHit=true`. Le runtime continue de gérer les positions existantes mais ne peut admettre de nouvelle position réelle. Aucune preuve de correction depuis le précédent bilan.
+- **R20/Hyperliquid — BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** Guardian à 07:03 EST : source ok, `EXECUTION_NOT_READY` CRITICAL et `EXTRA_SOURCE_UNHEALTHY` WARNING, état de fond inchangé. R20 répond 180/180 requêtes HTTP 2xx sur 1 h et 183/183 lectures `/monitor` + `/guardian` dans la fenêtre détaillée, sans lenteur >5 s; cela ne rétablit pas `executionReady`.
+- **Recent40/SÉLECTIF — blocage connu toujours actif.** `POST /candles` = 0 sur 1 h et 24 h, donc aucun webhook accepté ni 409. À 07:06 EST, Health génère le rappel « entrées bloquées depuis 362 h, FEED_CONFLICT_REQUIRES_REVIEW », mais la seule trace est `[TG-CACHÉ]` et aucun `message_id` Telegram natif n'est exposé. Livraison du rappel NON VÉRIFIÉE; issue #63 toujours ouverte.
+- **Health 07:07 EST** : OK, 5/5 sources, 46/46 positions suivies, conformité 20/20, 6/6 SL natifs requis, zéro échec d'exécution, zéro pipeline figé, zéro critique/warning; RAFALE3 6/6 suivies/protégées. Couverture toujours partielle : CASCADE, REBOND, HWR et OUTSIDER hors Health.
+- **RAFALE3/Hyperliquid LIVE** : clôtures 06:30 et 07:00 EST traitées sur 16/16 actifs 30 min et 31/31 actifs 1 h, zéro erreur de cycle et zéro signal. LITUSDT `KLINE_INVALID` persiste. Le moteur indique sept slots ouverts, Health six positions natives; pas de `POSITION_GHOST` ni stop manquant signalé, mais la correspondance individuelle reste non prouvée.
+- **REBOND/BloFin LIVE** à 07:06 EST : 48 positions, 48 stops déclarés, équité 566,48 USD, exposition 1 001,81 USD (1,77×), aucune erreur; OID/reduceOnly individuels non exposés.
+- **TRIPLE/BloFin LIVE** : cycle 07:00 démarré à 07:06 avec 110 actifs; pas encore de ligne de fin à 07:09. Ce délai reste proche des trois minutes habituelles et n'est pas classé panne à ce stade.
+- **CONTINUATION** : 0 `POST /continuation/webhook` sur 1 h et 24 h; lot 78/78 et fréquence 499 NON VÉRIFIÉS.
+
+### Déploiements, coûts et marché
+
+- Aucun nouveau déploiement créé, aucun FAILED/CRASHED nouveau sur les quatre projets.
+- Gmail : aucun nouveau mail Railway de hard limit, arrêt, ressources ou failure dans les deux dernières heures. Usage et cap actuels non exposés; aucun montant actuel supposé.
+- Hyperliquid officiel : All Systems Operational, API/L1 opérationnelles, aucun incident officiel le 5 décembre ni maintenance future annoncée dans les 24 h.
+- Issues #63, #64 et #65 restent ouvertes sans preuve de résolution.
+- Action de maintenance exploitable : réconcilier en lecture seule le seuil réel CASCADE avec la réserve du compte; conserver R20 en DRAIN_ONLY tant que `executionReady=false`; vérifier le checkpoint/flux Recent40 et la chaîne de notification jusqu'au `message_id` natif. Aucun replay, ordre, levée de verrou ni modification de risque depuis cette garde.
