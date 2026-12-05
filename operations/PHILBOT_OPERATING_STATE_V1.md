@@ -3318,3 +3318,25 @@ Contrôle de confirmation strictement en lecture seule. Révision de départ rel
 - RAFALE3 : clôture 09:30 EST traitée 16/16, zéro erreur et zéro signal. Aucun nouveau journal Triple dans la courte fenêtre.
 - Recent40 `POST /candles` : 0 sur 1 h et 24 h. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h. Aucun nouveau déploiement ni courriel Railway critique.
 - Hyperliquid officiel à 09:38 EST : All Systems Operational; maintenance du matin terminée, aucune fenêtre future affichée.
+
+
+## Alerte indépendante — 2026-12-05 11:20:24 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule. Révision de départ relue : blob `e9d8af75c09c32ecb3937ac0bc76c977b7fd8796`. Aucune mutation de bot, ordre, stop, variable, risque, replay, rollback ou déploiement effectuée par cette garde; seule cette trace d'exploitation est écrite.
+
+### CASCADE/QUATRE Bitunix — admission réelle confirmée malgré plancher non réconcilié
+
+- Le déploiement toujours actif est `9b4a8e2a-bb3b-4a86-ae9b-e8257e4085a2`, commit `0132552dcf45b98f681ddfe807384fa447f98e72`. Ce commit ajoute le frein BTC 24 h mais ne répare ni ne documente la logique générale de plancher.
+- De 09:20 à 11:00 EST, les résumés sont restés `floorHit=false`, flux `direct`, `missing=0`, aucune erreur réelle. À 11:05:09 EST, CASCADE passe de 2 à 3 positions réelles, avec équité réelle 312,65 USD, `floorHit=false`, `slipR=0.012` et `slipPct=0.109`. Les contrôles 11:10 et 11:15 confirment 3 positions et aucune erreur.
+- Il s'agit donc d'une admission LIVE réellement exécutée après la levée apparente du plancher, et non d'un slot fictif ou du seul statut SUCCESS. L'identité de l'actif, l'OID et la correspondance individuelle avec un stop natif ne sont pas exposés dans ces journaux. Health n'inclut pas CASCADE dans ses 5 sources; aucune garantie de stop ne peut être déduite de son agrégat.
+- Risque : admission supplémentaire avec réserve/plancher effectif non auditable et protection native individuelle non prouvée. Action immédiate de maintenance autorisée : vérifier en lecture seule la valeur effective/historique de `CASCADE_FLOOR_USDT`, l'intention approuvée, la réserve Bitunix et la position ouverte à 11:05 avec son stop natif; suspendre toute conclusion de conformité tant que ces preuves ne concordent pas. Cette garde ne modifie ni ne ferme la position.
+
+### Déploiements et protections complémentaires
+
+- REBOND a reçu un nouveau déploiement `e644084f-fadd-4e2b-a675-cca043468040`, commit `1fa899a8eeb7f03023c13f078d8377f2c0eaaf6b` (filtre de nervosité U). Le premier cycle postdéploiement à 11:06–11:07 EST est LIVE : 48 positions, 48 stops déclarés, équité 522,30 USD, exposition 924,74 USD (1,77×), marge estimée 7 %. Trois ajustements BLESS/EVAA/UAI ont entraîné trois remplacements de stops; deux ouvertures ICNT/PORTAL ont été refusées 102167 et classées sans réessai; aucun échec de stop journalisé. Les deux cycles suivants restent NON VÉRIFIÉS et Health ne couvre pas REBOND.
+- RAFALE2_SWING a reçu les déploiements `116807d1-08b4-4ec1-aa5c-f432f755a0fc` puis `29f14dfb-4526-4e98-ac1c-a78a0d460379`, dernier commit `23c2669bf50640695b8cc856918e135f07031b91`. Le démarrage à 10:24:14 EST est LIVE, volume persistant présent, 14 propriétaires; le journal annonce toutefois `fixedStop=NONE`. Health lit simultanément 14/14 positions protégées et le warning de redémarrage s'est résorbé vers 10:35. L'activation effective de la nouvelle politique `SWING_D_STOP` et les deux cycles postdéploiement restent NON VÉRIFIÉS; ne pas assimiler les tests 113/113 à une preuve native.
+- Health à 11:18:46 EST : OK, sources 5/5, positions 46/46, conformité 20/20, SL natifs requis 6/6, critique 0, warning 0, Telegram `VERIFIED`; CASCADE et REBOND sont hors couverture.
+- Guardian reste inchangé sur R20 : `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 reste joignable HTTP (179/179 réponses 2xx sur 1 h), ce qui ne lève pas le blocage métier.
+- Recent40 `POST /candles` : 0 sur 1 h et 24 h; aucun 409 et aucun webhook accepté. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h et 24 h; lots 78/78 et fréquence 499 restent NON VÉRIFIÉS.
+- Gmail : nouveau mail Railway à 11:15:15 EST indiquant 2,55 USD d'usage ce mois-ci. Ce n'est ni un hard stop ni un warning >75 %; aucun cap actuel n'est déduit.
+- Hyperliquid officiel à 11:20 EST : composants opérationnels; maintenance réseau du matin terminée, aucune nouvelle fenêtre future annoncée.
