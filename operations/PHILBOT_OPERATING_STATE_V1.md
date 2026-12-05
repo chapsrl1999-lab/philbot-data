@@ -3093,3 +3093,34 @@ Contrôle indépendant hors Railway, strictement en lecture seule. Révision de 
 - Gmail : aucun nouveau courriel Railway de hard limit, arrêt, ressources ou failure sur les deux dernières heures; cap actuel non vérifié.
 - Hyperliquid officiel : All Systems Operational, L1/API opérationnelles, aucun incident déclaré le 5 décembre ni maintenance future affichée dans les 24 h : https://hyperliquid.statuspage.io/
 - Aucun ordre, replay, changement de risque, rollback ou désactivation exécuté. Prochain bilan CASCADE vers 07:14 EST si la panne persiste sans preuve de correction; alerte immédiate seulement en cas d'aggravation.
+
+
+## Garde horaire — 2026-12-05 02:21 EST (America/Toronto)
+
+Contrôle indépendant hors Railway, strictement en lecture seule. Fenêtre principale : 01:12–02:20 EST (06:12–07:20Z). Révision de départ relue : blob `e7fcf87abadcef0711adcf3e597d8beeffb7ff97`.
+
+### Conclusion
+
+- **Aucune nouvelle panne critique ni aggravation exigeant une nouvelle alerte.**
+- Le bilan six heures CASCADE/QUATRE a été publié au passage précédent; l'incident reste actif mais ne doit pas être renotifié identiquement chaque heure.
+- Guardian maintient le blocage R20 connu; Recent40 et CONTINUATION restent silencieux conformément aux constats précédents.
+
+### Preuves métier
+
+- **CASCADE/QUATRE Bitunix LIVE** : `floorHit=true` à tous les contrôles, cadence 5 min, flux direct, missing=0, aucune erreur. À 02:20 EST : équité réelle 299,08 USD et deux positions réelles. Le portefeuille simulé est passé de deux à quatre positions ouvertes alors que le réel reste à deux; c'est une nouvelle preuve de divergence causée par le blocage des admissions, mais ces compteurs ne permettent pas d'affirmer un nombre exact de trades manqués. Aucun déploiement correctif; commit `73a7913df3ddb011475054e43a149c5660483b23` inchangé.
+- **REBOND/BloFin LIVE** : cycle 02:07 EST achevé, 48 positions et 48 stops déclarés, équité 573,64 USD, exposition 1 018,21 USD (1,78×), aucune nouvelle erreur. OID/reduceOnly natifs individuels non exposés; Health ne couvre pas REBOND.
+- **TRIPLE/BloFin LIVE** : cycle 02:09 EST, 110 actifs, aucune entrée/sortie, six actifs `FLUX_ABSENT_BLOFIN`; source Health ok, 26/26 positions suivies, conformité globale 20/20 et SL natifs 6/6. Champ source `protected=2` inchangé; preuve individuelle OID/reduceOnly non visible.
+- **RAFALE3/Hyperliquid LIVE** : clôtures 01:30 et 02:00 complètes, 16/16 et 31/31, zéro erreur de cycle; LIT `KLINE_INVALID` persiste, incident connu. Health rapporte six positions suivies/protégées.
+- **Bande/Cycle BloFin** : événement simulateur `non pris` sur COMPUSDT à 01:39 EST, raison « entrées coupées ou bot non armé »; le cycle LIVE 02:02 ne contient aucun signal, position ni ordre et l'équité réelle reste 9,70 USD. Aucun échec LIVE prouvé.
+- **Health 02:20 EST** : 5/5 sources, 46/46 positions suivies, conformité 20/20, SL natifs 6/6, zéro échec d'exécution, zéro pipeline figé, zéro critique/warning, Telegram `VERIFIED`. Couverture partielle inchangée : CASCADE, REBOND, HWR et OUTSIDER exclus.
+- **Guardian 02:17 EST** : CRITICAL inchangé, source ok; R20_HL `EXECUTION_NOT_READY` + `EXTRA_SOURCE_UNHEALTHY`. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** Withdrawal Control reste 401.
+- Hybrid R4, Outsider, Signer, R20 et Recent40 : aucun journal nouveau dans la fenêtre; leur fraîcheur métier exacte reste non vérifiable par ces logs seuls.
+
+### HTTP, coûts et marché
+
+- Recent40 `POST /candles` : 0 sur 1 h et 24 h; aucun webhook accepté ni 409.
+- CONTINUATION `POST /continuation/webhook` : 0 sur 1 h et 24 h; lot 78/78 et 499 NON VÉRIFIÉS.
+- R20 : `GET /monitor` 120/120 et `GET /guardian` 60/60 en 2xx sur 1 h; disponibilité HTTP distincte du blocage métier.
+- Gmail : aucun nouveau courriel Railway de limite, arrêt, ressources ou failure; cap monétaire actuel non vérifié.
+- Hyperliquid officiel : All Systems Operational, L1/API opérationnelles, aucun incident le 5 décembre ni maintenance future affichée dans les 24 h : https://hyperliquid.statuspage.io/
+- Aucun ordre, replay, changement de risque, rollback ou désactivation exécuté. Prochaine notification CASCADE seulement en cas d'aggravation ou au prochain bilan vers 07:14 EST.
