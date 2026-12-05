@@ -1,0 +1,5 @@
+XPTUSD : cette passe 0 reçus, 1 vides, 0 en erreur ; en main 0 jours (0 années finies), 0 heures (0 mois finis) ; absente chez Dukascopy ?
+OJUICECMDUSX : cette passe 0 reçus, 0 vides, 1 en erreur ; en main 2056 jours (9 années finies), 13513 heures (110 mois finis)
+USATECHIDXUSD : cette passe 0 reçus, 0 vides, 1 en erreur ; en main 3264 jours (11 années finies), 63501 heures (142 mois finis)
+EURUSD : cette passe 0 reçus, 0 vides, 0 en erreur ; en main 3440 jours (11 années finies), 74264 heures (143 mois finis)
+137 s
