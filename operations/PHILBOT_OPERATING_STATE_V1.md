@@ -3340,3 +3340,17 @@ Contrôle externe strictement en lecture seule. Révision de départ relue : blo
 - Recent40 `POST /candles` : 0 sur 1 h et 24 h; aucun 409 et aucun webhook accepté. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h et 24 h; lots 78/78 et fréquence 499 restent NON VÉRIFIÉS.
 - Gmail : nouveau mail Railway à 11:15:15 EST indiquant 2,55 USD d'usage ce mois-ci. Ce n'est ni un hard stop ni un warning >75 %; aucun cap actuel n'est déduit.
 - Hyperliquid officiel à 11:20 EST : composants opérationnels; maintenance réseau du matin terminée, aucune nouvelle fenêtre future annoncée.
+
+
+## Suivi indépendant — 2026-12-05 12:12:48 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule. Révision de départ relue : blob `1094dfc436b86d2fd995f5e4eb4aad24ae3f0cfe`. Aucune mutation LIVE effectuée; seule cette trace d'exploitation est écrite.
+
+- CASCADE/QUATRE : la troisième position réelle signalée à 11:20 reste présente sur les 11 relevés 11:20–12:10 EST. Aucun nouvel ajout, aucune erreur, flux `direct`, `missing=0`, `floorHit=false`; équité réelle 312,66 → 308,73 USD. L'identité de la position et son stop natif individuel restent non exposés; l'incident de réconciliation du plancher reste actif sans changement significatif, donc pas de répétition de l'alerte précédente.
+- REBOND : deuxième cycle après le déploiement `e644084f-fadd-4e2b-a675-cca043468040` achevé à 12:09:38 EST. Mode RÉEL, 48 positions, 48 stops déclarés, équité 547,33 USD, exposition 949,29 USD (1,73×), marge estimée 7 %. Aucun remplacement répété, refus ou erreur de stop journalisé. Un troisième cycle postdéploiement reste requis pour clôturer la validation; Health ne couvre toujours pas REBOND.
+- TRIPLE/BloFin : nouveau déploiement `b972b721-693a-4305-bea5-f4bd1f1d6444`, SUCCESS à 11:47:09 EST, commit `fff118279181540d07cf45c5fc474c8f24683757`, corrigeant le refus de stop 152002 par arrondi de taille au lot. Préflight à 11:47:07 EST : `ok=true`, aucun blocker, équité 534,49 USD, mode RÉEL. Health est passé de 2 à 19 positions TRIPLE marquées protégées sur 26, sans incident, et l'état a été rafraîchi à 12:10:42 EST. Le cycle 12:06 a journalisé `CHARGEMENT actifs=110` mais pas encore de `BARRE` finale à 12:12:48; il reste NON VÉRIFIÉ, sans preuve suffisante de panne à ce stade.
+- Health jusqu'à 12:11:50 EST : OK, 5/5 sources, 46/46 positions, conformité 20/20, SL natifs requis 6/6, zéro échec d'exécution, zéro pipeline stall, zéro critique/warning, Telegram `VERIFIED`. RAFALE3 a achevé 16/16 à 11:30 et 31/31 + 16/16 à 12:00, zéro erreur de cycle; LITUSDT `KLINE_INVALID` connu persiste.
+- RAFALE2_SWING : 14/14 positions restent marquées protégées par Health; aucune nouvelle trace de cycle depuis le démarrage où `fixedStop=NONE` était affiché. L'activation native individuelle de `SWING_D_STOP` reste NON VÉRIFIÉE.
+- Guardian reste inchangé : R20 `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 reste joignable (179/179 HTTP 2xx sur 1 h).
+- Recent40 `POST /candles` : 0 sur 1 h et 24 h; aucun 409 et aucun webhook accepté. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h et 24 h; 78/78 et 499 restent NON VÉRIFIÉS.
+- Gmail : seul le mail Railway déjà vu à 11:15:15 EST, usage mensuel 2,55 USD; aucun hard stop ni warning >75 %. Hyperliquid officiel : All Systems Operational, maintenance du matin terminée, aucune nouvelle fenêtre future.
