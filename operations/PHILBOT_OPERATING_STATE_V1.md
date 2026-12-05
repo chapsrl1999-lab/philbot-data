@@ -2980,3 +2980,47 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - Recent40 : 0 POST /candles sur 1 h et 24 h, taux 0/0 indéfini, aucun 409; toujours BLOCKED/DISABLED. CONTINUATION : 0 POST /continuation/webhook sur 1 h; 78/78 strict et fréquence 499 NON VÉRIFIÉS.
 - Gmail : aucun nouveau mail Railway de hard limit, arrêt, ressources ou failure. Hyperliquid officiel : All Systems Operational, aucun incident le 5 décembre et aucune maintenance à venir affichée.
 - Conclusion : aucune nouvelle panne ni aggravation depuis 21:29 EST. L’incident REBOND demeure actif et doit être recertifié au prochain cycle natif; pas de renotification identique.
+
+
+## Garde horaire — 2026-12-04 23:31 EST (America/Toronto)
+
+Contrôle indépendant effectué hors Railway, strictement en lecture seule sur les bots. Fenêtre de journaux principale : 2026-12-04 21:44 à 23:29 EST (02:44–04:29Z).
+
+### Conclusion de notification
+
+- **Aucune nouvelle panne critique ni aggravation justifiant une nouvelle alerte utilisateur à ce passage.**
+- Les incidents déjà signalés restent actifs sans changement significatif : CASCADE/QUATRE bloque les nouvelles admissions par plancher de capital; R20 demeure `EXECUTION_NOT_READY` dans Guardian; Recent40 reste volontairement bloqué/désactivé; l'anomalie RAFALE3 LIT `KLINE_INVALID` persiste.
+- La panne partielle REBOND déjà alertée à 21:29 EST n'a pas empiré dans les deux cycles suivants observés.
+
+### Railway et disponibilité métier
+
+- Déploiements prioritaires : aucun nouveau déploiement depuis le contrôle précédent. Les statuts Railway restent SUCCESS, mais la conclusion repose aussi sur les journaux métier ci-dessous.
+- **REBOND/BloFin LIVE** : cycles de 22:09 et 23:09 EST achevés. À 22:09, équité 542,90 USD, 49 positions, exposition 961,69 USD (1,77×), 49 stops déclarés. À 23:09, équité 559,89 USD, 49 positions, exposition 978,44 USD (1,75×), 49 stops déclarés. Aucun nouveau refus ICNT/PORTAL ni erreur d'exécution dans ces deux cycles. L'absence d'OID/reduceOnly natif dans ces lignes maintient la limite de preuve déjà consignée; Health ne couvre pas REBOND.
+- **CASCADE/QUATRE Bitunix LIVE** : cadence 5 min intacte, flux direct, missing=0, trois positions; `floorHit=true` persiste. Dernière preuve à 23:25 EST : équité réelle 305,87 USD, trois positions, aucune erreur de lecture. Les nouvelles admissions restent bloquées; pas de nouvel événement par rapport à l'alerte de 18:33 EST.
+- **TRIPLE_MOTEUR/BloFin LIVE** : cycle 23:09 EST chargé 110 actifs puis a enregistré cinq entrées short (BTC, XRP, WLD, LTC, ASTER) avec niveaux de stop dans les événements; six actifs ont été ignorés pour `FLUX_ABSENT_BLOFIN` (BTW, ARIA, JCT, AKE, BULLA, IDOL). Health à 23:29 EST rapporte source ok, 26 positions suivies sur 26, aucun incident, conformité contractuelle globale 20/20 et SL natifs 6/6. Son champ source générique affiche `protected=2`; la correspondance individuelle des OID/reduceOnly n'est pas exposée dans les journaux de ce passage et reste donc non garantie, sans preuve actuelle de stop manquant.
+- **RAFALE3/Hyperliquid LIVE** : clôtures 22:00 et 23:00 EST traitées, 31/31 en 1h et 16/16 en 30 min, zéro erreur de cycle; l'anomalie déjà connue `LITUSDT KLINE_INVALID` se répète. Health rapporte six positions suivies/protégées, source ok.
+- **Health** à 23:29 EST : 5/5 sources, 46/46 positions suivies, conformité 20/20, SL natifs 6/6, zéro échec d'exécution, zéro pipeline figé, zéro critique/warning, Telegram `VERIFIED`. Cette couverture exclut notamment REBOND, CASCADE, HWR et OUTSIDER et ne suffit donc pas seule à certifier ces services.
+- **Guardian** à 23:17 EST : CRITICAL inchangé, source ok, incidents actifs `EXECUTION_NOT_READY` et `EXTRA_SOURCE_UNHEALTHY` pour R20_HL. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** Les lectures Control withdrawal continuent de répondre 401; incident connu, aucune transition nouvelle.
+- **Bande/Cycle BloFin** : cycles horaires 22:02 et 23:02 EST sans signal, position ni ordre, équité réelle 9,70–9,71 USD, aucune erreur.
+- **Hybrid R4, Outsider, Signer, R20 et Recent40** : aucun journal déployé nouveau dans la fenêtre. Cette absence ne démontre pas une panne; leur fraîcheur métier exacte reste non vérifiable par les logs seuls.
+
+### Trafic HTTP et scans
+
+- Recent40 `POST /candles` : 0 requête sur 1 h et 0 sur 24 h; donc aucun webhook accepté ni 409 à compter. État volontairement bloqué/désactivé inchangé.
+- CONTINUATION `POST /continuation/webhook` : 0 requête sur 1 h et 0 sur 24 h; le lot 78/78 et les 499 restent NON VÉRIFIÉS à ce passage, sans transformer ce silence en panne prouvée.
+- R20 : `GET /monitor` 120/120 en 2xx et `GET /guardian` 60/60 en 2xx sur 1 h; l'accessibilité HTTP ne contredit pas le payload Guardian `EXECUTION_NOT_READY`.
+- Scan Health Recent40 : 63/63 contextes reçus, aucun manquant, mais `lastBatchComplete=false` et dernier traitement historique; cohérent avec le blocage volontaire, pas une reprise.
+
+### Coûts, courriels, référentiels et marché
+
+- Gmail : aucun nouveau courriel Railway de hard limit, arrêt de déploiements, warning de ressources ou failure depuis le dernier contrôle. Seul un courriel promotionnel sur les crédits du plan Free est ressorti; il ne constitue pas une alerte de facturation. Le cap actuel reste non vérifié par courriel.
+- Issues GitHub #63, #64 et #65 : ouvertes et sans mise à jour nouvelle à ce passage.
+- Statut officiel Hyperliquid consulté à 23:30 EST : All Systems Operational, L1 et API opérationnelles, aucun incident les 4–5 décembre et aucune maintenance future affichée dans les prochaines 24 h.
+- Telegram : aucune nouvelle erreur de notification observée. Health déclare `VERIFIED`, mais aucune nouvelle alerte n'a été envoyée par cette garde à ce passage; aucune livraison Telegram spécifique n'est donc revendiquée.
+
+### Limites et action
+
+- Conserver les verrous; aucun ordre, replay, modification de risque, rollback ou désactivation effectué.
+- Surveiller les prochains cycles REBOND et TRIPLE, avec priorité à la preuve native individuelle des stops/OID/reduceOnly.
+- CASCADE approche le prochain bilan d'incident actif de six heures vers 00:33 EST si aucune correction n'est prouvée.
+- Cette garde horaire reste complémentaire et ne garantit ni détection immédiate ni livraison Telegram; une surveillance externe plus fréquente demeure nécessaire.
