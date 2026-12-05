@@ -3354,3 +3354,17 @@ Contrôle externe strictement en lecture seule. Révision de départ relue : blo
 - Guardian reste inchangé : R20 `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 reste joignable (179/179 HTTP 2xx sur 1 h).
 - Recent40 `POST /candles` : 0 sur 1 h et 24 h; aucun 409 et aucun webhook accepté. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h et 24 h; 78/78 et 499 restent NON VÉRIFIÉS.
 - Gmail : seul le mail Railway déjà vu à 11:15:15 EST, usage mensuel 2,55 USD; aucun hard stop ni warning >75 %. Hyperliquid officiel : All Systems Operational, maintenance du matin terminée, aucune nouvelle fenêtre future.
+
+
+## Suivi indépendant — 2026-12-05 12:48:59 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule. Révision de départ relue : blob `009491b73f4a0e857dad99a7bdddc86efeb35a0d`. Aucune mutation LIVE effectuée; seule cette trace d'exploitation est écrite.
+
+- TRIPLE/BloFin : le cycle commencé à 12:06:07 EST a finalement achevé son chargement à 12:29:55, soit 1 428 s, puis a posé 24 stops natifs avec `problemes=0` et publié la `BARRE` à 12:29:59 (aucune entrée, aucune sortie temps, équité 502,54 USD). Health a ensuite confirmé 26/26 positions TRIPLE suivies et protégées. Le délai de 23 min 48 s est anormalement long et doit rester surveillé, mais le cycle n'est plus silencieux ni incomplet.
+- TRIPLE a été redéployé à nouveau avec le même commit `fff118279181540d07cf45c5fc474c8f24683757` : déploiement `e6da54bf-7f53-4bf3-b2af-f3d99af4a2ad`, SUCCESS à 12:42:10 EST. Source/config Railway concordent (`fff1182`, branche `fix/triple-stop-flux-20261205`), volume remonté, preflight à 12:42:08 `ok=true`, aucun blocker, mode RÉEL, équité 500,30 USD. Les deux cycles suivant ce second redéploiement restent NON VÉRIFIÉS.
+- Health jusqu'à 12:48:52 EST : OK, 5/5 sources, 46/46 positions, conformité 20/20, 6/6 SL natifs requis, zéro échec, zéro pipeline stall, zéro critique/warning, Telegram `VERIFIED`; TRIPLE 26/26 protégées et RAFALE2_SWING 14/14 protégées.
+- REBOND : nouveau déploiement `bd3ba45b-ce67-4f73-aeb9-4ea8f0c80748`, SUCCESS à 12:19:33 EST, commit/config concordants `6c466a73442c0f63b63c2b924d1ddf2e29246d09`, variable `REBOND_FILET` présente. Le changement ajoute un filet d'admission après perte depuis le sommet 24 h. Aucun cycle postdéploiement n'a encore eu lieu; disponibilité métier et deux cycles restent NON VÉRIFIÉS. Le cycle propre de 12:09 appartient au déploiement désormais remplacé.
+- CASCADE/QUATRE : 3 positions réelles jusqu'à 12:40; passage à 2 positions à 12:45, sans erreur journalisée, flux direct et `missing=0`. Le journal ne démontre pas si la réduction vient d'une sortie normale ou d'un stop natif; la réconciliation du plancher et la preuve individuelle des protections restent ouvertes, sans nouvelle admission.
+- Guardian reste inchangé : R20 `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 : 180/180 HTTP 2xx sur 1 h.
+- Recent40 `POST /candles` : 0 sur 1 h et 24 h. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h; les validations 78/78 et 499 restent NON VÉRIFIÉES.
+- Gmail : aucun nouveau mail Railway critique dans la dernière heure. Hyperliquid officiel : All Systems Operational, aucune nouvelle maintenance future annoncée.
