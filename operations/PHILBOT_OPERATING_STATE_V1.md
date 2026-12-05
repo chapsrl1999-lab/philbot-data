@@ -3184,3 +3184,15 @@ Contrôle externe strictement en lecture seule. Fenêtre principale : 03:31–04
 - Recent40 `POST /candles` : 0 requête sur 1 h et 24 h. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h et 24 h; 78/78 strict et 499 NON VÉRIFIÉS.
 - Aucun nouveau déploiement créé. Gmail : aucun nouveau courriel Railway de hard limit, arrêt, ressources ou failure dans les deux dernières heures; usage et cap courants non vérifiés.
 - Aucun ordre, replay, changement de risque, rollback, déploiement ou désactivation effectué.
+
+
+### Suivi post-incident — 2026-12-05 04:47 EST
+
+- Fenêtre vérifiée 04:20–04:47 EST : aucune récidive de `POSITION_DETAILS_UNAVAILABLE`, `SOURCE_UNAVAILABLE` ou `TRADE_CONFIRMED_TELEGRAM_MISSING`.
+- Health reste OK chaque minute jusqu'à 04:46 EST : 5/5 sources, 46/46 positions suivies, conformité 20/20, 6/6 SL natifs requis, zéro critique/warning. RAFALE3 a traité la clôture 04:30 EST sur 16/16 actifs 30 min, zéro erreur.
+- Guardian reste revenu à son seul état de fond connu : R20 `EXECUTION_NOT_READY` CRITICAL et `EXTRA_SOURCE_UNHEALTHY` WARNING. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** Les lectures withdrawal Control restent 401.
+- R20 : 180/180 requêtes HTTP 2xx sur la dernière heure, sans nouveau 4xx/5xx; cela confirme l'accessibilité, pas la disponibilité métier.
+- CASCADE/QUATRE : deux positions réelles, quatre simulées, `floorHit=true` jusqu'à 04:45 EST; incident connu inchangé. REBOND et TRIPLE n'ont pas produit de nouveau cycle dans cette courte fenêtre.
+- Recent40 `POST /candles` : 0 sur 1 h et 24 h. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h et 24 h; état strict 78/78 et 499 NON VÉRIFIÉ.
+- Aucun nouveau déploiement. Gmail : aucun nouveau mail Railway de limite, arrêt, ressources ou failure. Hyperliquid officiel : All Systems Operational, aucun incident le 5 décembre et aucune maintenance future affichée.
+- L'alerte indépendante de 04:20 EST n'est pas répétée : aucune aggravation ni nouvelle panne. Aucun ordre, replay, modification de risque ou protection effectué.
