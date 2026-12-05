@@ -3409,3 +3409,28 @@ Contrôle externe strictement en lecture seule. Révision de départ relue : blo
 - Gmail : aucun nouveau courriel Railway dans les trois dernières heures; aucune preuve de hard limit, arrêt de déploiements ou warning ressources. Le cap et l'usage courants restent non exposés au connecteur; aucun plafond actuel n'est supposé.
 - Hyperliquid officiel à 14:40 EST : All Systems Operational. La maintenance réseau du matin est terminée; aucune fenêtre future visible dans les 24 h.
 - Aucun nouvel incident nécessitant une alerte urgente n'est confirmé. L'amélioration TRIPLE est consignée sans déclarer la panne définitivement résolue.
+
+
+## Alerte indépendante — 2026-12-05 15:51:15 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule. Révision de départ relue : blob `cadb1fea2b285b69838efc9bbc20eee4b4265830`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+### REBOND/BloFin — filet 24 h non démontré au cycle suivant, ouvertures réannoncées actives
+
+- Service Railway `philbot-rebond-elan-ombre`, déploiement toujours actif `bd3ba45b-ce67-4f73-aeb9-4ea8f0c80748`, commit `6c466a73442c0f63b63c2b924d1ddf2e29246d09`. Aucun nouveau déploiement entre les deux cycles; le même volume `vol_trx1szi5br2o678l` a été monté.
+- À 14:06:09 EST, le moteur LIVE a journalisé `FILET : 672.18 $ → 553.69 $ en 24 h ; aucune ouverture pendant 24 h`.
+- Au cycle suivant, après redémarrage du conteneur cron, le journal de 15:10:18 EST annonce explicitement `positions tenues 48 · ouvertures actives`. Aucune ligne `FILET` ou `FILET_24H` n'apparaît dans le cycle complet 15:09:59–15:10:21. Le bilan reste 48 positions et 48 stops, équité 565,16 USD, exposition 967,29 USD (1,71×), marge estimée 7 %.
+- Cette séquence prouve que le blocage d'admission de 24 h n'est plus démontré une heure après son déclenchement. Elle ne prouve pas qu'une nouvelle position a été ouverte à 15:10, car aucune entrée n'est journalisée dans ce cycle. Risque : si un signal admissible survient, REBOND peut accepter une ouverture alors que le filet devait encore être actif.
+- REBOND reste hors du périmètre Health/Guardian; le vert Health global ne couvre pas cette protection. Aucun `message_id` Telegram natif lié au déclenchement ou à sa persistance n'est exposé.
+- Action immédiate pour une maintenance autorisée : vérifier en lecture seule le marqueur persistant du filet sur le volume, son horodatage d'expiration et la logique de reprise du cron; garder la règle fail-closed jusqu'à preuve d'un cycle où `FILET_24H` reste actif après redémarrage. Ne pas rejouer de signal, ne pas modifier une position ou un stop depuis cette garde.
+
+### Couverture complémentaire
+
+- TRIPLE/BloFin : deuxième cycle rapide consécutif, 110 actifs chargés en 181 s, puis trois entrées short SOL/BNB/LTC avec stop et cible déclarés; barre publiée à 15:09:16 EST, 33 pièces, equity 520,64 USD. `FLUX_STOPS_NATIFS poses=24 problemes=0`; aucun `ENTREE_PERIMEE`. La reprise de latence est maintenant observée sur deux cycles, sans nouveau déploiement, mais les OID/stops individuels des trois entrées ne sont pas exposés.
+- CASCADE/QUATRE : 2 positions réelles stables, `floorHit=false`, flux direct, `missing=0`, aucune erreur; aucune nouvelle admission. Réconciliation du plancher et stops natifs individuels toujours non prouvés.
+- Health jusqu'à 15:49:50 EST : OK, 5/5 sources, 46/46 positions, conformité 20/20, 6/6 SL natifs requis, zéro échec/pipeline stall/critique/warning, Telegram `VERIFIED`. REBOND et CASCADE restent hors couverture.
+- RECENT40 : Health reçoit 63/63 contextes sans actif manquant, mais `lastBatchComplete=false` et `lastProcessedAt=2026-11-20T10:00:00Z`; aucun POST `/candles` sur 1 h ou 24 h et aucun log runtime dans la fenêtre. Cela reste cohérent avec le blocage d'observation connu; disponibilité métier non recertifiée et aucune estimation de trades manqués.
+- Guardian inchangé : R20 `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 demeure joignable, 180/180 HTTP 2xx sur 1 h.
+- RAFALE3 : cycles 15:00 1 h = 31 traités, 0 erreur; 15:00 et 15:30 30 min = 16/16, 0 erreur. `LITUSDT KLINE_INVALID` connu persiste sur V2.
+- CONTINUATION `POST /continuation/webhook` : 0 requête edge sur 1 h et 24 h; 78/78, complétude stricte et 499 restent NON VÉRIFIÉS.
+- Gmail : aucun nouveau courriel Railway dans les deux dernières heures. Hyperliquid officiel : All Systems Operational; maintenance du matin terminée, aucune fenêtre future visible dans les 24 h.
