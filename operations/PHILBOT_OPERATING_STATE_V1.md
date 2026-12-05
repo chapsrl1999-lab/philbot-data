@@ -2967,3 +2967,16 @@ Contrôle indépendant effectué depuis ChatGPT, en lecture seule sur les bots, 
 - Triple à 21:09 EST : cinq nouvelles entrées short, neuf pièces internes, équité 530,95 USD; Health continue 26/26 suivies et deux protections contractuelles, aucune nouvelle erreur de registre dans la fenêtre. Recent40 : 0 POST /candles sur 1 h et 24 h, taux 0/0 indéfini, aucun 409; toujours BLOCKED/DISABLED. CONTINUATION : 0 POST /continuation/webhook sur 1 h et 24 h; 78/78 strict et fréquence 499 NON VÉRIFIÉS.
 - Gmail : aucun nouveau mail Railway de hard limit, arrêt, ressources ou failure; seulement le bulletin produit déjà connu. Usage et hard limit actuels restent non confirmés.
 - Hyperliquid officiel à 21:29 EST : All Systems Operational, L1/API opérationnelles, aucun incident le 5 décembre et aucune maintenance à venir affichée.
+
+
+## Suivi rapproché REBOND — 2026-12-04 21:44:28 EST
+
+- Contrôle strictement en lecture seule, comparé à l’alerte de 21:29 EST; aucune mutation LIVE. Révision précédente relue au blob `31127b055f6dbd871c8c50af7b5ed00f2c186203`.
+- Aucun nouveau déploiement ni nouveau journal REBOND après le cycle de 21:07 EST. Le panier A partiellement exécuté reste donc **incident actif non recertifié** : quatre nouvelles jambes avaient été ouvertes avec stops déclarés, ICNT et PORTAL refusés, et le bilan annonçait 49 positions/49 stops. L’absence de nouveau log ne prouve ni correction ni perte de protection; OID, tailles natives et `reduceOnly` restent NON VÉRIFIÉS. Pas de seconde alerte identique quinze minutes après l’escalade.
+- Health demeure OK sur son périmètre limité à 5 sources jusqu’à 21:43 EST : 46/46 positions suivies, conformité 20/20, 6/6 SL natifs requis, RAFALE3 6/6, Triple 26/26 avec deux protections contractuelles, Swing 14/14. REBOND et CASCADE restent hors couverture.
+- Guardian demeure CRITICAL : R20 `EXECUTION_NOT_READY` et `EXTRA_SOURCE_UNHEALTHY`; **R20 BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian**. Control retraits renvoie encore HTTP 401.
+- CASCADE/QUATRE reste **BOT BLOQUÉ / TRADING IMPOSSIBLE pour les nouvelles entrées** : cycles 21:30, 21:35 et 21:40 EST en flux direct, données complètes, trois positions, `floorHit=true`, `real.error=null`. Aucun changement significatif depuis l’alerte initiale.
+- RAFALE3 30 min a traité 16/16 actifs à 21:30 EST, zéro signal, zéro erreur de cycle, sept éléments ouverts internes; Health natif reste 6/6, donc ne pas convertir l’écart interne en position native. Aucun nouvel événement Triple après le cycle de 21:09.
+- Recent40 : 0 POST /candles sur 1 h et 24 h, taux 0/0 indéfini, aucun 409; toujours BLOCKED/DISABLED. CONTINUATION : 0 POST /continuation/webhook sur 1 h; 78/78 strict et fréquence 499 NON VÉRIFIÉS.
+- Gmail : aucun nouveau mail Railway de hard limit, arrêt, ressources ou failure. Hyperliquid officiel : All Systems Operational, aucun incident le 5 décembre et aucune maintenance à venir affichée.
+- Conclusion : aucune nouvelle panne ni aggravation depuis 21:29 EST. L’incident REBOND demeure actif et doit être recertifié au prochain cycle natif; pas de renotification identique.
