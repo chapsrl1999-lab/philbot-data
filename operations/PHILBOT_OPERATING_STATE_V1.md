@@ -3434,3 +3434,18 @@ Contrôle externe strictement en lecture seule. Révision de départ relue : blo
 - RAFALE3 : cycles 15:00 1 h = 31 traités, 0 erreur; 15:00 et 15:30 30 min = 16/16, 0 erreur. `LITUSDT KLINE_INVALID` connu persiste sur V2.
 - CONTINUATION `POST /continuation/webhook` : 0 requête edge sur 1 h et 24 h; 78/78, complétude stricte et 499 restent NON VÉRIFIÉS.
 - Gmail : aucun nouveau courriel Railway dans les deux dernières heures. Hyperliquid officiel : All Systems Operational; maintenance du matin terminée, aucune fenêtre future visible dans les 24 h.
+
+
+## Suivi indépendant — 2026-12-05 17:24:03 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule. Révision de départ relue : blob `abb933faf36cf2d98d3210e690418b9d884c5434`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- REBOND/BloFin : l'incident de filet 24 h signalé à 15:51 reste actif et non corrigé. Les cycles suivants à 16:07:52 et 17:05:49 EST, avec le même déploiement `bd3ba45b-ce67-4f73-aeb9-4ea8f0c80748`, le même commit `6c466a73442c0f63b63c2b924d1ddf2e29246d09` et le même volume monté, annoncent encore `ouvertures actives` sans ligne `FILET` ni `FILET_24H`. Les deux bilans restent à 48 positions et 48 stops; aucune nouvelle position ni erreur de stop n'est visible. Équité réelle 560,26 puis 576,19 USD; exposition 962,98 puis 978,01 USD. La protection d'admission demeure non démontrée, mais aucune aggravation factuelle distincte ne justifie de répéter l'alerte identique.
+- TRIPLE/BloFin : deux nouveaux cycles rapides à 16:09 et 17:09 EST, respectivement 182 s et 181 s, sans `ENTREE_PERIMEE`; 24 stops de flux posés, zéro problème. Deux entrées short ADA/WLD ont été journalisées au cycle 17:00 avec stop et cible déclarés. Health a ensuite augmenté TRIPLE de 26 à 27 positions natives nettes et confirme 27/27 suivies/protégées; cela ne remplace pas un audit individuel des OID/trigger/reduceOnly.
+- CASCADE/QUATRE : 2 positions réelles stables, `floorHit=false`, flux direct, `missing=0`, aucune erreur ni admission. Équité réelle 303,03–306,35 USD sur la fenêtre; plancher effectif et protections natives individuelles toujours non réconciliés.
+- Health à 17:23:19 EST : OK, 5/5 sources, 47/47 positions, conformité 20/20, 6/6 SL natifs requis, zéro échec d'exécution, zéro pipeline stall, zéro critique/warning, Telegram `VERIFIED`. Détail : TRIPLE 27/27, RAFALE3 6/6, SWING 14/14. REBOND et CASCADE restent hors couverture.
+- Guardian inchangé : R20 `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 demeure joignable, 180/180 HTTP 2xx sur 1 h; les HTTP 401 du sous-contrôle withdrawal restent une lacune d'accès.
+- RAFALE3 : cycles 16:00 et 17:00 1 h = 31 traités, zéro erreur; 30 min = 16/16. `LITUSDT KLINE_INVALID` connu persiste sur V2.
+- RECENT40 : `POST /candles` = 0 sur 1 h et 24 h; Health continue d'afficher 63/63 contextes mais `lastBatchComplete=false` et dernier traitement figé au 20 novembre. Incident connu, aucune nouvelle estimation de trades manqués.
+- CONTINUATION : `POST /continuation/webhook` = 0 sur 1 h et 24 h; 78/78, complétude stricte et fréquence 499 restent NON VÉRIFIÉS.
+- Gmail : aucun nouveau courriel Railway dans les deux dernières heures; aucun hard stop ou warning ressources prouvé. Hyperliquid officiel : All Systems Operational; maintenance du matin terminée et aucune fenêtre future visible dans les 24 h.
