@@ -3449,3 +3449,28 @@ Contrôle externe strictement en lecture seule. Révision de départ relue : blo
 - RECENT40 : `POST /candles` = 0 sur 1 h et 24 h; Health continue d'afficher 63/63 contextes mais `lastBatchComplete=false` et dernier traitement figé au 20 novembre. Incident connu, aucune nouvelle estimation de trades manqués.
 - CONTINUATION : `POST /continuation/webhook` = 0 sur 1 h et 24 h; 78/78, complétude stricte et fréquence 499 restent NON VÉRIFIÉS.
 - Gmail : aucun nouveau courriel Railway dans les deux dernières heures; aucun hard stop ou warning ressources prouvé. Hyperliquid officiel : All Systems Operational; maintenance du matin terminée et aucune fenêtre future visible dans les 24 h.
+
+
+## Alerte indépendante — 2026-12-05 18:16:56 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule. Révision de départ relue : blob `e63a8b66fbae1b29110d606f897f329b762e5124`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+### CASCADE/QUATRE Bitunix — deux nouvelles positions réelles admises hors couverture Health
+
+- Service Railway CASCADE/QUATRE, déploiement actif inchangé `9b4a8e2a-bb3b-4a86-ae9b-e8257e4085a2`, SUCCESS, commit/source `0132552dcf45b98f681ddfe807384fa447f98e72`. Aucun redéploiement au moment de l'événement.
+- À 18:00:11 EST, le moteur journalise 2 positions réelles, équité 305,62 USD, `floorHit=false`. À 18:05:12 EST, le compteur passe à 4 positions réelles; l'état simulé/open passe de 3 à 5. Les relevés de 18:10:13 et 18:15:05 confirment 4 positions.
+- Le flux est `direct`, `missing=0`, `real.error=null`, `regimeReady=true`; cette séquence est donc une admission LIVE réelle et non un simple statut Railway ou une perte de données apparente.
+- CASCADE reste absent du périmètre Health/Guardian, qui ne couvre que cinq sources. Les journaux de synthèse n'exposent ni actifs, ni OID, ni correspondance individuelle des stops natifs pour les deux nouvelles positions. Leur protection native ne peut donc pas être garantie par cette garde.
+- Risque : l'exposition CASCADE a doublé de 2 à 4 positions alors que `floorHit=false` et que la valeur effective du plancher/réserve n'est toujours pas réconciliée. Le vert Health global ne réduit pas ce risque puisqu'il n'observe pas CASCADE.
+- Action immédiate pour une maintenance autorisée : inspecter en lecture seule les positions natives Bitunix, tous les stops/OID attachés et leurs tailles, puis vérifier la valeur effective de `CASCADE_FLOOR_USDT` et la réserve avant toute nouvelle admission. Aucun ordre ni changement de bot n'est effectué par cette garde.
+- Telegram : aucun `message_id` natif lié à cette alerte n'est exposé; la livraison Telegram n'est pas prouvée.
+
+### Couverture complémentaire
+
+- Health à 18:14 EST : OK, 5/5 sources, 47/47 positions suivies, conformité 20/20, 6/6 SL natifs requis, zéro critique/warning et Telegram déclaré `VERIFIED`; CASCADE et REBOND restent hors couverture.
+- REBOND : le défaut de persistance du filet 24 h déjà signalé reste actif; le cycle de 18:10 annonce encore `ouvertures actives` sans marqueur FILET, avec 48 positions et 48 stops. Aucune nouvelle position n'est visible, donc pas de répétition d'alerte distincte.
+- TRIPLE/BloFin : cycle 18:00 chargé en 181 s, 24 stops de flux posés, zéro problème, aucune entrée; la latence de 1 428 s ne s'est pas reproduite.
+- Guardian inchangé : R20 `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 reste joignable avec 180/180 HTTP 2xx sur 1 h, ce qui ne lève pas le blocage métier.
+- RECENT40 `POST /candles` : 0 requête sur 1 h et 24 h. CONTINUATION `POST /continuation/webhook` : 0 requête sur 1 h; 78/78 et fréquence 499 restent NON VÉRIFIÉS.
+- Gmail : aucun nouveau courriel Railway dans les deux dernières heures; aucun hard stop, arrêt de déploiement ou warning ressources nouveau n'est prouvé. L'usage/cap actuels restent non exposés au connecteur.
+- Hyperliquid officiel : All Systems Operational; la maintenance réseau du matin est terminée et aucune nouvelle fenêtre future n'est visible dans les 24 h.
