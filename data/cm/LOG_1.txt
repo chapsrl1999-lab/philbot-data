@@ -1,0 +1,5 @@
+XPDUSD : cette passe 0 reçus, 1 vides, 0 en erreur ; en main 0 jours (0 années finies), 0 heures (0 mois finis) ; absente chez Dukascopy ?
+SOYBEANCMDUSX : cette passe 0 reçus, 1 vides, 0 en erreur ; en main 1975 jours (9 années finies), 39398 heures (106 mois finis)
+USA30IDXUSD : cette passe 1 reçus, 0 vides, 2 en erreur ; en main 3264 jours (11 années finies), 63154 heures (141 mois finis)
+GBPUSD : cette passe 0 reçus, 0 vides, 1 en erreur ; en main 3439 jours (11 années finies), 73733 heures (142 mois finis)
+125 s

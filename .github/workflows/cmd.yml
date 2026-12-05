@@ -1,0 +1,35 @@
+name: matieres-indices-devises
+on:
+  push:
+    branches: [research/commodities]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cmd
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Reprise des données déjà téléchargées
+        run: git fetch -q origin "cm-${{ matrix.shard }}" && git checkout -q FETCH_HEAD -- data || true
+      - run: python research_data/fetch_duka_cmd.py
+        env: { SHARD: "${{ matrix.shard }}", NSHARD: "10" }
+      - name: Commit data
+        if: always()
+        run: |
+          git config user.name "research-bot"; git config user.email "research-bot@users.noreply.github.com"
+          git checkout --orphan "cm-${{ matrix.shard }}"
+          git rm -r --cached -q . || true
+          git add -f data
+          git commit -q -m "Dukascopy matières/indices/devises, lot ${{ matrix.shard }}" && git push -f origin "cm-${{ matrix.shard }}"
