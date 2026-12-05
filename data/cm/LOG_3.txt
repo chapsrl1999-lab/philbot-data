@@ -1,0 +1,5 @@
+XPDCMDUSD : cette passe 0 reçus, 1 vides, 0 en erreur ; en main 1388 jours (5 années finies), 32125 heures (65 mois finis)
+WHEATCMDUSX : cette passe 1 reçus, 3 vides, 3 en erreur ; en main 1152 jours (7 années finies), 20775 heures (68 mois finis)
+DEUIDXEUR : cette passe 8 reçus, 0 vides, 3 en erreur ; en main 3233 jours (11 années finies), 62321 heures (140 mois finis)
+AUDUSD : cette passe 6 reçus, 1 vides, 0 en erreur ; en main 3440 jours (11 années finies), 74263 heures (143 mois finis)
+210 s
