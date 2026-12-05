@@ -3368,3 +3368,26 @@ Contrôle externe strictement en lecture seule. Révision de départ relue : blo
 - Guardian reste inchangé : R20 `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 : 180/180 HTTP 2xx sur 1 h.
 - Recent40 `POST /candles` : 0 sur 1 h et 24 h. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h; les validations 78/78 et 499 restent NON VÉRIFIÉES.
 - Gmail : aucun nouveau mail Railway critique dans la dernière heure. Hyperliquid officiel : All Systems Operational, aucune nouvelle maintenance future annoncée.
+
+
+## Alerte indépendante — 2026-12-05 13:52:55 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule. Révision de départ relue : blob `f10bac94c98b9a138cc16220d7a154ad221a5fed`. Aucune mutation LIVE effectuée; seule cette trace d'exploitation est écrite.
+
+### TRIPLE/BloFin — scans répétés de 23 min 48 s, admission rejetée comme périmée
+
+- Service `triple-blofin`, déploiement actif `e6da54bf-7f53-4bf3-b2af-f3d99af4a2ad`, commit/source Railway concordants `fff118279181540d07cf45c5fc474c8f24683757`.
+- Deux cycles consécutifs ont une durée de chargement exactement égale à 1 428 s : cycle 12:00 commencé à 12:06:07 et achevé à 12:29:59; cycle 13:00 commencé à 13:06:08 et achevé à 13:29:57 EST.
+- Au second cycle, le moteur a produit `IGNORE ENTREE_PERIMEE sym=XRPUSDT variant=P225 retardMin=30`, puis la `BARRE` déclare `entrees=["P225 XRPUSDT S"]`. Aucun ordre d'entrée n'a été envoyé pour ce signal. Cette preuve établit un blocage temporel réel de l'admission, sans convertir cet événement en « trade manqué » ni supposer qu'il aurait autrement été exécuté.
+- Les protections existantes restent présentes : `FLUX_STOPS_NATIFS poses=24 problemes=0`; Health lit TRIPLE 26/26 positions suivies/protégées et reste globalement vert. Health ne signale pourtant ni pipeline stall ni warning pendant les 23 min 48 s, donc son vert ne couvre pas cette latence métier.
+- Risque : tant que le chargement dépasse la garde de fraîcheur de 20 minutes, de nouveaux signaux peuvent être systématiquement rejetés comme périmés. Action immédiate de maintenance autorisée : diagnostiquer en lecture seule la phase de chargement 110 actifs, les temps par source et les limites réseau/CPU, puis valider un cycle complet sous 20 minutes sans rejouer le signal XRP périmé. Ne pas élargir la garde de fraîcheur pour masquer la latence; ne pas rejouer l'entrée.
+- Telegram : aucun `message_id` natif lié à cet événement n'est exposé; ne pas considérer une livraison comme prouvée.
+
+### Autres contrôles
+
+- REBOND, premier cycle après le commit filet `6c466a73442c0f63b63c2b924d1ddf2e29246d09` : achevé à 13:07:50 EST, mode RÉEL, 48 positions, 48 stops déclarés, équité 569,79 USD, exposition 971,60 USD (1,71×), marge estimée 7 %, aucune erreur. Un second cycle reste requis.
+- CASCADE : stable à 2 positions réelles, `floorHit=false`, flux direct, `missing=0`, aucune erreur; aucune nouvelle admission.
+- Health à 13:51:50 EST : OK, 5/5 sources, 46/46 positions, conformité 20/20, SL natifs requis 6/6, zéro critique/warning, Telegram `VERIFIED`; TRIPLE 26/26 et RAFALE2_SWING 14/14 protégées.
+- Guardian inchangé : R20 `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 180/180 HTTP 2xx.
+- Recent40 `POST /candles` : 0 sur 1 h et 24 h. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h et 24 h; 78/78 et 499 restent NON VÉRIFIÉS.
+- Gmail : aucun nouveau mail Railway critique. Hyperliquid officiel : All Systems Operational, aucune nouvelle maintenance future annoncée.
