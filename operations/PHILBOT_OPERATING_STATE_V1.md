@@ -3251,3 +3251,28 @@ Contrôle indépendant hors Railway, strictement en lecture seule. Révision de 
 - Hyperliquid officiel : All Systems Operational, API/L1 opérationnelles, aucun incident officiel le 5 décembre ni maintenance future annoncée dans les 24 h.
 - Issues #63, #64 et #65 restent ouvertes sans preuve de résolution.
 - Action de maintenance exploitable : réconcilier en lecture seule le seuil réel CASCADE avec la réserve du compte; conserver R20 en DRAIN_ONLY tant que `executionReady=false`; vérifier le checkpoint/flux Recent40 et la chaîne de notification jusqu'au `message_id` natif. Aucun replay, ordre, levée de verrou ni modification de risque depuis cette garde.
+
+
+## Mise à jour indépendante — 2026-12-05 07:49 EST (America/Toronto)
+
+Contrôle strictement en lecture seule. Révision de départ relue : blob `c492bc505ef1457ca034493df0784bc8b6984852`.
+
+### Changement significatif CASCADE
+
+- Entre 07:30 et 07:35 EST, le portefeuille simulé QUATRE passe de cinq à six slots ouverts tandis que le compte réel reste à deux positions, `floorHit=true`. À 07:45 EST : six simulés contre deux réels, équité réelle 310,31 USD, flux direct, `missing=0`, aucune erreur.
+- La divergence d'admission croît donc de 5/2 à 6/2 depuis le bilan de 07:09. Cela prouve une nouvelle aggravation du blocage d'admission, sans permettre de convertir ce compteur en « trade manqué » ni d'affirmer qu'un ordre réel aurait dû être envoyé.
+- Risque : la gestion des deux positions réelles continue, mais tout nouveau signal admissible reste susceptible d'être écarté par le plancher incohérent. Action de maintenance : réconcilier le seuil configuré avec la réserve réelle et documenter le candidat simulé supplémentaire; ne pas lever le verrou depuis cette garde.
+
+### Nouveau déploiement REBOND — validation métier en attente
+
+- Déploiement Railway `5916ddcb-47b8-4462-9342-3b1a35abe352`, SUCCESS à 07:43:15 EST, commit réel/source GitHub concordants : `97d25c51b45aa33cef32f7e12738e65294e7227b`, branche `feat/rebond-reel-blofin-20261125`.
+- Changement limité à la classification du refus BloFin `102167` lors d'une ouverture : une seule tentative, journal `IGNORE_REEL OUVERTURE_INTERDITE_BLOFIN`, aucun réessai et aucune alarme critique. Source vérifiée dans `rebond_elan_ombre/exec_blofin.py`; tests ajoutés dans `test_exec.py`.
+- Build : 30 tests principaux OK + 5 tests de passage fictif OK. Volume `/data` toujours monté. Aucun cycle runtime postdéploiement n'a encore eu lieu, le service étant planifié à `:05` chaque heure; les deux prochains cycles métier restent NON VÉRIFIÉS. Le dernier bilan REBOND sain de 07:06 EST (48 positions/48 stops déclarés) précède ce déploiement et ne le valide pas.
+- Risque : une classification trop large pourrait masquer une vraie erreur d'admission; le code vérifié cible uniquement `open_` et la chaîne `102167`. Vérifier aux deux prochains cycles qu'aucune fermeture, erreur compte ou protection n'est masquée et que toute ouverture interdite est bien isolée sans réessai.
+
+### Autres preuves
+
+- Health à 07:47 EST : OK, 5/5 sources, 46/46 positions, conformité 20/20, 6/6 SL natifs requis, zéro critique/warning; RAFALE3 6/6 protégées. Guardian reste sur R20 `EXECUTION_NOT_READY` + `EXTRA_SOURCE_UNHEALTHY` : **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.**
+- TRIPLE a achevé le cycle 07:00 à 07:11:33 EST après 315 s, trois entrées short LINK/WLD/LTC avec stops/cibles déclarés, puis `BARRE` complète; aucun `message_id` individuel n'est exposé. Health reste 26 positions suivies et agrégat 6/6 SL natifs requis.
+- Recent40 et CONTINUATION : 0 POST sur 1 h et 24 h. R20 : 180/180 HTTP 2xx. Aucun nouveau mail Railway critique. Hyperliquid officiel reste opérationnel, sans maintenance future affichée.
+- Aucun ordre, replay, modification de risque, déverrouillage ou rollback effectué.
