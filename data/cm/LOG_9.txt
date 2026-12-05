@@ -1,0 +1,4 @@
+COTTONCMDUSX : cette passe 0 reçus, 2 vides, 0 en erreur ; en main 2056 jours (9 années finies), 40598 heures (110 mois finis)
+USA500IDXUSD : cette passe 0 reçus, 0 vides, 0 en erreur ; en main 3253 jours (11 années finies), 63777 heures (143 mois finis)
+EUSIDXEUR : cette passe 0 reçus, 0 vides, 0 en erreur ; en main 2813 jours (11 années finies), 42953 heures (143 mois finis)
+20 s
