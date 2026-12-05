@@ -1,0 +1,5 @@
+COPPERCMDUSD : cette passe 9 reçus, 0 vides, 2 en erreur ; en main 3415 jours (11 années finies), 69459 heures (141 mois finis)
+CORNCMDUSX : cette passe 0 reçus, 2 vides, 0 en erreur ; en main 1315 jours (7 années finies), 24260 heures (67 mois finis)
+GBRIDXGBP : cette passe 5 reçus, 0 vides, 4 en erreur ; en main 3223 jours (11 années finies), 61610 heures (139 mois finis)
+USDCAD : cette passe 6 reçus, 0 vides, 0 en erreur ; en main 3440 jours (11 années finies), 74262 heures (143 mois finis)
+534 s
