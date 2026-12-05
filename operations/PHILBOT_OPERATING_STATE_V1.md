@@ -3024,3 +3024,43 @@ Contrôle indépendant effectué hors Railway, strictement en lecture seule sur 
 - Surveiller les prochains cycles REBOND et TRIPLE, avec priorité à la preuve native individuelle des stops/OID/reduceOnly.
 - CASCADE approche le prochain bilan d'incident actif de six heures vers 00:33 EST si aucune correction n'est prouvée.
 - Cette garde horaire reste complémentaire et ne garantit ni détection immédiate ni livraison Telegram; une surveillance externe plus fréquente demeure nécessaire.
+
+
+## Garde horaire — 2026-12-05 00:16 EST (America/Toronto)
+
+Contrôle indépendant hors Railway, strictement en lecture seule. Fenêtre principale : 23:29–00:15 EST (04:29–05:15Z). Révision de départ relue : blob `ff032379a22a630b254d8e122fd824d44c0529cf`.
+
+### Conclusion de notification
+
+- **Aucune nouvelle panne critique ni aggravation significative nécessitant une alerte utilisateur.**
+- Les incidents connus restent actifs : CASCADE/QUATRE bloque toujours les admissions par `floorHit=true`; Guardian maintient R20 en `EXECUTION_NOT_READY`; Recent40 reste volontairement bloqué/désactivé; RAFALE3 répète `LITUSDT KLINE_INVALID`.
+- Le cycle REBOND déjà sous surveillance a réduit le panier et maintient une égalité déclarée positions/stops; aucune nouvelle erreur BloFin n'est apparue.
+
+### Preuves Railway et métier
+
+- Aucun nouveau déploiement dans les quatre projets depuis le passage précédent. Derniers commits inchangés : REBOND `2c9affdf6ab9f477ffeaca17078d890b285386b8`, CASCADE `73a7913df3ddb011475054e43a149c5660483b23`, TRIPLE `245182ff4d3c84a60b5e16325b0b1627640d5186`.
+- **REBOND/BloFin LIVE, cycle 00:09 EST** : le moteur fictif I est sorti; l'exécuteur réel a fermé PENGU long, réduit STRK et augmenté EVAA, ONE, RIVER et UAI. Des stops redimensionnés sont déclarés pour STRK, EVAA, ONE, RIVER et UAI. Bilan : équité 574,25 USD, 48 positions, exposition brute 1 018,87 USD (1,77×), 48 stops déclarés. Aucun refus, code BloFin ou défaut d'exécution dans ce cycle. Les OID/reduceOnly natifs individuels ne sont toujours pas exposés par ces lignes; Health ne couvre pas REBOND.
+- **CASCADE/QUATRE Bitunix LIVE** : cadence 5 min saine, flux direct, missing=0. Le compte réel passe de trois à deux positions à 00:10 EST; équité 297,64 USD puis 297,90 USD à 00:15. `floorHit=true` persiste et bloque les nouvelles admissions; aucune erreur de lecture ou d'exécution visible. Le changement de nombre de positions ressemble à une fermeture, pas à une reprise des admissions.
+- **TRIPLE_MOTEUR/BloFin LIVE** : cycle 00:09 EST, 110 actifs chargés, aucune entrée/sortie; six actifs ignorés pour `FLUX_ABSENT_BLOFIN` (BULLA, BTW, ARIA, JCT, IDOL, AKE). Health à 00:14 rapporte source ok, 26/26 positions suivies, `protected=2`, état frais et aucun incident; agrégat global : conformité contractuelle 20/20, SL natifs 6/6. La preuve OID/reduceOnly individuelle reste non disponible dans ce passage.
+- **RAFALE3/Hyperliquid LIVE** : clôtures 23:30 et 00:00 traitées intégralement (16/16 en 30m; 31/31 en 1h), zéro erreur de cycle, zéro signal; anomalie connue LIT `KLINE_INVALID` répétée. Health rapporte six positions suivies/protégées et source ok.
+- **Health 00:14 EST** : 5/5 sources, 46/46 positions suivies, conformité 20/20, SL natifs 6/6, zéro échec d'exécution, zéro pipeline figé, zéro critique/warning, Telegram `VERIFIED`. Couverture inchangée et partielle : REBOND, CASCADE, HWR et OUTSIDER ne sont pas couverts.
+- **Guardian 00:02 EST** : CRITICAL inchangé, source ok; `EXECUTION_NOT_READY` et `EXTRA_SOURCE_UNHEALTHY` pour R20_HL. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** Control withdrawal continue de répondre 401; aucune nouvelle transition.
+- **Bande/Cycle BloFin** : clôture 00:00 sans signal, position ni ordre, équité réelle 9,70 USD, aucune erreur.
+- Hybrid R4, Outsider, Signer, R20 et Recent40 : aucun journal nouveau dans la fenêtre; cela ne prouve pas une panne, et leur fraîcheur métier exacte reste non vérifiable par ces logs seuls.
+
+### HTTP, facturation, incidents et marché
+
+- Recent40 `POST /candles` : 0 requête sur 1 h et 24 h; aucun webhook accepté ni 409. État volontairement bloqué inchangé.
+- CONTINUATION `POST /continuation/webhook` : 0 requête sur 1 h et 24 h; lot 78/78 et fréquence 499 restent NON VÉRIFIÉS.
+- R20 : `GET /monitor` 120/120 en 2xx et `GET /guardian` 60/60 en 2xx sur 1 h; l'accessibilité ne contredit pas le payload Guardian bloqué.
+- Gmail : aucun nouveau courriel Railway de limite, arrêt, ressources ou failure dans les deux dernières heures. Le cap monétaire actuel reste non vérifié.
+- Issues #63/#64/#65 relues comme référentiels; aucun élément nouveau observé modifiant l'état de reprise.
+- Hyperliquid officiel : All Systems Operational, L1 et API opérationnelles, aucun incident déclaré le 5 décembre et aucune maintenance future affichée dans les 24 h : https://hyperliquid.statuspage.io/
+- Telegram : aucun nouveau défaut de notification observé et aucune alerte envoyée par cette garde; aucune livraison spécifique n'est revendiquée sans message_id associé.
+
+### Action et limites
+
+- Conserver tous les verrous; aucune mutation, ordre, replay, désactivation ou modification de risque.
+- Continuer à contrôler REBOND et TRIPLE avec preuve native individuelle des stops dès qu'elle devient disponible.
+- Le bilan six heures de CASCADE devient pertinent vers 00:33 EST si `floorHit` persiste sans correctif; ne pas dupliquer l'alerte avant ce seuil en l'absence d'aggravation.
+- Cette garde horaire est complémentaire et ne garantit ni détection immédiate ni livraison Telegram; une surveillance externe plus fréquente reste nécessaire.
