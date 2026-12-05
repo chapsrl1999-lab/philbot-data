@@ -3156,3 +3156,31 @@ Contrôle indépendant hors Railway, strictement en lecture seule sur les bots. 
 - Issues #63, #64 et #65 : toujours ouvertes, sans mise à jour récente modifiant l'état de reprise.
 - Hyperliquid officiel à 03:31 EST : All Systems Operational, L1/API opérationnelles, aucun incident le 5 décembre et aucune maintenance future affichée dans les 24 h : https://hyperliquid.statuspage.io/
 - Cette garde horaire est complémentaire et ne garantit ni détection immédiate ni livraison Telegram; une surveillance externe plus fréquente reste nécessaire.
+
+
+## ALERTE indépendante — indisponibilité transitoire des lectures Hyperliquid — 2026-12-05 04:20 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule. Fenêtre principale : 03:31–04:20 EST (08:31–09:20Z). Révision de départ relue : blob `ab10fcfc6d57be492fb8ddaea0c03c12da3f662f`.
+
+### Nouvel incident confirmé et résorbé
+
+- **RAFALE3 / Hyperliquid : source de positions indisponible environ trois minutes.** Health passe de OK à CRITICAL à 03:39:39 EST : RAFALE3 de 6 positions suivies/protégées à 0/0 avec `POSITION_DETAILS_UNAVAILABLE`; l'agrégat global tombe de 46/46 positions et 6/6 SL natifs requis à 40/40 et 0/0. Ce 0/0 signifie lecture impossible, pas positions ou stops absents.
+- Journaux RAFALE3 de 03:39:37 à 03:42:21 EST : 35 échecs de lecture sur sept adresses suivies, dont 25 réponses `502 Bad Gateway` et 10 `Request aborted`. Health précise `RAFALE3_ACCOUNT_READ_UNAVAILABLE`.
+- **R20 / Hyperliquid :** au même instant, l'événement structuré Health indique `mode=DRAIN_ONLY`, `accountReadable=false`, `executionReady=false`. Guardian à 03:39:56 EST relève en plus `SOURCE_UNAVAILABLE` et `TRADE_CONFIRMED_TELEGRAM_MISSING`, avec le blocage connu `EXECUTION_NOT_READY`. La route `GET /monitor` a produit un HTTP 499 à 03:40:50 EST après 14,559 s; les lectures suivantes répondent 200.
+- **Notification interne non prouvée :** l'alerte Health RAFALE3 à 03:41:49 EST a été filtrée localement (`TG-CACHÉ`), `deliveryVerified=false`, `receipt=none`; la résolution a subi le même filtrage. Guardian n'expose aucun `message_id` pour `TRADE_CONFIRMED_TELEGRAM_MISSING`. Cette garde ChatGPT constitue donc l'escalade indépendante; aucune livraison Telegram native n'est revendiquée.
+- **Rétablissement observé :** à 03:42:40 EST, Health revient à 46/46 positions, 20/20 conformité, 6/6 SL natifs requis, RAFALE3 6/6 suivies/protégées et zéro incident. À 03:42:58 EST, Guardian revient à son état de fond connu (R20 `EXECUTION_NOT_READY` + `EXTRA_SOURCE_UNHEALTHY`). À 04:01 EST, RAFALE3 traite 31/31 actifs 1 h et 16/16 actifs 30 min, zéro erreur de cycle et zéro signal. À 04:19 EST, Health reste OK.
+- La page officielle Hyperliquid affiche toujours « All Systems Operational » et aucun incident le 5 décembre; cette absence d'annonce ne contredit pas l'échec observé dans les journaux PhilBot : https://hyperliquid.statuspage.io/
+
+### Risque et action de reprise
+
+- Risque pendant la fenêtre : incapacité à certifier les positions et stops natifs RAFALE3/R20; aucun stop absent, ordre doublé ou perte d'exécution n'est prouvé. Le code Guardian `TRADE_CONFIRMED_TELEGRAM_MISSING` doit être réconcilié avec le compte R20 et le journal de notifications; l'actif et l'identifiant du trade ne sont pas exposés par les logs accessibles.
+- Action immédiate de maintenance autorisée : vérifier en lecture seule l'historique natif Hyperliquid 03:38–03:43 EST, les six positions/stops RAFALE3 et tout trade R20 confirmé, puis apparier chaque notification à un `message_id` Telegram. Ne pas rejouer de signal et ne pas modifier les ordres depuis cette garde.
+- Conserver R20 en **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian** tant que `executionReady=false`; ne pas interpréter les HTTP 200 comme disponibilité métier.
+
+### Autres contrôles
+
+- CASCADE/QUATRE reste bloqué par `floorHit=true`, deux positions réelles et quatre simulées à 04:15 EST; incident connu, pas de renotification identique avant le bilan de 07:14 EST sans aggravation.
+- REBOND à 04:08 EST : 48 positions, 48 stops déclarés, équité 583,05 USD, exposition 1 026,78 USD (1,76×), aucune erreur. TRIPLE à 04:09 EST : aucune entrée/sortie, Health 26/26 suivies.
+- Recent40 `POST /candles` : 0 requête sur 1 h et 24 h. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h et 24 h; 78/78 strict et 499 NON VÉRIFIÉS.
+- Aucun nouveau déploiement créé. Gmail : aucun nouveau courriel Railway de hard limit, arrêt, ressources ou failure dans les deux dernières heures; usage et cap courants non vérifiés.
+- Aucun ordre, replay, changement de risque, rollback, déploiement ou désactivation effectué.
