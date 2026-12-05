@@ -1,0 +1,5 @@
+GASCMDUSD : cette passe 2 reçus, 0 vides, 0 en erreur ; en main 3417 jours (11 années finies), 70649 heures (143 mois finis)
+XAUUSD : cette passe 3 reçus, 0 vides, 1 en erreur ; en main 3420 jours (11 années finies), 70077 heures (142 mois finis)
+JPNIDXJPY : cette passe 3 reçus, 0 vides, 2 en erreur ; en main 3255 jours (11 années finies), 65726 heures (141 mois finis)
+USDCHF : cette passe 2 reçus, 0 vides, 2 en erreur ; en main 3440 jours (11 années finies), 73274 heures (141 mois finis)
+195 s
