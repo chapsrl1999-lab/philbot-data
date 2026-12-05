@@ -3064,3 +3064,32 @@ Contrôle indépendant hors Railway, strictement en lecture seule. Fenêtre prin
 - Continuer à contrôler REBOND et TRIPLE avec preuve native individuelle des stops dès qu'elle devient disponible.
 - Le bilan six heures de CASCADE devient pertinent vers 00:33 EST si `floorHit` persiste sans correctif; ne pas dupliquer l'alerte avant ce seuil en l'absence d'aggravation.
 - Cette garde horaire est complémentaire et ne garantit ni détection immédiate ni livraison Telegram; une surveillance externe plus fréquente reste nécessaire.
+
+
+## Bilan six heures — CASCADE/QUATRE — 2026-12-05 01:14 EST (America/Toronto)
+
+Contrôle indépendant hors Railway, strictement en lecture seule. Révision de départ relue : blob `5e682b83ed6dfa19d99779b2fb35a77bda600a4f`.
+
+### Panne active à republier
+
+- **CASCADE/QUATRE — Bitunix LIVE : admissions toujours bloquées depuis l'alerte initiale de 18:33 EST, soit environ 6 h 41 sans preuve de correction.**
+- Dernière preuve à 01:10 EST : cadence 5 min intacte, `regimeReady=true`, flux direct, `missing=0`, équité réelle 299,04 USD, deux positions réelles, `floorHit=true`, aucune erreur de lecture.
+- Déploiement Railway toujours SUCCESS `0ca71ef8-ba41-435e-bc56-26adbec04e7f`, commit `73a7913df3ddb011475054e43a149c5660483b23`; aucun déploiement correctif depuis l'alerte.
+- Le service continue de gérer les positions existantes et a vu une position réelle se fermer durant la fenêtre précédente, mais **les nouvelles entrées restent impossibles** tant que le plancher runtime reste déclenché.
+- Cause opérationnelle déjà prouvée : plancher runtime 1 000 000 USD incompatible avec l'équité réelle autour de 299 USD, alors que le plancher attendu de test était 72 USD. Railway SUCCESS ne rétablit pas la disponibilité métier.
+- Risque immédiat : stratégies CASCADE/QUATRE incapables d'admettre de nouveaux signaux; aucun signal périmé ne doit être rejoué. Les journaux de ce passage ne donnent pas la correspondance native individuelle des stops des deux positions; ne pas promettre leur garantie sans preuve supplémentaire.
+- Action de maintenance recommandée : examiner sous procédure autorisée la provenance/configuration du plancher 1 000 000 USD et restaurer uniquement la valeur approuvée après préflight, sans lever les verrous ni rejouer les signaux. Cette garde n'effectue aucune mutation.
+
+### Autres contrôles du passage
+
+- Health à 01:12 EST : 5/5 sources, 46/46 positions suivies, conformité 20/20, SL natifs 6/6, zéro critique/warning, Telegram `VERIFIED`. CASCADE n'est pas dans cette couverture.
+- Guardian à 01:02 EST : R20_HL reste `EXECUTION_NOT_READY` + `EXTRA_SOURCE_UNHEALTHY`; **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian**, incident connu inchangé. Withdrawal Control reste 401.
+- TRIPLE/BloFin : entrée short BTC P210 à 01:09 EST avec stop/cible déclarés. Health a obtenu un accusé Telegram natif `message_id=21238`; livraison de cette notification-ci prouvée. Health reste à 26/26 positions suivies, source ok, conformité agrégée inchangée; preuve OID/reduceOnly individuelle non visible.
+- REBOND/BloFin : 48 positions, 48 stops déclarés, équité 572,21 USD, exposition 1 017,07 USD (1,78×) à 01:09 EST; aucune nouvelle erreur. OID/reduceOnly natifs individuels non exposés.
+- RAFALE3 : cycles 00:30 et 01:00 complets (16/16 et 31/31), zéro erreur de cycle; LIT `KLINE_INVALID` persiste, déjà connu.
+- Recent40 : `POST /candles` 0 sur 1 h et 24 h; événement structuré à 01:05 EST `entryBlockAlert=SENT`, sans message_id natif dans cette ligne. Il ne prouve ni une livraison Telegram ni un échec de livraison; blocage volontaire inchangé.
+- CONTINUATION : `POST /continuation/webhook` 0 sur 1 h et 24 h; lot 78/78 et 499 NON VÉRIFIÉS.
+- R20 : 120/120 `GET /monitor` et 60/60 `GET /guardian` en 2xx sur 1 h; HTTP accessible, métier bloqué selon payload.
+- Gmail : aucun nouveau courriel Railway de hard limit, arrêt, ressources ou failure sur les deux dernières heures; cap actuel non vérifié.
+- Hyperliquid officiel : All Systems Operational, L1/API opérationnelles, aucun incident déclaré le 5 décembre ni maintenance future affichée dans les 24 h : https://hyperliquid.statuspage.io/
+- Aucun ordre, replay, changement de risque, rollback ou désactivation exécuté. Prochain bilan CASCADE vers 07:14 EST si la panne persiste sans preuve de correction; alerte immédiate seulement en cas d'aggravation.
