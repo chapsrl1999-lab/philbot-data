@@ -3276,3 +3276,32 @@ Contrôle strictement en lecture seule. Révision de départ relue : blob `c492b
 - TRIPLE a achevé le cycle 07:00 à 07:11:33 EST après 315 s, trois entrées short LINK/WLD/LTC avec stops/cibles déclarés, puis `BARRE` complète; aucun `message_id` individuel n'est exposé. Health reste 26 positions suivies et agrégat 6/6 SL natifs requis.
 - Recent40 et CONTINUATION : 0 POST sur 1 h et 24 h. R20 : 180/180 HTTP 2xx. Aucun nouveau mail Railway critique. Hyperliquid officiel reste opérationnel, sans maintenance future affichée.
 - Aucun ordre, replay, modification de risque, déverrouillage ou rollback effectué.
+
+
+## Alerte indépendante — 2026-12-05 09:22:40 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule des bots. Révision de départ relue : blob `b17420618002f9551365dcd242dc92de8e0754b6`. Aucune mutation de bot, ordre, stop, variable, risque, replay, rollback ou déploiement effectuée par cette garde; seule cette trace d'exploitation est écrite.
+
+### Changement CASCADE/QUATRE à réconcilier avant toute admission
+
+- Avant le déploiement, l'incident d'admission s'est aggravé : à 09:00 EST, 13 slots simulés contre 2 positions réelles, puis 12/2 à 09:05, équité réelle 308,56 USD, `floorHit=true`, flux direct et `missing=0`.
+- Nouveau déploiement Railway `9b4a8e2a-bb3b-4a86-ae9b-e8257e4085a2`, SUCCESS à 09:08:03 EST, commit réel/source concordants `0132552dcf45b98f681ddfe807384fa447f98e72`. Le diff ajoute uniquement un frein aux achats de chute/2e jambe lorsque BTC perd plus que le seuil 24 h configuré; il ne modifie pas le calcul du plancher. Sous-suite runtime : 32/32 tests passés; le message de commit annonce 47/47.
+- Au premier relevé complet postdéploiement, 09:20:13 EST : 5 slots simulés, 2 positions réelles, équité réelle 306,83 USD, `floorHit=false`, aucune erreur réelle, flux direct, `missing=0`. Le plancher est donc passé de bloqué à non bloqué malgré une équité plus basse. Les valeurs Railway sont masquées : la valeur courante de `CASCADE_FLOOR_USDT` et l'intention de configuration ne sont pas vérifiables par cette garde.
+- **Risque :** les nouvelles admissions peuvent redevenir possibles alors que la réconciliation du seuil/réserve n'est pas prouvée. Le frein BTC ne couvre que les achats de chute et 2e jambe; il n'est pas équivalent à un plancher général. Action immédiate de maintenance : comparer en lecture seule la valeur effective et l'historique de `CASCADE_FLOOR_USDT`, l'intention approuvée et la réserve native; ne pas se fier au seul SUCCESS et ne pas réarmer/modifier depuis cette garde.
+- Au démarrage, 47 symboles sans contrat Bitunix ont été journalisés; le cycle suivant s'est néanmoins achevé sans erreur réelle. Cette liste n'est pas convertie en trades manqués.
+
+### REBOND/BloFin — politique des stops modifiée, un seul cycle validé
+
+- Nouveau déploiement Railway `b842bee7-440e-4fff-ab26-c56328c21ea2`, SUCCESS final à 09:09:12 EST, commit réel/source concordants `638e528ce58a5b3c64a30b32460f5b9266b91258`. La règle de stop catastrophe passe du fixe 35 % à `8 × U` par crypto, bornée 5–90 %, avec pose du nouveau stop avant annulation de l'ancien.
+- Cycle 09:08–09:09 EST : 48 remplacements de stops journalisés, distances 13,3–90,0 %, dont 7 au plafond 90 %; aucune erreur/refus/annulation échouée journalisée. Bilan : 48 positions, 48 stops déclarés, équité 562,58 USD, exposition 996,29 USD (1,77×), marge initiale estimée 7 %.
+- Il ne s'agit pas de stops absents, mais d'un changement matériel de distance/protection pouvant accroître la perte avant déclenchement. Les OID/reduceOnly individuels ne sont pas exposés et Health ne couvre pas REBOND. Un seul cycle postdéploiement a été observé; le second reste **NON VÉRIFIÉ**. Le correctif antérieur BloFin 102167 a, lui, traversé les cycles 08:05 et 09:08 sans erreur visible, mais le dernier déploiement le supplante.
+
+### Couverture complémentaire
+
+- Health à 09:19:49 EST : OK, 5/5 sources, 46/46 positions, conformité 20/20, 6/6 SL natifs requis, zéro critique/warning, Telegram `VERIFIED`; cette couverture exclut CASCADE et REBOND.
+- Guardian à 09:18:08 EST : R20 `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING, sans transition. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 HTTP : 179/179 2xx sur 1 h; disponibilité HTTP distincte du blocage métier.
+- RAFALE3 : cycles 08:00/08:30/09:00 EST complets (31/31 en 1 h, 16/16 en 30 min), zéro erreur de cycle; LITUSDT `KLINE_INVALID` connu persiste. Health lit 6/6 positions suivies/protégées alors que le moteur indique 7 slots ouverts; aucune exposition sans stop n'est prouvée.
+- TRIPLE : cycle 09:00 achevé à 09:09:22 EST après 182 s, trois entrées short XRP/BNB/TAO avec stop et cible déclarés; Health reste à 26 positions et 2 protections affichées. La correspondance native individuelle et les `message_id` Telegram ne sont pas exposés.
+- Recent40 `POST /candles` : 0 sur 1 h et 24 h; aucun 409 ni webhook accepté. CONTINUATION `POST /continuation/webhook` : 0 sur 1 h et 24 h; 78/78 et 499 restent NON VÉRIFIÉS. Issues #63/#64/#65 restent ouvertes.
+- Gmail : aucun nouveau courriel Railway de hard limit, arrêt, warning ressources ou failure dans les deux dernières heures; usage/cap courants non accessibles, aucun plafond supposé.
+- Hyperliquid officiel à 09:22 EST : All Systems Operational. La maintenance réseau du 5 décembre 03:30–03:50 EST est terminée; aucune fenêtre future affichée dans les 24 h.
