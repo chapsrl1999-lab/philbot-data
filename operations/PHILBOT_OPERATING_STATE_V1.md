@@ -3474,3 +3474,21 @@ Contrôle externe strictement en lecture seule. Révision de départ relue : blo
 - RECENT40 `POST /candles` : 0 requête sur 1 h et 24 h. CONTINUATION `POST /continuation/webhook` : 0 requête sur 1 h; 78/78 et fréquence 499 restent NON VÉRIFIÉS.
 - Gmail : aucun nouveau courriel Railway dans les deux dernières heures; aucun hard stop, arrêt de déploiement ou warning ressources nouveau n'est prouvé. L'usage/cap actuels restent non exposés au connecteur.
 - Hyperliquid officiel : All Systems Operational; la maintenance réseau du matin est terminée et aucune nouvelle fenêtre future n'est visible dans les 24 h.
+
+
+## Suivi indépendant — 2026-12-05 19:18:15 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule. Révision de départ relue : blob `b7dd717ded309f6f668957625d6dc7e751e0ba9b`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- CASCADE/QUATRE Bitunix : les 4 positions réelles signalées à 18:05 persistent sur tous les relevés jusqu'à 19:15:12 EST; aucune cinquième admission ni réduction n'est visible. Équité réelle passée de 305,59 USD à 299,70 USD, `floorHit=false`, flux direct, `missing=0`, `real.error=null`. L'actif, les OID et la correspondance individuelle des stops natifs restent non exposés; CASCADE demeure hors Health/Guardian. La baisse sous 300 USD est consignée comme aggravation de l'exposition déjà alertée, sans preuve d'un nouvel incident distinct ni d'un stop absent.
+- REBOND/BloFin : cycle 19:09–19:09:45 EST, déploiement inchangé `bd3ba45b-ce67-4f73-aeb9-4ea8f0c80748`; annonce encore `ouvertures actives` sans marqueur FILET, avec 48 positions et 48 stops, équité 577,41 USD, exposition 978,88 USD (1,70×). Le défaut de persistance du filet 24 h reste actif mais aucune nouvelle position ni erreur de stop ne justifie une alerte répétée.
+- TRIPLE/BloFin : cycle 19:06–19:09 chargé en 181 s, 110 actifs, aucune entrée, 24 stops de flux posés, `problemes=0`, barre publiée avec 35 pièces et équité 517,36 USD. Les cinq `FLUX_ABSENT_BLOFIN` connus persistent; aucune `ENTREE_PERIMEE`.
+- Health à 19:16:23 EST : OK, 5/5 sources, 47/47 positions suivies, conformité 20/20, 6/6 SL natifs requis, zéro échec d'exécution/pipeline stall/critique/warning, Telegram `VERIFIED`. Détail inchangé : TRIPLE 27/27, RAFALE3 6/6, SWING 14/14; CASCADE et REBOND restent hors couverture.
+- Guardian à 19:03:31 EST : R20 `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING, sans transition. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 reste joignable avec 180/180 HTTP 2xx sur 1 h; le sous-contrôle withdrawal répond encore HTTP 401, lacune d'accès et non preuve de panne générale.
+- RAFALE3 : cycles 18:30 puis 19:00 achevés; 31 actifs 1 h et 16 actifs 30 min traités, zéro erreur de cycle. Le défaut connu `LITUSDT KLINE_INVALID` persiste sur V2.
+- RECENT40 : `POST /candles` = 0 sur 1 h et 24 h; Health affiche 63/63 contextes mais `lastBatchComplete=false` et dernier traitement figé au 20 novembre. Une trace structurée `entryBlockAlert=SENT` à 19:06 ne fournit aucun `message_id` Telegram natif et ne prouve pas la livraison. Incident connu, sans nouvelle estimation de trades manqués.
+- CONTINUATION : `POST /continuation/webhook` = 0 sur 1 h et 24 h; 78/78, complétude stricte et fréquence 499 restent NON VÉRIFIÉS.
+- HYBRID R4, OUTSIDER, DP60 et le contrôle CASCADE n'ont fourni aucune ligne runtime dans la fenêtre malgré des déploiements SUCCESS; leur disponibilité métier n'est pas recertifiée par ce seul statut.
+- Gmail : aucun nouveau courriel Railway dans les deux dernières heures; aucun hard stop, arrêt de déploiement ni warning ressources nouveau n'est prouvé. Le cap et l'usage courants restent non exposés au connecteur.
+- Hyperliquid officiel : All Systems Operational; la maintenance réseau du 5 décembre est terminée et aucune nouvelle fenêtre future n'est visible dans les 24 h.
+- Aucun nouvel incident distinct nécessitant une notification urgente n'est confirmé pendant ce passage. Les incidents CASCADE, REBOND, R20 et RECENT40 restent actifs selon les limites décrites.
