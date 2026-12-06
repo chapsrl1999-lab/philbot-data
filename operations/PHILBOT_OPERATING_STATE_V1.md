@@ -3630,3 +3630,21 @@ Contrôle externe strictement en lecture seule depuis le suivi de 00:37 EST. Ré
 - Gmail : aucun nouveau courriel Railway dans les trois dernières heures; aucun hard stop, arrêt de déploiements, failure ou warning ressources nouveau. Usage et hard limit courants non exposés.
 - Hyperliquid officiel : All Systems Operational; aucun incident le 6 décembre et aucune maintenance future visible dans les 24 h. La maintenance du 5 décembre est terminée.
 - Aucun nouvel incident distinct nécessitant une notification urgente n'est confirmé. Les incidents REBOND, R20, RECENT40 et les limites de couverture CASCADE restent actifs selon les preuves ci-dessus.
+
+
+## Suivi indépendant — 2026-12-06 02:47:26 EST (America/Toronto) — ALERTE R20 SOURCE INTERMITTENTE
+
+Contrôle externe strictement en lecture seule depuis le suivi de 02:12 EST. Révision de départ relue : blob `2e014a11ff4e50982bc3f483b46c05117327a8f2`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- **Nouvelle anomalie confirmée :** Guardian a ajouté `SOURCE_UNAVAILABLE` CRITICAL pour `R20_HL/HYPERLIQUID` à 02:32:40 EST, l'a retiré à 02:33:39, l'a ajouté de nouveau à 02:34:40, puis l'a retiré à 02:37:42. Deux pertes temporaires de source sont donc prouvées en moins de trois minutes.
+- Cette anomalie n'est pas une coupure Railway générale : le service R20 a répondu HTTP 200 à chaque minute de 02:20 à 02:46 sur `/monitor` (2/min) et `/guardian` (1/min). Guardian affichait `source=ok` au niveau de son propre poller. L'inférence la plus prudente est une indisponibilité sémantique/intermittence du contenu métier R20, pas un arrêt du conteneur ni de Hyperliquid.
+- À 02:37:42, la liste Guardian est revenue à l'état actif connu : `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** Le retrait de `SOURCE_UNAVAILABLE` ne prouve ni correction durable ni disponibilité de trading.
+- Couverture et risque : durant les fenêtres `SOURCE_UNAVAILABLE`, Guardian ne pouvait pas certifier l'état métier R20, notamment positions et protections. Aucune position exposée sans stop ni ordre incohérent n'est démontré par les preuves accessibles; ces éléments restent NON VÉRIFIÉS. Health ne couvre pas R20 dans ses 5/5 sources.
+- Action immédiate exploitable : conserver le blocage d'admission; examiner lors d'une maintenance autorisée le payload métier R20 servi à Guardian (fraîcheur, schéma, `executionReady/liveReady`, compte, positions/stops et cause des bascules), puis exiger plusieurs polls consécutifs sans `SOURCE_UNAVAILABLE`. Aucun replay, redémarrage ou réarmement automatique.
+- Aucun nouveau déploiement, échec/crash ou changement de commit dans les quatre projets.
+- Health à 02:45:41 EST reste OK : 5/5 sources, 44/44 positions, conformité 20/20, 6/6 SL natifs requis, zéro échec/stall/critique/warning, Telegram `VERIFIED`. CASCADE, REBOND et R20 restent hors de cette couverture.
+- RAFALE3 : cycle 30 min de 02:30, 16/16 actifs, zéro signal, zéro erreur. CASCADE/QUATRE : 7 relevés de 02:15 à 02:45, 4 positions réelles constantes, équité 302,08–303,39 USD, dernier relevé 302,68 USD, flux direct, `missing=0`, aucune erreur. BANDE/CYCLE : 0 position réelle, équité 9,71 USD, aucune erreur.
+- RECENT40 : `POST /candles` = 0 sur 1 h et 24 h; aucun 409 observé. CONTINUATION : `POST /continuation/webhook` = 0 sur 1 h et 24 h; 78/78 et 499 restent NON VÉRIFIÉS.
+- Gmail : aucun nouveau courriel Railway dans la dernière heure; aucun hard stop, arrêt de déploiements, failure ou warning ressources nouveau. Usage et hard limit courants non exposés.
+- Hyperliquid officiel : All Systems Operational, aucun incident déclaré le 6 décembre et aucune maintenance future visible dans les 24 h.
+- Une alerte ChatGPT indépendante est déclenchée pour cette nouvelle intermittence R20; aucune preuve de livraison Telegram native n'est revendiquée.
