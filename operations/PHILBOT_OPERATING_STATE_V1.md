@@ -3492,3 +3492,18 @@ Contrôle externe strictement en lecture seule. Révision de départ relue : blo
 - Gmail : aucun nouveau courriel Railway dans les deux dernières heures; aucun hard stop, arrêt de déploiement ni warning ressources nouveau n'est prouvé. Le cap et l'usage courants restent non exposés au connecteur.
 - Hyperliquid officiel : All Systems Operational; la maintenance réseau du 5 décembre est terminée et aucune nouvelle fenêtre future n'est visible dans les 24 h.
 - Aucun nouvel incident distinct nécessitant une notification urgente n'est confirmé pendant ce passage. Les incidents CASCADE, REBOND, R20 et RECENT40 restent actifs selon les limites décrites.
+
+
+## Suivi indépendant — 2026-12-05 19:46:52 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule. Révision de départ relue : blob `cbc22c32911fa5cc101275274a99ea06addbfe15`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- Passage ciblé depuis le contrôle de 19:18 EST, sans nouveau déploiement.
+- CASCADE/QUATRE : 4 positions réelles inchangées sur six relevés de 19:20 à 19:45 EST; équité réelle 297,08–299,84 USD, dernier relevé 299,84 USD, `floorHit=false`, flux direct, `missing=0`, `real.error=null`. Aucun nouvel actif, OID ou stop natif individuel n'est exposé; l'incident signalé à 18:16 reste actif, sans nouvelle admission ni preuve de stop absent.
+- Health reste OK sur 5/5 sources, 47/47 positions suivies, conformité 20/20, 6/6 SL natifs requis, zéro critique/warning, Telegram `VERIFIED`; TRIPLE 27/27, RAFALE3 6/6 et SWING 14/14. CASCADE et REBOND restent hors couverture.
+- Guardian à 19:33:24 EST reste CRITICAL : R20 `EXECUTION_NOT_READY` + `EXTRA_SOURCE_UNHEALTHY`; `transitions=1` mais la liste active est inchangée. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** Le sous-contrôle withdrawal retourne encore HTTP 401; R20 reste joignable avec 180/180 HTTP 2xx sur 1 h.
+- RAFALE3 a terminé la barre 30 min de 19:30 avec 16/16 actifs, zéro signal et zéro erreur de cycle. Aucun nouveau cycle REBOND ou TRIPLE n'était attendu dans cette demi-heure.
+- RECENT40 `POST /candles` : 0 sur 1 h et 24 h; CONTINUATION `POST /continuation/webhook` : 0 sur 1 h. Les états de blocage connus restent inchangés et les webhooks acceptés ne sont pas supposés.
+- Gmail : aucun nouveau courriel Railway dans la dernière heure; aucun hard stop, arrêt de déploiements ni warning ressources nouveau n'est prouvé.
+- Hyperliquid officiel : All Systems Operational; maintenance du 5 décembre terminée et aucune nouvelle fenêtre future visible dans les 24 h.
+- Aucun nouvel incident distinct nécessitant une notification urgente n'est confirmé pendant ce passage.
