@@ -3648,3 +3648,22 @@ Contrôle externe strictement en lecture seule depuis le suivi de 02:12 EST. Ré
 - Gmail : aucun nouveau courriel Railway dans la dernière heure; aucun hard stop, arrêt de déploiements, failure ou warning ressources nouveau. Usage et hard limit courants non exposés.
 - Hyperliquid officiel : All Systems Operational, aucun incident déclaré le 6 décembre et aucune maintenance future visible dans les 24 h.
 - Une alerte ChatGPT indépendante est déclenchée pour cette nouvelle intermittence R20; aucune preuve de livraison Telegram native n'est revendiquée.
+
+
+## Suivi indépendant — 2026-12-06 04:27:02 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule depuis l'alerte de 02:47 EST. Révision de départ relue : blob `2905e3b3fe37a66e70375fcfbd1e355c4c1fc230`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- Déploiements : aucun nouveau déploiement, crash, failure ni changement en attente dans les quatre projets depuis 02:47 EST; les statuts SUCCESS seuls ne sont pas pris comme preuve métier.
+- Guardian : l'état actif connu demeure `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING pour R20. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** Une nouvelle occurrence isolée de `SOURCE_UNAVAILABLE` a été vue à 03:08:45 EST et absente au poll de 03:09:45; elle confirme l'intermittence déjà alertée à 02:47, sans nouvelle coupure persistante ni aggravation démontrée. R20 a continué de répondre HTTP 200 sur `/monitor` et `/guardian`; positions/stops R20 restent NON VÉRIFIÉS et Health ne couvre pas R20.
+- Health à 04:25:46 EST : 5/5 sources, 46/46 positions suivies/protégées selon contrat, conformité 20/20, 6/6 SL natifs requis, zéro échec d'exécution, stall, critique ou warning, Telegram `VERIFIED`. Répartition visible : RAFALE3 6, TRIPLE 26, Swing 14, BANDE/CYCLE 0, RECENT40 0. Ce total n'implique pas 46 stops natifs.
+- RAFALE3 : cycles 1 h de 04:00 (31 traités, univers 28) et 30 min (16/16), zéro erreur de cycle; `LITUSDT KLINE_INVALID` continue de produire `DONNEES_SAUTEES`. Les logs moteur indiquent 7 ouverts alors que Health attribue 6 positions protégées; faute d'identité/compte natif supplémentaire, cet écart d'observabilité reste à examiner sans conclure à une position fantôme ou sans stop.
+- CASCADE/QUATRE : relevés cinq minutes continus, 4 positions réelles constantes, équité réelle 304,48–306,50 USD, flux direct, `missing=0`, aucune erreur; identité, OID et stops natifs individuels restent hors Health/Guardian.
+- BANDE/CYCLE : position réelle 0, équité 9,71 USD, flux direct, `regimeReady=true`, `missing=0`, aucune erreur. REBOND à 04:08 : 48 positions, 48 stops déclarés, équité 588,56 USD, exposition brute 989,61 USD (1,68×); la preuve native individuelle et le marqueur FILET restent non exposés.
+- TRIPLE : Health lit un état frais à 04:24:35 avec 26 positions suivies/protégées et zéro ordre en attente; aucune ligne runtime directe n'a été retournée dans la fenêtre, donc le cycle détaillé et les actifs `FLUX_ABSENT` ne sont pas recertifiés par les logs.
+- RECENT40 : `POST /candles` = 0 sur 1 h et 24 h; aucun 409 observé. Health reste 63/63 contextes mais `lastBatchComplete=false` et dernier traitement au 20 novembre : panne active connue, aucune preuve de reprise et aucun nombre de trades manqués inféré.
+- CONTINUATION : `POST /continuation/webhook` = 0 sur 1 h et 24 h; 78/78, complétude stricte et fréquence 499 restent NON VÉRIFIÉS. Aucun replay.
+- HYBRID R4, OUTSIDER, DP60 reader, signer et moteur R20 n'ont fourni aucune ligne runtime dans la fenêtre; leur disponibilité métier n'est pas recertifiée.
+- Gmail : aucun nouveau courriel Railway dans les trois dernières heures; aucun hard stop, arrêt de déploiements, failure ou warning ressources nouveau. Usage et hard limit courants non exposés.
+- Hyperliquid officiel : All Systems Operational, aucun incident déclaré le 6 décembre; la maintenance réseau du 5 décembre 08:30–08:50 UTC est terminée et aucune fenêtre future visible dans les 24 h.
+- Aucun nouvel incident distinct nécessitant une nouvelle notification urgente n'est confirmé. La récidive R20 est ajoutée à l'incident déjà alerté, sans alerte identique répétée.
