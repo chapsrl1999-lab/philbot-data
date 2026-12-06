@@ -3882,3 +3882,18 @@ Contrôle différentiel externe strictement en lecture seule depuis 16:01:26 EST
 - Aucun nouveau déploiement, crash, failure ou changement en attente dans les quatre projets depuis 16:01. Gmail : aucun nouveau courriel Railway pertinent dans les trois dernières heures; usage et hard limit courants non exposés.
 - Hyperliquid officiel : All Systems Operational, aucun incident déclaré le 6 décembre; maintenance du 5 décembre terminée et aucune nouvelle fenêtre visible dans les 24 h.
 - Aucun nouvel incident distinct ni aggravation significative; aucune alerte répétitive envoyée. La garde horaire reste complémentaire et ne garantit ni notification immédiate ni livraison Telegram native.
+
+
+## Suivi indépendant — 2026-12-06 18:31:19 EST (America/Toronto)
+
+Contrôle différentiel externe strictement en lecture seule depuis 17:17:34 EST. Révision de départ relue : blob `cc207022d4b73133a427b0dcbe9da6f2c544269e`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- R20 : aucune nouvelle activation `SOURCE_UNAVAILABLE` dans la fenêtre; les états Guardian de 17:19, 17:34, 17:49, 18:04 et 18:19 EST restent sur `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING, sans transition. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** La dernière perte de source connue reste retirée depuis 15:41, sans preuve suffisante de reprise métier. Le sous-contrôle `WITHDRAWAL` demeure HTTP 401 toutes les quinze minutes environ.
+- CASCADE/QUATRE est resté à 7 positions réelles jusqu'à 18:00, puis est remonté à 8 à 18:05 et reste à 8 jusqu'à 18:30. Le compteur moteur passe de `open=8` à `open=9`, `trades=50`; `real.error=null`, `floorHit=false`, flux direct, `missing=0`. Cette remontée n'excède pas le pic de 8 déjà alerté. CASCADE reste hors Health/Guardian et la correspondance native individuelle position/stop demeure NON VÉRIFIÉE.
+- Health à 18:30:03 EST : OK sur 5/5 sources, 46/46 positions suivies selon contrat, conformité 19/19, 5/5 SL natifs requis, zéro échec/stall/critique/warning, Telegram `VERIFIED`. Ne pas écrire « 46 positions avec SL »; R20, CASCADE et REBOND restent hors périmètre.
+- RAFALE3 : clôtures 17:30 et 18:00 EST complètes, 16/16 en 30 min et 30/30 en 1 h (univers 28), 5 positions, zéro erreur de cycle. `LITUSDT KLINE_INVALID` persiste sans halt global.
+- Triple Moteur : cycle 18:09 avec 20 stops natifs posés, 0 problème. REBOND : 48 positions et 48 stops déclarés, équité 613,43 USD, exposition 1,72×; preuve native individuelle hors logs.
+- RECENT40 : `POST /candles` = 0 sur 1 h et 24 h; aucun 409 observable. Scan 63/63, mais `lastBatchComplete=false` et `lastProcessedAt` figé au 20 novembre; incident connu actif sans preuve de correction. CONTINUATION : `POST /continuation/webhook` = 0 sur 1 h; 78/78 et fréquence 499 restent NON VÉRIFIÉS.
+- Aucun nouveau déploiement, crash, failure ou changement en attente dans les quatre projets depuis 17:17. Gmail : aucun nouveau courriel Railway pertinent dans les trois dernières heures; usage et hard limit courants non exposés.
+- Hyperliquid officiel : All Systems Operational, aucun incident déclaré le 6 décembre; maintenance du 5 décembre terminée et aucune nouvelle fenêtre visible dans les 24 h.
+- Aucun nouvel incident distinct ni aggravation significative; aucune alerte répétitive envoyée. La garde horaire reste complémentaire et ne garantit ni notification immédiate ni livraison Telegram native.
