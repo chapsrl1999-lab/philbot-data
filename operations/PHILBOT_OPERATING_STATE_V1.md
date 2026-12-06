@@ -3703,3 +3703,23 @@ Contrôle externe strictement en lecture seule depuis 04:47 EST. Révision de d�
 - Gmail : aucun nouveau courriel Railway dans les trois dernières heures; aucun hard stop, arrêt de déploiements, failure ou warning ressources nouveau. Usage et hard limit courants non exposés.
 - Hyperliquid officiel : All Systems Operational, aucun incident déclaré le 6 décembre; aucune maintenance future visible dans les 24 h. La maintenance du 5 décembre est terminée.
 - Aucun nouvel incident distinct ni aggravation significative nécessitant une notification urgente n'est confirmé.
+
+
+## Suivi indépendant — 2026-12-06 06:38:12 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule depuis 05:32 EST. Révision de départ relue : blob `6caaa0603fedaa84e80433efb9c1b0b59c9ebb17`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- Aucun nouveau déploiement, crash, failure, changement en attente ni modification de service dans les quatre projets. Le proxy shadow historique demeure SLEEPING depuis le 29 octobre, sans changement.
+- Guardian à 06:33:52 EST : source du poller `ok`, état actif inchangé `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING pour R20, aucune nouvelle occurrence de `SOURCE_UNAVAILABLE`. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 a répondu HTTP 200 pendant toute la fenêtre sur `/monitor` (132) et `/guardian` (66); positions/stops R20 restent NON VÉRIFIÉS et hors Health.
+- Le sous-contrôle `WITHDRAWAL` reste en HTTP 401 toutes les 15 minutes, lacune connue de couverture des retraits sans preuve de panne d'ordre nouvelle.
+- Health à 06:37:40 EST : 5/5 sources, 47/47 positions suivies/protégées selon contrat, conformité 20/20, 6/6 SL natifs requis, zéro échec d'exécution, stall, critique ou warning, Telegram `VERIFIED`. Répartition inchangée : RAFALE3 6, TRIPLE 27, Swing 14, BANDE/CYCLE 0, RECENT40 0. Ce total ne signifie pas 47 stops natifs.
+- L'état RAFALE3 est lisible et sans erreur, zéro ordre en attente; `persistenceExpected=true` mais `persistentMounted=null`, donc le montage persistant n'est pas certifié par ce diagnostic. La source reste `ok=true`, mais cette absence de preuve ne doit pas être transformée en panne native.
+- RAFALE3 : cycles 1 h de 06:00 (31 traités, univers 28) et 30 min de 06:00/06:30 (16/16), zéro signal et zéro erreur de cycle; `LITUSDT KLINE_INVALID` continue de produire `DONNEES_SAUTEES`. Le moteur affiche 7 ouverts alors que Health attribue 6 positions protégées; écart d'observabilité toujours non résolu.
+- CASCADE/QUATRE : treize relevés de 05:35 à 06:35, 4 positions réelles constantes, équité 304,00–305,81 USD, flux direct, `missing=0`, aucune erreur; identité, OID et stops natifs individuels restent hors Health/Guardian.
+- BANDE/CYCLE : 0 position réelle, équité 9,71 USD, `regimeReady=true`, flux direct, `missing=0`, aucune erreur. REBOND à 06:08 : 48 positions, 48 stops déclarés, équité 608,75 USD, exposition brute 1009,59 USD (1,66×); preuve native individuelle et marqueur FILET restent non exposés.
+- RECENT40 : `POST /candles` = 0 sur 1 h et 24 h; aucun 409 observé. Health reste 63/63 contextes, `lastBatchComplete=false`, dernier traitement au 20 novembre : panne active connue, aucune preuve de reprise et aucun nombre de trades manqués inféré.
+- CONTINUATION : `POST /continuation/webhook` = 0 sur 1 h et 24 h; 78/78, complétude stricte et fréquence 499 restent NON VÉRIFIÉS. Aucun replay.
+- TRIPLE, HYBRID R4, OUTSIDER, DP60 reader, signer, moteur R20 et RECENT40 n'ont fourni aucune ligne runtime directe dans la fenêtre; leurs détails métier ne sont pas recertifiés au-delà de Health/HTTP.
+- Gmail : aucun nouveau courriel Railway dans les trois dernières heures; aucun hard stop, arrêt de déploiements, failure ou warning ressources nouveau. Usage et hard limit courants non exposés.
+- Hyperliquid officiel : All Systems Operational, aucun incident déclaré le 6 décembre; aucune maintenance future visible dans les 24 h. La maintenance du 5 décembre est terminée.
+- Aucun nouvel incident distinct ni aggravation significative nécessitant une notification urgente n'est confirmé.
