@@ -3610,3 +3610,23 @@ Contrôle externe strictement en lecture seule depuis le suivi de 00:25 EST. Ré
 - Gmail : aucun nouveau courriel Railway dans la dernière heure; aucun hard stop, arrêt de déploiements, failure ou warning ressources nouveau. Usage et hard limit courants non exposés.
 - Hyperliquid officiel : All Systems Operational; maintenance du 5 décembre terminée, aucune fenêtre future visible dans les 24 h.
 - Aucun nouvel incident distinct nécessitant une notification urgente n'est confirmé.
+
+
+## Suivi indépendant — 2026-12-06 02:12:25 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule depuis le suivi de 00:37 EST. Révision de départ relue : blob `0821e14081b20f5117fa4a3180d22afbe943fdec`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- Aucun nouveau déploiement, échec/crash ou changement de commit dans les quatre projets. Les services prioritaires restent déployés; `philbot-personal-snapshots` demeure l'auxiliaire sans déploiement connu. Une ancienne opération d'environnement vide est encore affichée comme staged dans un sous-contrôle CASCADE, sans changement effectif ni déploiement en cours.
+- Health à 02:07:37 EST : OK, 5/5 sources, 44/44 positions, conformité 20/20, 6/6 SL natifs requis, zéro échec d'exécution, zéro pipeline stall, zéro critique/warning, Telegram `VERIFIED`. Détail : RAFALE3 6/6, TRIPLE 24/24, SWING 14/14; CASCADE et REBOND restent hors couverture.
+- Guardian à 02:03:44 EST : R20 `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING; withdrawal HTTP 401 persistant. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 reste joignable avec 178/178 réponses HTTP 2xx sur l'heure contrôlée. Incident actif connu, sans transition matérielle.
+- CASCADE/QUATRE Bitunix : le moteur `philbot-cascade-shadow` a publié 18 relevés de 00:40 à 02:05 EST; 4 positions réelles constantes, équité réelle 303,09–304,13 USD, dernier relevé 303,98 USD, `floorHit=false`, flux direct, `missing=0`, `real.error=null`. Les lectures `GET /state` répondent HTTP 200. Le service `philbot-cascade-control-readonly` est en ligne mais silencieux; la disponibilité du moteur a donc été vérifiée directement et aucune panne CASCADE n'est déduite. L'identité des positions/OID/stops reste non exposée et CASCADE demeure hors Health/Guardian.
+- REBOND/BloFin : cycle 01:08 EST, 48 positions et 48 stops, ouvertures actives, équité réelle 573,57 USD, exposition 974,93 USD (1,70×). Le défaut connu d'absence de marqueur FILET persiste; aucune nouvelle admission ni erreur de stop n'est démontrée.
+- TRIPLE/BloFin : cycles de 01:06–01:09 et 02:06–02:09 achevés en 181 s, 110 actifs chargés, aucune entrée/sortie, 20 stops de flux natifs, `problemes=0`. Cinq `FLUX_ABSENT_BLOFIN` persistent (BTW, AKE, BULLA, PAXG, JCT), sans les convertir en trades manqués. Le cycle de 02:06 a été relu après son achèvement pour exclure un faux silence.
+- RAFALE3 : cycles 1 h de 01:00 et 02:00 = 31/31 traités, cycles 30 min = 16/16, zéro erreur de cycle. Le défaut connu `LITUSDT KLINE_INVALID` continue de produire `DONNEES_SAUTEES`; Health conserve 6/6 positions suivies/protégées.
+- BANDE/CYCLE BloFin : cycles horaires de 01:00 et 02:00 sans signal, position ni ordre; équité réelle 9,71 USD. Les relevés cinq minutes restent `regimeReady=true`, flux direct, `missing=0`, aucune erreur.
+- RECENT40 : `POST /candles` = 0 sur 1 h et 24 h; aucun 409 observé. Health affiche 63/63 contextes, `lastBatchComplete=false`, dernier traitement au 20 novembre. L'attribut structuré `entryBlockAlert=SENT` a été journalisé à 01:06 EST pour le blocage connu; il ne prouve pas une livraison Telegram native et aucun nombre de trades manqués n'est inféré.
+- CONTINUATION : `POST /continuation/webhook` = 0 sur 1 h et 24 h; 78/78, complétude stricte et fréquence 499 restent NON VÉRIFIÉS. Aucun replay.
+- HYBRID R4, OUTSIDER, DP60 reader, signer et R20 n'ont fourni aucune ligne runtime dans la fenêtre; leurs seuls statuts SUCCESS ne recertifient pas leur disponibilité métier.
+- Gmail : aucun nouveau courriel Railway dans les trois dernières heures; aucun hard stop, arrêt de déploiements, failure ou warning ressources nouveau. Usage et hard limit courants non exposés.
+- Hyperliquid officiel : All Systems Operational; aucun incident le 6 décembre et aucune maintenance future visible dans les 24 h. La maintenance du 5 décembre est terminée.
+- Aucun nouvel incident distinct nécessitant une notification urgente n'est confirmé. Les incidents REBOND, R20, RECENT40 et les limites de couverture CASCADE restent actifs selon les preuves ci-dessus.
