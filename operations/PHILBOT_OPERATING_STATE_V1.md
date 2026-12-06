@@ -3667,3 +3667,20 @@ Contrôle externe strictement en lecture seule depuis l'alerte de 02:47 EST. Ré
 - Gmail : aucun nouveau courriel Railway dans les trois dernières heures; aucun hard stop, arrêt de déploiements, failure ou warning ressources nouveau. Usage et hard limit courants non exposés.
 - Hyperliquid officiel : All Systems Operational, aucun incident déclaré le 6 décembre; la maintenance réseau du 5 décembre 08:30–08:50 UTC est terminée et aucune fenêtre future visible dans les 24 h.
 - Aucun nouvel incident distinct nécessitant une nouvelle notification urgente n'est confirmé. La récidive R20 est ajoutée à l'incident déjà alerté, sans alerte identique répétée.
+
+
+## Suivi indépendant — 2026-12-06 04:47:12 EST (America/Toronto)
+
+Contrôle différentiel externe strictement en lecture seule depuis 04:27 EST. Révision de départ relue : blob `df174464cafd01b0dc6200850b2165e233c76718`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- Aucun nouveau déploiement, crash, failure, changement en attente ni modification de service dans les quatre projets. Le service historique `philbot-control-shadow-read-proxy` reste SLEEPING depuis le 29 octobre et `philbot-personal-snapshots` n'a pas de déploiement; ce ne sont pas de nouveaux incidents.
+- Guardian à 04:33:44 EST : source du poller `ok`, état actif inchangé `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING pour R20; aucune nouvelle occurrence de `SOURCE_UNAVAILABLE` depuis 04:27. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** R20 a répondu HTTP 200 pendant toute la fenêtre sur `/monitor` (40) et `/guardian` (20); positions/stops R20 restent NON VÉRIFIÉS et hors couverture Health.
+- Health à 04:46:43 EST : 5/5 sources, 46/46 positions suivies/protégées selon contrat, conformité 20/20, 6/6 SL natifs requis, zéro échec d'exécution, stall, critique ou warning, Telegram `VERIFIED`. Répartition inchangée : RAFALE3 6, TRIPLE 26, Swing 14, BANDE/CYCLE 0, RECENT40 0. Ce total ne signifie pas 46 stops natifs.
+- RAFALE3 : clôture 30 min de 04:30 traitée 16/16, zéro signal et zéro erreur; le moteur continue d'afficher 7 ouverts alors que Health attribue 6 positions protégées, écart d'observabilité déjà consigné et non résolu.
+- CASCADE/QUATRE : quatre relevés de 04:30 à 04:45, 4 positions réelles constantes, équité 305,75–306,44 USD, flux direct, `missing=0`, aucune erreur. BANDE/CYCLE : 0 position réelle, équité 9,71 USD, `regimeReady=true`, flux direct, `missing=0`, aucune erreur.
+- RECENT40 : `POST /candles` = 0 sur 1 h et 24 h; aucun 409 observé. Health reste 63/63 contextes, `lastBatchComplete=false`, dernier traitement au 20 novembre : panne active connue, aucune preuve de reprise et aucun nombre de trades manqués inféré.
+- CONTINUATION : `POST /continuation/webhook` = 0 sur 1 h et 24 h; 78/78, complétude stricte et fréquence 499 restent NON VÉRIFIÉS. Aucun replay.
+- REBOND, TRIPLE, HYBRID R4, OUTSIDER, DP60 reader, signer, moteur R20 et RECENT40 n'ont fourni aucune ligne runtime directe dans cette fenêtre courte; leurs états détaillés ne sont pas recertifiés au-delà des preuves Health/HTTP disponibles.
+- Gmail : aucun nouveau courriel Railway dans les trois dernières heures; aucun hard stop, arrêt de déploiements, failure ou warning ressources nouveau. Usage et hard limit courants non exposés.
+- Hyperliquid officiel : All Systems Operational, aucun incident déclaré le 6 décembre; aucune maintenance future visible dans les 24 h. La maintenance du 5 décembre est terminée.
+- Aucun nouvel incident distinct ni aggravation significative nécessitant une notification urgente n'est confirmé.
