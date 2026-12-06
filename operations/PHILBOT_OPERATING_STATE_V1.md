@@ -3756,3 +3756,22 @@ Contrôle différentiel externe strictement en lecture seule depuis l'alerte de 
 - Aucun nouveau déploiement, crash, failure ou changement en attente. Gmail : aucun nouveau courriel Railway dans les deux dernières heures; usage et hard limit courants non exposés.
 - Hyperliquid officiel : All Systems Operational, aucun incident le 6 décembre et aucune maintenance future visible dans les 24 h.
 - Aucun nouvel incident distinct ni aggravation significative depuis l'alerte CASCADE; aucune alerte répétitive n'est envoyée.
+
+
+## Suivi indépendant — 2026-12-06 10:27:53 EST (America/Toronto) — MISE À JOUR ALERTE R20
+
+Contrôle externe strictement en lecture seule depuis 08:47 EST. Révision de départ relue : blob `e317fc4719302b37fc904aba7abb8f92d3e42432`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- **Nouvelles preuves matérielles sur l'incident R20 :** Guardian a ajouté `SOURCE_UNAVAILABLE` CRITICAL à 09:05:51, 10:11:54 et 10:24:54 EST. Chaque occurrence était absente au poll suivant, à 09:06:51, 10:12:55 et 10:25:55. Trois nouvelles pertes sémantiques d'environ une minute sont donc confirmées depuis le dernier bilan.
+- Ce n'est pas une coupure Railway générale : le service R20 a continué de répondre HTTP 200 sur `/monitor` (201), `/guardian` (100) et deux lectures `/health`; le seul 404 était `/favicon.ico`. Guardian affiche `source=ok` au niveau de son poller. L'inférence prudente reste une intermittence du contenu métier R20, pas un arrêt du conteneur ni une panne Hyperliquid.
+- À 10:25:55, l'état Guardian est revenu à `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** Les positions/stops R20 restent NON VÉRIFIÉS et hors des 5 sources Health. Le sous-contrôle `WITHDRAWAL` reste HTTP 401.
+- Risque et action immédiate : conserver le blocage d'admission et, lors d'une maintenance autorisée, inspecter la fraîcheur/le schéma du payload R20, `executionReady/liveReady`, le compte, les positions/stops et la cause des bascules. Exiger plusieurs polls consécutifs sans `SOURCE_UNAVAILABLE`. Aucun replay, redémarrage ou réarmement automatique.
+- Health à 10:26:47 EST reste OK : 5/5 sources, 47/47 positions suivies/protégées selon contrat, conformité 20/20, 6/6 SL natifs requis, zéro échec/stall/critique/warning, Telegram `VERIFIED`. Health ne couvre pas R20, CASCADE ni REBOND.
+- CASCADE/QUATRE : après 6 positions réelles jusqu'à 09:20, retour à 7 positions à 09:25 et maintien à 7 jusqu'à 10:25; toujours hors Health/Guardian, sans symboles, OID ni stops natifs individuels exposés. L'alerte de couverture de 08:21 reste active, sans nouvelle hausse au-delà du pic déjà alerté de 7.
+- RAFALE3 : cycles 1 h de 09:00 et 10:00, 31 traités (univers 28), cycles 30 min 09:00/09:30/10:00, 16/16, zéro erreur de cycle. Le nombre moteur `ouverts` est passé de 7 à 6 à 10:00, désormais aligné avec les 6 positions Health; `LITUSDT KLINE_INVALID` persiste.
+- BANDE/CYCLE : un signal simulé COMPUSDT a été marqué `non pris` à 09:25 avec `entrées coupées ou bot non armé`; le moteur réel reste 0 position, 0 ordre, équité 9,71 USD et aucune erreur. Ce rejet n'est pas une panne LIVE démontrée.
+- REBOND : 48 positions et 48 stops déclarés, équité 624,37 USD, exposition 1,65×; preuve native individuelle toujours non exposée.
+- RECENT40 : `POST /candles` = 0 sur 1 h et 24 h; aucun 409. CONTINUATION : `POST /continuation/webhook` = 0 sur 1 h et 24 h; 78/78 et fréquence 499 restent NON VÉRIFIÉS.
+- Aucun nouveau déploiement, crash, failure ou changement en attente dans les quatre projets. Gmail : aucun nouveau courriel Railway dans les quatre dernières heures; usage et hard limit courants non exposés.
+- Hyperliquid officiel : All Systems Operational, aucun incident déclaré le 6 décembre et aucune maintenance future visible dans les 24 h.
+- Une mise à jour d'alerte ChatGPT indépendante est déclenchée pour la récidive R20; aucune preuve de livraison Telegram native n'est revendiquée.
