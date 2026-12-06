@@ -3723,3 +3723,22 @@ Contrôle externe strictement en lecture seule depuis 05:32 EST. Révision de d�
 - Gmail : aucun nouveau courriel Railway dans les trois dernières heures; aucun hard stop, arrêt de déploiements, failure ou warning ressources nouveau. Usage et hard limit courants non exposés.
 - Hyperliquid officiel : All Systems Operational, aucun incident déclaré le 6 décembre; aucune maintenance future visible dans les 24 h. La maintenance du 5 décembre est terminée.
 - Aucun nouvel incident distinct ni aggravation significative nécessitant une notification urgente n'est confirmé.
+
+
+## Suivi indépendant — 2026-12-06 08:21:12 EST (America/Toronto) — ALERTE CASCADE COUVERTURE
+
+Contrôle externe strictement en lecture seule depuis 06:38 EST. Révision de départ relue : blob `f3c663596cc36a2ebd4e6763f9111a6e64907ba6`. Aucun ordre, stop, bot, variable, configuration Railway, replay, rollback, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- **Nouvelle évolution matérielle confirmée :** le service Railway `philbot-cascade-shadow` (branche `fix/quatre-frein-btc-20261205`, déploiement SUCCESS du 5 décembre 09:07 EST, aucun volume) rapportait 4 positions réelles à 08:00:14 EST, puis 7 à 08:05:07 EST. Les relevés de 08:10, 08:15 et 08:20 confirment 7 positions réelles. Le compteur moteur `open` est passé de 5 à 8; `real.error=null`, flux direct, `missing=0`.
+- Cette hausse de 3 positions réelles n'est pas couverte par Health/Guardian : Health à 08:19:45 EST reste 5/5 sources et 47/47 positions, réparties RAFALE3 6 + TRIPLE 27 + Swing 14, sans CASCADE. CASCADE reste donc hors du total et hors de la correspondance native positions/stops.
+- **Ne pas conclure “stops absents” :** les logs CASCADE n'exposent ni symboles d'ouverture, ni OID, ni ordres stop natifs individuels. L'absence de preuve est une lacune critique de couverture, pas une preuve de non-existence des stops. Le risque augmente toutefois parce que l'exposition réelle non certifiée passe de 4 à 7 positions.
+- Action immédiate exploitable : en maintenance autorisée, lire nativement le compte CASCADE et produire une correspondance 7/7 positions ↔ stops (symbole, côté, taille, stop OID, taille, reduceOnly), puis intégrer CASCADE à Health/Guardian. Ne pas envoyer d'ordre, ne pas modifier ni supprimer de stop, ne pas rejouer de signal, ne pas redémarrer automatiquement.
+- Health reste par ailleurs OK : 47/47 suivies/protégées selon contrat, conformité 20/20, 6/6 SL natifs requis, zéro échec/stall/critique/warning, Telegram `VERIFIED`. Ce diagnostic ne couvre pas CASCADE, R20 ni REBOND.
+- Guardian à 08:18:49 EST : `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING pour R20; **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** Aucun nouveau `SOURCE_UNAVAILABLE`; R20 répond HTTP 200 sur `/monitor` et `/guardian`. Le sous-contrôle `WITHDRAWAL` reste HTTP 401, lacune connue.
+- RAFALE3 : cycles 1 h de 07:00 et 08:00, 31 traités (univers 28), et cycles 30 min de 07:00/07:30/08:00, 16/16, zéro erreur de cycle. `LITUSDT KLINE_INVALID` persiste. BANDE/CYCLE reste 0 position réelle, équité 9,71 USD, aucune erreur.
+- REBOND : à 08:05, une hausse WLFI-USDT a été journalisée avec un ordre STOP correspondant; bilan final inchangé à 48 positions et 48 stops déclarés, équité 631,87 USD, exposition 1,64×. La preuve native individuelle reste hors de ce log.
+- RECENT40 : `POST /candles` = 0 sur 1 h et 24 h; aucun 409. Attribut structuré à 07:06:07 EST : `entryBlockAlert=SENT`, message vide; il confirme le blocage connu et ne prouve pas de livraison Telegram native.
+- CONTINUATION : `POST /continuation/webhook` = 0 sur 1 h et 24 h; 78/78 et fréquence 499 restent NON VÉRIFIÉS. Aucun replay.
+- Aucun nouveau déploiement, crash, failure ou changement en attente dans les quatre projets. Gmail : aucun nouveau courriel Railway dans les quatre dernières heures; usage et hard limit courants non exposés.
+- Hyperliquid officiel : All Systems Operational, aucun incident le 6 décembre et aucune maintenance future visible dans les 24 h.
+- Une alerte ChatGPT indépendante est déclenchée pour la hausse CASCADE hors couverture; aucune preuve de livraison Telegram native n'est revendiquée.
