@@ -3911,3 +3911,15 @@ Contrôle différentiel externe strictement en lecture seule depuis 18:31:19 EST
 - Aucun nouveau déploiement, crash, failure ou changement en attente dans les quatre projets depuis 18:31. Gmail : aucun nouveau courriel Railway pertinent dans les trois dernières heures; usage et hard limit courants non exposés.
 - Hyperliquid officiel : All Systems Operational, aucun incident déclaré le 6 décembre; maintenance du 5 décembre terminée et aucune nouvelle fenêtre visible dans les 24 h.
 - Aucun nouvel incident distinct ni aggravation significative; aucune alerte répétitive envoyée. La garde horaire reste complémentaire et ne garantit ni notification immédiate ni livraison Telegram native.
+
+
+## Contrôle rapproché — 2026-12-06 19:34:05 EST (America/Toronto)
+
+Lecture seule depuis 19:18:06 EST; révision relue `36067fc4ad2dd9f40de973f1d2eb593531d4d27c`. Aucun ordre, stop, bot, variable, déploiement, replay ou risque modifié.
+
+- Guardian à 19:19 EST : état inchangé, `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING pour R20, sans `SOURCE_UNAVAILABLE`. **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** `WITHDRAWAL` reste HTTP 401.
+- CASCADE reste à 8 positions réelles aux clôtures 19:20, 19:25 et 19:30; `real.error=null`, `floorHit=false`, sans dépassement du pic déjà alerté. Couverture native individuelle toujours NON VÉRIFIÉE et hors Health/Guardian.
+- Health à 19:33 EST : 5/5 sources, 46/46 positions suivies selon contrat, conformité 19/19, 5/5 SL natifs requis, zéro échec/stall/critique/warning, Telegram `VERIFIED`. RECENT40 reste 63/63 mais `lastBatchComplete=false` et dernier traitement figé au 20 novembre.
+- CONTINUATION et RECENT40 : aucun POST observable dans cette courte fenêtre; aucun 409 RECENT40. Les validations 78/78 et 499 restent NON VÉRIFIÉES.
+- Aucun nouveau déploiement, crash, failure ou changement en attente. Gmail sans nouveau message Railway pertinent; Hyperliquid officiel All Systems Operational, aucune maintenance future visible dans les 24 h.
+- Aucun nouvel incident distinct; aucune alerte répétitive envoyée.
