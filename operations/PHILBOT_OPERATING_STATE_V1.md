@@ -4239,3 +4239,17 @@ Contrôle externe strictement en lecture seule de 04:10 à 05:10 EST. Révision 
 - Triple/BloFin a terminé le cycle 05:00 à 05:09:39 EST : 110 actifs, 205 s, aucune entrée/position/ordre et `FLUX_STOPS_NATIFS poses=0 problemes=0`. CASCADE/QUATRE reste à 4 positions réelles, flux direct, `missing=0`, `real.error=null`; détails stop/OID individuels non exposés. BANDECYCLE termine 05:00 sans signal, position ni ordre. DP60 Suivi reçoit ses états sans erreur structurée; aucune preuve native position/stop supplémentaire n'est exposée.
 - Aucun nouveau déploiement ou failure dans les quatre projets. Gmail : aucun nouveau courriel Railway depuis 04:10 EST; derniers montants vérifiés 5,02 USD le 7 décembre et 10,03 USD le 10 décembre, hard limit courant non vérifié.
 - Aucun nouvel incident distinct ni changement significatif; aucune notification répétitive. La garde reste complémentaire, horaire, et ne garantit ni notification immédiate ni livraison Telegram native.
+
+
+## Garde horaire — 2026-12-12 06:10 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule de 05:10 à 06:10 EST. Révision relue avant écriture : blob `13973f6c46c021a45a8663a02e7829f8c904d192`. Aucun ordre, stop, bot, variable, déploiement, replay, rollback, plafond, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- Hyperliquid officiel reste entièrement opérationnel; maintenance terminée à 03:20 EST. Aucun nouveau 5xx, timeout, `Request aborted` ou défaut de lecture position/protection.
+- Health reste OK jusqu'à 06:08:39 EST : 5/5 sources, 19/19 positions contractuelles, conformité 19/19, **7/7 SL natifs requis**, zéro échec/stall/critique/warning et Telegram global `VERIFIED`. RAFALE3 = 7 positions/7 protections natives lues; Swing = 12 positions sans stop natif par contrat.
+- RAFALE3 : clôtures 05:30 EST 16/16 et 06:00 EST (1 h 29 traités pour univers 28; 30 min 16/16), zéro signal et zéro erreur de cycle. Écart non qualifié `ouverts=8` moteur contre 7 positions natives Health inchangé. `LITUSDT KLINE_INVALID` persiste à 06:01:35 et 06:02:25 EST sans halt global.
+- Guardian ne conserve que les incidents R20 connus : `EXECUTION_NOT_READY` CRITICAL et `EXTRA_SOURCE_UNHEALTHY` WARNING. **R20_HL reste BOT BLOQUÉ / TRADING IMPOSSIBLE**; 401 périodiques de retrait PhilBot Control inchangés.
+- RECENT40 #63 : 0 POST `/candles` sur 1 h et 24 h; scan 63/63 reçu mais `lastBatchComplete=false`, dernier traitement inchangé. CONTINUATION : 0 POST `/continuation/webhook` sur 1 h et 24 h; 78/78 et fréquence 499 restent NON VÉRIFIÉS.
+- Triple/BloFin termine le cycle 06:00 à 06:09:42 EST : 110 actifs, 205 s, aucune entrée/position réelle, aucun problème de stop. `FLUX_OMBRE ordres=1` est un ordre SHADOW uniquement; il n'est pas déclaré comme ordre LIVE. CASCADE/QUATRE garde 4 positions réelles avec flux direct, `missing=0`, `real.error=null`; détail stop/OID individuel non exposé. BANDECYCLE termine 06:00 sans signal, position ni ordre. DP60 Suivi reçoit les états sans erreur structurée.
+- HWR et OUTSIDER restent sans logs nouveaux; aucune activité LIVE n'est inventée. Aucun nouveau déploiement/failure dans les quatre projets. Gmail : aucun nouveau courriel Railway depuis 05:10 EST; hard limit courant non vérifié.
+- Aucun nouvel incident distinct ni changement significatif; aucune notification répétitive. La garde reste complémentaire, horaire, et ne garantit ni notification immédiate ni livraison Telegram native.
