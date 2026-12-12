@@ -4457,3 +4457,23 @@ Contrôle externe strictement en lecture seule de 13:09 à 14:12 EST. Révision 
 - Hyperliquid officiel : frontend, L1 et API opérationnels; maintenance du 12 décembre terminée; aucune nouvelle fenêtre planifiée dans les prochaines 24 h.
 - Telegram : aucun nouveau défaut de livraison confirmé. Aucun nouvel événement nécessitant une preuve `message_id` native n'a été observé pendant la fenêtre.
 - Aucun nouveau défaut critique, aucune aggravation significative et aucune échéance de bilan six-heures atteinte : pas de notification utilisateur. La garde reste complémentaire et horaire; elle ne garantit ni notification immédiate ni livraison Telegram.
+
+
+## Garde indépendante — 2026-12-12 18:12:07 EST
+
+**Fenêtre contrôlée :** 2026-12-12 17:10–18:12 America/Toronto. Contrôle indépendant depuis ChatGPT, strictement en lecture seule : aucun ordre, replay, réarmement, changement de risque, rollback ou désactivation de protection.
+
+- Les quatre projets Railway et la source d'exploitation sont accessibles. Aucun nouveau déploiement, aucun état `FAILED`/`CRASHED` et aucun changement staged effectif depuis le passage précédent.
+- Health reste stable à **5/5 sources, 22/22 positions contractuelles, conformité 22/22, 10/10 SL natifs requis**, zéro échec/stall/critique/warning et `telegram=VERIFIED`. RAFALE3 = 10 positions/10 protections natives; Swing = 12 positions suivies par contrat. Ne pas résumer en « 22 positions avec SL ».
+- RAFALE3 a terminé les clôtures 17:30 et 18:00 : 30 min 16/16, puis 1 h 29 traitements pour univers 28 et 30 min 16/16, aucun signal ni erreur de cycle, `ouverts=11`. L'écart de un contre les 10 positions natives Health reste inchangé. `LITUSDT KLINE_INVALID` et `DONNEES_SAUTEES` persistent sans halt global.
+- Guardian conserve exactement les deux incidents connus R20_HL : `EXECUTION_NOT_READY` CRITICAL et `EXTRA_SOURCE_UNHEALTHY` WARNING, source Health `ok`. **R20_HL reste BOT BLOQUÉ / TRADING IMPOSSIBLE**; aucun GET `/ready` sur 1 h. Les 401 périodiques du retrait Control persistent.
+- BRIQUES RÉEL / BloFin reste inchangé : au cycle achevé à 17:13:15 EST, 8 pièces sur 3 cryptos (1 nette longue, 2 nettes courtes), équité 1 280,52 USD, 3 positions, 65 trades fermés, zéro ouverture et zéro fermeture. BRIQUES reste hors des 5 sources Health/Guardian et les protections natives individuelles restent NON VÉRIFIÉES indépendamment. L'alerte de 15:11 n'est pas répétée faute d'aggravation.
+- RECENT40 #63 reste figé : `lastBatchComplete=false`, `lastProcessedAt=1795168800000`, 63/63 contextes reçus, aucun contexte manquant, **0 POST `/candles` sur 1 h et 24 h**, aucun 409. Le ticket #63 reste ouvert et inchangé; le prochain bilan six-heures est dû vers 19:09 EST, pas pendant ce passage.
+- CONTINUATION : **0 POST `/continuation/webhook` sur 1 h et 24 h**; lot 78/78 et fréquence 499 restent NON VÉRIFIÉS. Signer, HWR et OUTSIDER n'ont produit aucun nouveau journal métier dans la fenêtre; leur silence n'est pas transformé en preuve de panne.
+- Triple/BloFin a terminé le cycle 18:00 : zéro entrée/sortie/pièce, `FLUX_STOPS_NATIFS poses=0 problemes=0`. BANDECYCLE a traité chaque clôture 5 min avec `missing=0`, `regimeReady=true`, `real.error=null`; le cycle LIVE 18:00 n'a produit ni signal, position ni ordre.
+- SNAPBACK/REBOND+ÉLAN confirme le mode RÉEL, ouvertures actives, 0 position réelle, exposition 0 et 0 stop requis au cycle de 18:07 EST.
+- Les tickets de référence #63, #64 et #65 restent ouverts; #77 reste fermé conformément à la migration volontaire RAFALE3. Aucun changement de statut GitHub n'apporte une preuve de correction.
+- Facturation Railway : usage **15,44 USD** (15,37 au contrôle précédent), ressources 13,59 USD, agents 1,85 USD, projection **36,17 USD**, hard limit usage 80 USD et hard limit agents 10 USD. Aucun risque de hard stop dans 24–48 h selon la tendance actuelle. Aucun nouveau courriel Railway de limite, arrêt, ressources ou failure.
+- Hyperliquid officiel : frontend, L1 et API opérationnels; maintenance du 12 décembre terminée; aucune nouvelle fenêtre planifiée dans les prochaines 24 h.
+- Telegram : aucun nouveau défaut de livraison confirmé. Aucun nouvel événement nécessitant une preuve `message_id` native n'a été observé pendant la fenêtre; les défauts historiques sans accusé natif ne sont pas déclarés résolus par cette phrase.
+- Aucun nouveau défaut critique, aucune aggravation significative et aucune échéance de bilan six-heures atteinte : pas de notification utilisateur. La garde reste complémentaire et horaire; elle ne garantit ni notification immédiate ni livraison Telegram.
