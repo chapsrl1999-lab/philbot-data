@@ -4144,3 +4144,21 @@ Contrôle externe strictement en lecture seule depuis 22:10:29 EST et bilan envi
 - Gmail : aucun nouveau courriel Railway depuis 22:10 EST. Dernier montant confirmé 10,03 USD le 10 décembre; hard limit actuel inconnu. Aucun hard stop, warning ressources ou failure nouveau.
 - Hyperliquid officiel à 23:09 EST : All Systems Operational, L1/API opérationnelles, aucun incident déclaré le 12 décembre et aucune maintenance future visible dans les 24 h.
 - Telegram : Health global est `VERIFIED`, mais aucun `message_id` natif propre à ce bilan R20/RECENT40 n'est exposé; aucune livraison Telegram de ce bilan n'est affirmée. Le bilan est publié via la garde ChatGPT indépendante.
+
+
+## Garde horaire — 2026-12-12 00:11:06 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule depuis le bilan de 23:10:57 EST. Révision relue immédiatement avant écriture : blob `2f80fa187af2aac2b2ae9fdb32d4f6b6d7d587a9`. Aucun ordre, stop, bot, variable, déploiement, replay, rollback, plafond, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- Aucun nouveau déploiement ni changement d'état Railway après 23:10 EST; les derniers déploiements des quatre projets restent en SUCCESS, ce qui n'est pas pris seul comme preuve métier.
+- Health central post-cycle à 00:10:33 EST : OK 5/5 sources attendues, 19/19 positions suivies selon contrat, conformité 19/19, **7/7 SL natifs requis**, zéro échec d'exécution, stall, critique ou warning, Telegram global `VERIFIED`. Ventilation : RAFALE3 7, Swing 12, Triple 0, Bande/Cycle 0, RECENT40 0. Ne pas écrire « 19 positions avec SL ». Health n'inclut pas R20 ni CASCADE.
+- **R20 reste une PANNE ACTIVE inchangée : BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian.** À 00:07:45 EST, `EXECUTION_NOT_READY` CRITICAL et `EXTRA_SOURCE_UNHEALTHY` WARNING restent actifs, sans nouveau code ni aggravation. `WITHDRAWAL` reste HTTP 401. Sur 1 h : `/monitor` 120×2xx, `/guardian` 60×2xx, `/ready` 0; positions/stops/admissions et readiness vraie restent non vérifiés.
+- **RECENT40 reste la panne connue #63, sans preuve de correction ni changement significatif.** `POST /candles` = 0 sur 1 h et 24 h; aucun taux d'acceptation ni 409 calculable, aucun nombre de trades manqués déduit. Health reçoit 63/63 contextes sans manquant, mais `lastBatchComplete=false` et `lastProcessedAt=2026-11-20T10:00:00Z`; `lastReceivedAt` continue d'avancer.
+- CONTINUATION : 0 POST `/continuation/webhook` sur 1 h et 24 h; 78/78 strict et fréquence 499 restent NON VÉRIFIÉS.
+- RAFALE3 : cycles 23:30 et 00:00 EST terminés sans erreur de cycle (16/16 en 30 min, 29 traités sur univers 28 en 1 h); moteur à 8 ouvertures contre 7 positions natives/7 protections Health, écart non qualifié. `LITUSDT KLINE_INVALID` persiste sans halt global.
+- Triple/BloFin : cycle 00:00 terminé à 00:10:00 EST, 110 actifs chargés en 211 s. `FLUX_OMBRE ordres=1`, mais aucune entrée ni position réelle; `FLUX_STOPS_NATIFS poses=0 problemes=0`. Health confirme ensuite 0 position et source saine.
+- CASCADE/QUATRE : 4 positions réelles stables, 59 trades globaux, `real.error=null`, `floorHit=false`, flux direct, `missing=0`; aucun détail individuel fill/stop/OID, donc protections par position non garanties. Bande/Cycle reste sans position réelle et sans erreur.
+- HWR et OUTSIDER restent silencieux/parkés comme précédemment; aucun nouvel événement structuré ni redéploiement observé. Les tickets #63/#64/#65 restent ouverts et inchangés; #77 reste fermé.
+- Gmail : aucun nouveau courriel Railway depuis 23:10 EST. Dernier montant confirmé : 10,03 USD le 10 décembre; hard limit courant inconnu. Aucun hard stop, warning ressources ou failure nouveau.
+- Hyperliquid officiel à 00:10 EST : All Systems Operational, L1/API opérationnelles, aucun incident déclaré le 12 décembre et aucune maintenance future visible dans les 24 h.
+- Aucun nouvel incident distinct ni changement significatif depuis le bilan de 23:10 EST; aucune notification répétitive n'est émise. La garde reste complémentaire et ne garantit ni notification immédiate ni livraison Telegram native.
