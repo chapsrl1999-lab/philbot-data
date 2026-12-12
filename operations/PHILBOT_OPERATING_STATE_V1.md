@@ -4383,3 +4383,37 @@ Contrôle externe strictement en lecture seule de 13:09 à 14:12 EST. Révision 
 - Hyperliquid officiel : frontend, L1 et API opérationnels; maintenance du 12 décembre terminée, aucune nouvelle fenêtre annoncée dans les prochaines 24 h.
 - Telegram : Health affiche globalement `VERIFIED`, mais aucune nouvelle notification métier n'a été émise dans la fenêtre pour produire un nouveau `message_id` à contrôler. Le défaut de preuve de livraison RECENT40 déjà signalé à 13:09 reste inchangé; aucun nouveau défaut de livraison n'est confirmé.
 - Aucun nouveau défaut actif ni changement significatif justifiant une alerte urgente supplémentaire. La garde reste complémentaire, horaire, et ne garantit ni notification immédiate ni livraison Telegram.
+
+
+## Alerte garde — angle mort Health/Guardian sur BRIQUES RÉEL — 2026-12-12 15:11:28 EST
+
+**Fenêtre contrôlée :** 2026-12-12 14:12–15:11 America/Toronto. Contrôle indépendant depuis ChatGPT, strictement en lecture seule : aucun ordre, replay, réarmement, changement de risque, rollback ou désactivation de protection.
+
+### Nouveau défaut confirmé : BRIQUES RÉEL non couvert par Health/Guardian
+
+- **Service / plateforme :** `philbot-briques-ombre` sur **BloFin**, déploiement Railway `SUCCESS` au commit `fd2d9a7232794f8b230cae650cf2288238f29cd7` (10 décembre).
+- **Preuve métier Railway à 14:13:48–14:13:50 EST :**
+  - `Positions ouvertes : 8 trades sur 3 cryptos (nettes : 1 long, 2 short)`;
+  - `[BRIQUES-EXEC] REEL · équité 1281.66 $ · pièces voulues 8 · tenues 8 · ouvertures 0 · fermetures 0`;
+  - `[BRIQUES] relevé réel : équité 1281.62 $ · 3 positions · 65 trades fermés · PhilBot Suivi à jour`.
+- Les journaux horaires montrent ces **3 positions réelles** depuis au moins 24 h. Première détection indépendante de l'angle mort par cette garde vers **15:09 EST**; le début exact de l'exposition est antérieur et n'est pas déterminé par ce passage.
+- PhilBot Suivi a reçu à 14:13:49 EST `briques-reel : état reçu ... undefined`. Le champ `undefined` est une anomalie de télémétrie, pas une preuve d'arrêt du bot.
+- Health reste vert à **5/5 sources**, **21/21 positions**, **9/9 SL natifs requis présents**, `critical=0 warning=0 telegram=VERIFIED`, mais aucune trace BRIQUES n'apparaît dans Health. Les 21 positions Health sont 9 RAFALE3 protégées nativement et 12 Swing suivies par contrat; les 3 positions/8 pièces BRIQUES ne sont donc pas comptabilisées.
+- Guardian ne remonte aucune divergence BRIQUES : sa couverture dépend de Health et ne peut pas détecter ici une position ou un stop perdu.
+- Le code déployé comporte une logique de sécurité de stops natifs BloFin et de fermeture reduce-only en cas d'échec de pose, mais **ce n'est pas une preuve native courante**. Ce passage n'a pu vérifier, pour les 8 pièces détenues, ni les OID, ni les déclencheurs, ni les tailles, ni `reduceOnly`. **Les stops ne sont pas déclarés absents; leur présence et leur concordance restent NON VÉRIFIÉES indépendamment.**
+
+**Risque :** Health/Guardian peuvent rester verts alors qu'une des 3 positions réelles BRIQUES diverge de son stop natif. La protection effective des 8 pièces ne peut pas être garantie par la couverture actuelle.
+
+**Action immédiate recommandée pour une maintenance autorisée (non exécutée par la garde) :** lire nativement le compte BloFin et réconcilier les 3 positions / 8 pièces avec chaque stop BQS (actif, côté, taille, OID, déclencheur, `reduceOnly`); ajouter BRIQUES comme source dédiée Health/Guardian; corriger le champ `undefined` de PhilBot Suivi. Ne pas modifier ni recréer d'ordre sur la seule base de ce rapport.
+
+### Reste de la garde
+
+- Aucun nouveau déploiement en échec ou crash sur les quatre projets surveillés; Health reste au commit `d22610287b51949f1ecb0731847a371ac1a5ddd5`.
+- Health répète 5/5, 21/21, 9/9, sans critique ni warning. RAFALE3 a traité 16/16 au cycle 30 min et 29 contextes pour un univers annoncé à 28 au cycle 1 h; l'écart `ouverts=10` contre 9 positions natives Health reste à investiguer. `LITUSDT KLINE_INVALID` persiste sans arrêt global.
+- R20_HL demeure l'incident connu `EXECUTION_NOT_READY` : **BOT BLOQUÉ / TRADING IMPOSSIBLE**. Aucun GET `/ready` sur 1 h.
+- RECENT40 reste figé : dernier batch incomplet, 63/63 reçus, aucun POST `/candles` sur 1 h et 24 h, aucun 409. Incident connu #63, sans nouvelle preuve de correction; le bilan six-heures a déjà été envoyé à 13:09 EST et n'est pas répété.
+- CONTINUATION : aucun POST `/continuation/webhook` sur 1 h/24 h; lot 78/78 et fréquence 499 restent non vérifiés.
+- Triple 15:00 terminé en 193 s : 110 actifs, aucune entrée/sortie/position, `FLUX_STOPS_NATIFS poses=0 problemes=0`. CASCADE/QUATRE garde 4 positions avec flux direct et sans erreur, mais les détails natifs des stops ne sont toujours pas exposés. Snapback/REBOND+ÉLAN : 0 position réelle, 0 stop requis.
+- Facturation Railway : **15,23 USD**, projection **36,03 USD**, hard limit usage **80 USD**, hard limit agents **10 USD**; aucun risque de hard stop dans 24–48 h observé. Aucun nouveau courriel Railway de limite, arrêt, ressources ou failure.
+- Hyperliquid officiel : tous les composants opérationnels; maintenance du 12 décembre terminée; aucune nouvelle fenêtre planifiée dans les prochaines 24 h.
+- Telegram : aucune nouvelle preuve de défaut de livraison. L'absence de notification BRIQUES à ce cycle ne constitue pas, à elle seule, un défaut de livraison; les cas historiques sans `message_id` natif restent non prouvés.
