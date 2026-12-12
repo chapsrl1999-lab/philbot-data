@@ -4110,3 +4110,20 @@ Contrôle différentiel externe strictement en lecture seule depuis 20:10:29 EST
 - Gmail : aucun nouveau courriel Railway depuis 20:10 EST. Dernier montant vérifié inchangé à 10,03 USD le 10 décembre; hard limit courant inconnu. Aucun hard stop, warning ressources ou failure nouveau.
 - Hyperliquid officiel à 21:09 EST : All Systems Operational, L1/API opérationnelles, aucun incident déclaré le 12 décembre et aucune maintenance future visible dans les 24 h.
 - Aucun nouvel incident distinct ni changement significatif justifiant une notification. Le dernier bilan périodique des pannes R20 et RECENT40 date de 17:12 EST; prochain bilan vers 23:12 si elles persistent. La garde reste complémentaire et ne garantit ni notification immédiate ni livraison Telegram native.
+
+
+## Garde indépendante — 2026-12-11 22:10:29 EST (America/Toronto)
+
+Contrôle différentiel externe strictement en lecture seule depuis 21:10:34 EST. Révision relue immédiatement avant écriture : blob `3c9d6b43acb483d79a750afbc0f569a3cfbbed62`. Aucun ordre, stop, bot, variable, déploiement, replay, rollback, plafond, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- Aucun nouveau déploiement, FAILED ou CRASHED dans les quatre projets; états Railway et patches staged historiques inchangés.
+- Health post-cycle à 22:10:29 EST reste OK : 5/5 sources, 19/19 positions suivies selon contrat, conformité 19/19, 7/7 SL natifs requis, zéro échec/stall/critique/warning et Telegram global `VERIFIED`. Ventilation : RAFALE3 7, Swing 12, Triple 0, Bande/Cycle 0, RECENT40 0. Ne pas écrire « 19 positions avec SL ».
+- RAFALE3 : clôtures 21:30 et 22:00 EST complètes, 16/16 actifs sur 30 min et 29 actifs traités sur 1 h, zéro erreur de cycle. Le moteur rapporte encore `ouverts=8` contre 7 positions natives/7 protections dans Health; écart non qualifié sans correspondance owner. `LITUSDT KLINE_INVALID` persiste sans halt global.
+- Triple/BloFin : cycle 22:00 terminé à 22:09:50 EST, 110 actifs chargés en 207 s, `FLUX_OMBRE ordres=0`, `FLUX_STOPS_NATIFS poses=0 problemes=0`, aucune entrée/sortie/position. Health confirme ensuite 0 position et source saine.
+- Guardian à 22:07:39 EST conserve `EXECUTION_NOT_READY` CRITICAL + `EXTRA_SOURCE_UNHEALTHY` WARNING sur R20; **BOT BLOQUÉ / TRADING IMPOSSIBLE selon Guardian**. La ligne `transitions=1` à 21:37 n'est associée à aucun nouveau code ni changement de sévérité; incidents actifs identiques avant/après. `WITHDRAWAL` reste HTTP 401. Sur 1 h, `/monitor` = 120×2xx, `/guardian` = 60×2xx et `/ready` = 0.
+- RECENT40 : 0 POST `/candles` sur 1 h et 24 h, aucun taux d'acceptation calculable ni 409; 63/63 contextes reçus mais `lastBatchComplete=false` et `lastProcessedAt` figé au 20 novembre. Incident #63 inchangé; aucun nombre de trades manqués déduit.
+- CONTINUATION : 0 POST `/continuation/webhook` sur 1 h et 24 h; 78/78 strict et fréquence 499 NON VÉRIFIÉS.
+- CASCADE/QUATRE : 4 positions réelles stables pendant la fenêtre, 59 trades globaux, équité réelle entre 317,65 et 319,06 USD, `real.error=null`, `floorHit=false`, flux direct et `missing=0`. Aucun détail individuel fill/stop/OID; l'ancien incident de réconciliation reste ouvert, sans aggravation prouvée.
+- Gmail : aucun nouveau courriel Railway depuis 21:10 EST. Dernier montant confirmé : 10,03 USD le 10 décembre; hard limit courant inconnu. Aucun hard stop, warning ressources ou failure nouveau.
+- Hyperliquid officiel à 22:08 EST : All Systems Operational, L1/API opérationnelles, aucun incident déclaré le 12 décembre et aucune maintenance future visible dans les 24 h.
+- Aucun nouvel incident distinct ni changement significatif justifiant une notification. Le prochain bilan périodique R20/RECENT40 est prévu vers 23:12 EST si ces pannes persistent. La garde reste complémentaire et ne garantit ni notification immédiate ni livraison Telegram native.
