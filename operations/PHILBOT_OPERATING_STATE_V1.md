@@ -4300,3 +4300,18 @@ Contrôle externe strictement en lecture seule de 08:11 à 09:09 EST. Révision 
 - Aucun nouveau déploiement, échec ou crash dans les quatre projets. Gmail : aucun nouveau courriel Railway depuis 08:11 EST.
 - Facturation Railway directe : usage courant 13,00 USD, projection 29,14 USD, hard limit actuel 80 USD; aucun risque de hard stop à 24–48 h selon la projection actuelle.
 - La maintenance Hyperliquid du 12 décembre 03:00–03:20 EST est terminée et déjà signalée. L1, API et frontend sont actuellement opérationnels; aucune autre maintenance dans les prochaines 24 h.
+
+
+## Garde horaire — 2026-12-12 10:09:43 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule de 09:09 à 10:09 EST. Révision relue avant écriture : blob `7e9fd3bb9885aeb460c973437177ff9929690951`. Aucun ordre, stop, bot, variable, déploiement, replay, rollback, plafond, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- Aucun nouveau défaut ou changement significatif. RECENT40 reste la panne active connue : 0 POST `/candles` sur 1 h et 24 h, `lastBatchComplete=false`, `lastProcessedAt=1795168800000` figé, 63/63 contextes mais aucune preuve de traitement. Aucun nouvel événement de blocage dans cette fenêtre.
+- R20_HL reste **BOT BLOQUÉ / TRADING IMPOSSIBLE** : Guardian `EXECUTION_NOT_READY` CRITICAL, `EXTRA_SOURCE_UNHEALTHY` WARNING, retrait Control HTTP 401 et 0 GET `/ready` sur 1 h. Incident inchangé.
+- Health à 10:07:45 EST : `OK sources=5/5 positions=19/19 contractConformity=19/19 nativeSL=7/7 executionFailures=0 pipelineStalls=0 critical=0 warning=0 telegram=VERIFIED`. RAFALE3 : 7 positions et 7 protections natives requises; Swing : 12 positions sans stop natif par contrat.
+- RAFALE3 a terminé 09:30 et 10:00 EST sans signal ni erreur de cycle. L'écart moteur `ouverts=8` contre lecture native Health 7 et `LITUSDT KLINE_INVALID` persistent sans halt global.
+- Triple/BloFin : cycle 10:00 commencé à 10:06:28 et terminé à 10:09:42 EST en 193 s, sous cinq minutes, sans entrée, ordre, position ni problème de stop. Troisième cycle consécutif à 193 s après l'anomalie isolée de 375 s à 07:00.
+- BANDECYCLE a poursuivi les clôtures 5 min et terminé 10:00 sans signal, position ni ordre, `missing=0`, `real.error=null`. Aucun journal nouveau pour HWR, OUTSIDER, DP60 readonly ou CONTINUATION; disponibilité métier détaillée non revalidée pour ces services silencieux. CONTINUATION : 0 POST `/continuation/webhook` sur 1 h et 24 h; 78/78 et fréquence 499 NON VÉRIFIÉS.
+- Aucun nouveau déploiement, échec ou crash dans les quatre projets. Gmail : aucun nouveau courriel Railway depuis 09:09 EST.
+- Facturation Railway directe : usage courant 13,06 USD, projection 29,20 USD, hard limit actuel 80 USD; aucun risque de hard stop à 24–48 h selon la projection actuelle.
+- Hyperliquid officiel : L1, API et frontend opérationnels. La maintenance 03:00–03:20 EST est terminée et déjà signalée; aucune autre maintenance annoncée dans les prochaines 24 h.
