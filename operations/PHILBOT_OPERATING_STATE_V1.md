@@ -4270,3 +4270,18 @@ Contrôle externe strictement en lecture seule de 06:10 à 07:12 EST. Révision 
 - CONTINUATION : 0 POST `/continuation/webhook` sur 1 h et 24 h; 78/78 et fréquence 499 restent NON VÉRIFIÉS. CASCADE/QUATRE garde 4 positions réelles, flux direct, `missing=0`, `real.error=null`; détails stop/OID individuels non exposés. BANDECYCLE termine 07:00 sans signal, position ni ordre.
 - Aucun nouveau déploiement/failure dans les projets contrôlés. Tickets #64/#65 ouverts et inchangés. Gmail : aucun nouveau courriel Railway depuis 06:10 EST; hard limit courant non vérifié.
 - Escalade exploitable pour une maintenance autorisée : vérifier snapshots et checkpoint durable RECENT40, la cause actuelle du flux absent, le conflit FIL et le producteur de `/candles`; confirmer la livraison Telegram par `message_id`; ne lever aucun verrou et ne rejouer aucun signal périmé sans réconciliation native des positions/protections.
+
+
+## Garde horaire — 2026-12-12 08:11:48 EST (America/Toronto)
+
+Contrôle externe strictement en lecture seule de 07:12 à 08:11 EST. Révision relue avant écriture : blob `1fff8eb399df1a4bbd75537552dfbe8e6c0e021a`. Aucun ordre, stop, bot, variable, déploiement, replay, rollback, plafond, stratégie ou risque n'a été modifié; seule cette trace d'exploitation est écrite.
+
+- Aucun nouveau défaut ou changement significatif depuis le bilan six heures de 07:12 EST. RECENT40 reste une panne active connue : 0 POST `/candles` sur 1 h et 24 h, `lastBatchComplete=false`, `lastProcessedAt=1795168800000` figé, 63/63 contextes mais aucune preuve de traitement. Aucun nouvel événement de blocage dans cette fenêtre; pas de renotification horaire.
+- R20_HL reste **BOT BLOQUÉ / TRADING IMPOSSIBLE** : Guardian `EXECUTION_NOT_READY` CRITICAL, `EXTRA_SOURCE_UNHEALTHY` WARNING et retrait Control HTTP 401. Aucun GET `/ready` sur 1 h. Incident inchangé.
+- Health à 08:11:48 EST : `OK sources=5/5 positions=19/19 contractConformity=19/19 nativeSL=7/7 executionFailures=0 pipelineStalls=0 critical=0 warning=0 telegram=VERIFIED`. Détail : RAFALE3 7 positions et 7 protections natives requises; Swing 12 positions sans stop natif par contrat, dépendantes du moteur.
+- RAFALE3 a terminé les clôtures 07:30 et 08:00 EST sans erreur de cycle ni signal. L'écart moteur `ouverts=8` contre lecture native Health 7 persiste sans changement; `LITUSDT KLINE_INVALID` reste isolé et n'a pas entraîné de halt global.
+- Triple/BloFin : cycle 08:00 commencé à 08:06:22 et terminé à 08:09:36 EST en 193 s, sous le seuil de panne de cinq minutes, 110 actifs, aucune entrée, aucun ordre, aucune position et aucun problème de stop. Le cycle précédent de 375 s n'a donc pas été reproduit.
+- BANDECYCLE a poursuivi ses clôtures 5 min et terminé 08:00 sans signal, position ni ordre, `missing=0`, `real.error=null`. Aucun journal nouveau pour HWR, OUTSIDER, DP60 readonly ou CONTINUATION; disponibilité métier détaillée non revalidée pour ces services silencieux. CONTINUATION : 0 POST `/continuation/webhook` sur 1 h et 24 h; 78/78 et fréquence 499 restent NON VÉRIFIÉS.
+- Aucun nouveau déploiement, échec ou crash dans les quatre projets. Les tickets #63/#64/#65 restent ouverts et inchangés; #77 reste fermé.
+- Facturation Railway vérifiée directement : cycle du 3 décembre 19:51 EST au 3 janvier 19:51 EST, usage courant 12,93 USD, projection 29,09 USD, hard limit actuel 80 USD. Aucun risque de hard stop à 24–48 h selon la projection actuelle. Gmail : aucun nouveau courriel Railway depuis 07:12 EST.
+- Hyperliquid affiche L1 et API opérationnelles, sans maintenance planifiée dans les prochaines 24 h.
