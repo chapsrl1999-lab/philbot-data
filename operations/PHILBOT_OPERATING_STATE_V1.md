@@ -4477,3 +4477,28 @@ Contrôle externe strictement en lecture seule de 13:09 à 14:12 EST. Révision 
 - Hyperliquid officiel : frontend, L1 et API opérationnels; maintenance du 12 décembre terminée; aucune nouvelle fenêtre planifiée dans les prochaines 24 h.
 - Telegram : aucun nouveau défaut de livraison confirmé. Aucun nouvel événement nécessitant une preuve `message_id` native n'a été observé pendant la fenêtre; les défauts historiques sans accusé natif ne sont pas déclarés résolus par cette phrase.
 - Aucun nouveau défaut critique, aucune aggravation significative et aucune échéance de bilan six-heures atteinte : pas de notification utilisateur. La garde reste complémentaire et horaire; elle ne garantit ni notification immédiate ni livraison Telegram.
+
+
+## Garde indépendante — 2026-12-12 19:10:18 EST
+
+**Fenêtre contrôlée :** 2026-12-12 18:12–19:10 America/Toronto. Contrôle indépendant depuis ChatGPT, strictement en lecture seule : aucun ordre, replay, réarmement, changement de risque, rollback ou désactivation de protection.
+
+### ALERTE INDÉPENDANTE — bilan six-heures RECENT40 et livraison Telegram non prouvée
+
+- **RECENT40 / Hyperliquid — BOT BLOQUÉ / TRADING IMPOSSIBLE.** À 19:06:11 EST, le journal structuré de `recent40-observer` a émis `entryBlockAlert="SENT"` avec `blockedSince=1795169142988`, soit 2026-11-20 05:05:42 EST. À 19:08:47 EST, Health montrait encore `lastBatchComplete=false`, `lastProcessedAt=1795168800000`, 63/63 contextes reçus et aucun contexte manquant. Aucun POST `/candles` n'est visible sur 1 h ni 24 h; il n'y a donc ni webhook accepté ni série de 409 à compter, et aucun nombre de trades manqués n'est déduit.
+- Health continue pourtant d'afficher `OK sources=5/5` et RECENT40 `ok=true`. Ce statut transport ne vaut pas disponibilité métier : l'alerte indique explicitement « ENTRÉES BLOQUÉES », cause `FEED_CONFLICT_REQUIRES_REVIEW`, aucune nouvelle entrée possible depuis 542 h. Le ticket #63 reste ouvert et inchangé; aucune preuve de correction n'existe.
+- **Telegram — DELIVERY_UNVERIFIED pour cette nouvelle alerte.** À 19:06:08 EST, Health a écrit `[TG-CACHÉ]` avec le texte de blocage; à 19:06:11, l'observer a seulement marqué `entryBlockAlert="SENT"`. Aucun `message_id` Telegram natif n'est présent dans les preuves Railway de cet événement. La livraison au destinataire n'est donc pas garantie, même si le résumé global Health reste `telegram=VERIFIED`.
+- **Risque :** le moteur concerné n'admet pas de nouvelles entrées et la couche Health peut rester verte malgré ce blocage applicatif; l'alerte Railway/Telegram native peut ne pas avoir été livrée. Les positions déjà ouvertes sont annoncées comme gardant leurs stops natifs, mais cette phrase d'alerte ne remplace pas une réconciliation native position par position.
+- **Escalade exploitable pour maintenance autorisée (non exécutée par la garde) :** traiter #63; réconcilier `feedConflict` et le checkpoint, restaurer une source de chandelles admissible, puis exiger de nouveaux POST `/candles` acceptés et deux cycles complets avant de déclarer la reprise. Vérifier la livraison Telegram par un `message_id` natif. Ne pas rejouer de signaux périmés.
+
+### Autres contrôles
+
+- Les quatre projets Railway restent accessibles. Aucun nouveau déploiement, aucun `FAILED`/`CRASHED` et aucun changement staged. Les tickets #64 et #65 restent ouverts.
+- **RAFALE3 / Hyperliquid :** nouvelle entrée HYPEUSDT 15 min à 18:16:29 EST, remplie taille 9,22, puis `STOP_POSE` à 18:16:31 EST, déclencheur 56,985533891372626. Health est passé à **23/23 positions contractuelles, 11/11 SL natifs requis**, RAFALE3 11/11 protégées nativement et Swing 12 suivies par contrat. Ne pas résumer en « 23 positions avec SL ». Les clôtures 18:30 et 19:00 ont été traitées sans erreur de cycle; `LITUSDT KLINE_INVALID` persiste sans halt global.
+- Guardian conserve les incidents connus R20_HL `EXECUTION_NOT_READY` CRITICAL et `EXTRA_SOURCE_UNHEALTHY` WARNING. **R20_HL reste BOT BLOQUÉ / TRADING IMPOSSIBLE**; 0 GET `/ready` sur 1 h. Les 401 périodiques du retrait Control persistent.
+- BRIQUES RÉEL / BloFin : 8 pièces sur 3 cryptos, équité 1 279,10 USD, 3 positions, 65 trades fermés, zéro ouverture/fermeture au cycle de 18:13:45 EST. BRIQUES reste hors Health/Guardian; protections natives individuelles NON VÉRIFIÉES indépendamment, sans aggravation depuis l'alerte de 15:11.
+- CONTINUATION : 0 POST `/continuation/webhook` sur 1 h et 24 h; lot 78/78 et fréquence 499 restent NON VÉRIFIÉS. Signer, HWR, OUTSIDER et DP60 n'ont fourni aucun nouveau journal métier; leur silence n'est pas transformé en panne.
+- BANDECYCLE reste `regimeReady=true`, `missing=0`, sans position/ordre ni erreur réelle. SNAPBACK/REBOND+ÉLAN reste en mode RÉEL avec 0 position et 0 stop requis.
+- Facturation Railway : **15,51 USD** (15,44 au contrôle précédent), ressources 13,66 USD, agents 1,85 USD, projection 36,22 USD; hard limits usage 80 USD et agents 10 USD. Aucun risque de hard stop dans 24–48 h selon la tendance actuelle. Aucun nouveau courriel Railway de limite, arrêt, ressources ou failure.
+- Hyperliquid officiel : frontend, L1 et API opérationnels; maintenance du 12 décembre terminée; aucune nouvelle fenêtre planifiée dans les prochaines 24 h.
+- Cette garde reste complémentaire et horaire; elle ne garantit ni notification immédiate ni livraison Telegram.
