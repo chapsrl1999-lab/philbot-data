@@ -4726,3 +4726,24 @@ Contrôle externe strictement en lecture seule de 13:09 à 14:12 EST. Révision 
 - Coûts Railway : 16,28 USD utilisés (ressources 14,43; agents 1,85), projection 36,76 USD, hard limits 80 USD et 10 USD agents; aucun risque de hard stop sous 24–48 h.
 - Gmail : aucun nouveau courriel Railway de limite, arrêt, ressources ou failure depuis 05:11:35 EST.
 - Hyperliquid officiel : tous systèmes opérationnels, aucun incident le 13 décembre et aucune maintenance planifiée dans les prochaines 24 h; la fenêtre XRP est démontrée par le runtime PhilBot, non par une panne Hyperliquid annoncée.
+
+
+## Garde indépendante — 2026-12-13 07:11:52 EST
+
+- **NOUVELLE PANNE MÉTIER — Triple/BloFin.** Cycle commencé à 07:06:02.578 EST avec `CHARGEMENT actifs=110`; à 07:11:52 EST, aucun `CHARGE`, `FLUX_STOPS_NATIFS` ni `BARRE` n'est apparu. Durée minimale observée **5 min 49 s**, au-delà du seuil critique de 5 minutes. Railway reste `SUCCESS`, ce qui ne masque pas l'échec du cycle. **BOT BLOQUÉ / TRADING IMPOSSIBLE pour le cycle en cours.**
+- Couverture Triple au dernier Health (07:08) : source annoncée `ok=true`, 0 position, 0 tracked/protected. Aucun stop natif à vérifier pour une position Triple ouverte à cet instant, mais l'exécuteur ne fournit plus de résultat de cycle. Action immédiate de maintenance autorisée : diagnostiquer le chargement/exécuteur, confirmer qu'aucun ordre ou état partiel n'est resté en attente, puis exiger une nouvelle clôture complète et saine avant de déclarer la reprise; ne pas rejouer les signaux périmés.
+- **Bilan six heures RECENT40 — PANNE ACTIVE.** À 07:06:10 EST, journal structuré vide mais attributs `entryBlockAlert=SENT`, `blockedSince=1795169142988`, soit début réel le 20 novembre 2026 à 05:05:42.988 EST et environ **554 h** de blocage. Health continue d'afficher `lastBatchComplete=false`, `lastProcessedAt=1795168800000`, 63/63 contextes reçus et aucun manquant : réception de contexte ne vaut pas checkpoint repris.
+- RECENT40 trafic : **0 `POST /candles` sur 1 h et 24 h**, et **0 réponse 409** sur ces fenêtres. Il n'y a donc aucun webhook accepté ni rejeté à quantifier, et aucun nombre de trades manqués n'est inventé. Issue #63 toujours ouverte, dernière mise à jour 8 novembre.
+- Notification RECENT40 : `entryBlockAlert=SENT` apparaît toutes les six heures, mais la seule trace Health associée est `[TG-CACHÉ]` et aucun `message_id` Telegram natif n'est présent. La livraison de cette alerte reste **DELIVERY_UNVERIFIED**; ne pas la déclarer reçue.
+- Health général à 07:08 : `OK sources=5/5 positions=27/27 contractConformity=27/27 nativeSL=16/16 noNativeSL=0 executionFailures=0 pipelineStalls=0 critical=0 warning=0 telegram=VERIFIED`. Répartition : RAFALE3 16/16 SL natifs requis-présents; Swing1h 11/11 protégées par contrat dynamique.
+- RAFALE3 : aucun nouveau fill ni stop pendant cette heure; cycles 06:30 16/16 et 07:00 (1 h 29/univers 28, 30 min 16/16) sans signal. `LITUSDT KLINE_INVALID` puis `DONNEES_SAUTEES` persiste sans halt global. La récidive XRP fill→stop de 1,736 s signalée au passage précédent reste l'incident de référence, sans nouvelle occurrence cette heure.
+- Guardian/R20 : `EXECUTION_NOT_READY` CRITICAL et `EXTRA_SOURCE_UNHEALTHY` WARNING persistent; **BOT BLOQUÉ / TRADING IMPOSSIBLE**. Contrôles Control HTTP 401 et aucun `GET /ready` sur 1 h.
+- CONTINUATION : 0 `POST /continuation/webhook` sur 1 h et 24 h; lot 78/78 et fréquence 499 **NON VÉRIFIÉS**.
+- HWR et OUTSIDER : aucun journal métier frais; disponibilité métier non vérifiée malgré SUCCESS.
+- BRIQUES : cycle 06:00 terminé en 157 s, 3 positions, 65 trades fermés, équité 1 284,15 USD; entrées Cassure du bas bloquées par BTC/MM200. OID/reduceOnly natifs non vérifiés.
+- Bande & Cycle : clôtures continues jusqu'à 07:05, `regimeReady=true`, `missing=0`, `real.error=null`; aucun signal, position ou ordre LIVE à 07:00.
+- SNAPBACK : mode RÉEL, équité 623,76 USD, 0 position et 0 stop.
+- DP60 lecture seule : 59 `GET /snapshot` sur la fenêtre, tous 200.
+- Railway/déploiements : aucun nouveau FAILED/CRASHED ni changement staged dans les quatre projets. Coûts : 16,35 USD utilisés (ressources 14,50; agents 1,85), projection 36,81 USD, hard limits 80 USD et 10 USD agents; aucun risque de hard stop sous 24–48 h.
+- Gmail : aucun nouveau courriel Railway de limite, arrêt, ressources ou failure depuis 06:10:23 EST.
+- Hyperliquid officiel : tous systèmes opérationnels, aucun incident le 13 décembre et aucune maintenance planifiée dans les prochaines 24 h.
