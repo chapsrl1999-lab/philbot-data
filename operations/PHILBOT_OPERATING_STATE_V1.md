@@ -4703,3 +4703,26 @@ Contrôle externe strictement en lecture seule de 13:09 à 14:12 EST. Révision 
 - Gmail : aucun nouveau courriel Railway de limite, arrêt de déploiements, ressources ou failure depuis 04:10:54 EST.
 - Hyperliquid officiel : tous systèmes opérationnels, aucun incident le 13 décembre et aucune maintenance planifiée dans les prochaines 24 h; maintenance du 12 décembre terminée.
 - Référentiel : issues #63, #64 et #65 toujours ouvertes sans nouvelle mise à jour; #77 fermée. Aucun nouvel incident matériel ni aggravation confirmée à notifier à 05:11:35 EST.
+
+
+## Garde indépendante — 2026-12-13 06:10:23 EST
+
+- **NOUVEL INCIDENT LIVE — RAFALE3 XRP, Hyperliquid.** Événement réel à 05:30:57.294 EST : `ENTREE_REMPLIE` XRPUSDT 30m, LONG, taille 117, entrée 0,78192, notionnel annoncé 91,79 USD. `STOP_POSE` seulement à 05:30:59.030 EST, soit une fenêtre mesurée de **1,736 s** avec position remplie sans preuve de stop natif.
+- Détection indépendante : première lecture par cette garde à 06:08:21 EST. Health avait sondé à 05:30:37, avant le fill, puis à 05:31:37, après la pose du stop; il est donc resté `OK` et Guardian n'a pas signalé l'intervalle. Cette récidive confirme que le poll minute ne couvre pas le risque événementiel fill→stop.
+- Couverture actuelle confirmée : Health à 06:08 indique `OK sources=5/5 positions=27/27 contractConformity=27/27 nativeSL=16/16 noNativeSL=0 executionFailures=0 pipelineStalls=0 critical=0 warning=0 telegram=VERIFIED`. Répartition actuelle : RAFALE3 16/16 positions avec SL natifs requis-présents; Swing1h 11/11 protégées par contrat dynamique. Ne pas décrire les 27 positions comme ayant toutes un SL natif.
+- Telegram : preuve native `[TG-ENVOYÉ] ... message_id=21494` à 05:31:07 EST pour l'entrée XRP. Aucun défaut de livraison Telegram sur cet événement.
+- Action immédiate recommandée, hors de cette garde lecture seule : intervention de maintenance autorisée sur #64 pour rendre la protection atomique/liée au fill ou démontrer un mécanisme natif équivalent; ajouter une observabilité événementielle indépendante du poll minute. Ne pas rejouer le signal XRP, ne pas modifier ici les ordres, le risque, les stops ou la stratégie.
+- Railway/déploiements : aucun nouveau FAILED/CRASHED ni changement staged sur les quatre projets. Les déploiements prioritaires restent inchangés.
+- RAFALE3 cycles : 05:30 a traité 16/16 avec un signal XRP; 06:00 a traité 29 actifs pour univers 28 en 1 h et 16/16 en 30 min, sans autre signal. `LITUSDT KLINE_INVALID` puis `DONNEES_SAUTEES` persiste sans halt global. Le moteur annonce `ouverts=17` contre 16 positions natives Health, écart de un inchangé.
+- Guardian/R20 : à 06:08, `EXECUTION_NOT_READY` CRITICAL et `EXTRA_SOURCE_UNHEALTHY` WARNING persistent. **BOT BLOQUÉ / TRADING IMPOSSIBLE**; aucun `GET /ready` sur 1 h, uniquement `/monitor` et `/guardian` 200.
+- RECENT40 : panne active inchangée, scan `lastBatchComplete=false`, dernier traitement figé, 63/63 reçus et 0 `POST /candles` sur 1 h et 24 h; aucun 409 observé et aucun nombre de trades manqués déduit. Bilan six heures attendu vers 07:10 EST.
+- CONTINUATION : 0 `POST /continuation/webhook` sur 1 h et 24 h; lot 78/78 et 499 **NON VÉRIFIÉS**.
+- HWR et OUTSIDER : aucun journal métier frais; disponibilité métier non vérifiée malgré SUCCESS.
+- Triple/BloFin : cycle commencé à 06:06:28 EST, terminé à 06:09:41 en 193 s, sous 5 min; 0 ordre et 0 problème de stop.
+- BRIQUES : cycle 05:00 terminé en 158 s, 3 positions, 65 trades fermés, équité 1 284,61 USD; entrées Cassure du bas bloquées par la règle BTC/MM200; OID/reduceOnly natifs toujours non vérifiés.
+- Bande & Cycle : clôtures continues jusqu'à 06:05, `regimeReady=true`, `missing=0`, `real.error=null`; aucun signal, position ou ordre LIVE à 06:00.
+- SNAPBACK : mode RÉEL, équité 623,74 USD, 0 position et 0 stop.
+- DP60 lecture seule : 58 `GET /snapshot` sur la fenêtre, tous 200.
+- Coûts Railway : 16,28 USD utilisés (ressources 14,43; agents 1,85), projection 36,76 USD, hard limits 80 USD et 10 USD agents; aucun risque de hard stop sous 24–48 h.
+- Gmail : aucun nouveau courriel Railway de limite, arrêt, ressources ou failure depuis 05:11:35 EST.
+- Hyperliquid officiel : tous systèmes opérationnels, aucun incident le 13 décembre et aucune maintenance planifiée dans les prochaines 24 h; la fenêtre XRP est démontrée par le runtime PhilBot, non par une panne Hyperliquid annoncée.
