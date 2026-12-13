@@ -4502,3 +4502,20 @@ Contrôle externe strictement en lecture seule de 13:09 à 14:12 EST. Révision 
 - Facturation Railway : **15,51 USD** (15,44 au contrôle précédent), ressources 13,66 USD, agents 1,85 USD, projection 36,22 USD; hard limits usage 80 USD et agents 10 USD. Aucun risque de hard stop dans 24–48 h selon la tendance actuelle. Aucun nouveau courriel Railway de limite, arrêt, ressources ou failure.
 - Hyperliquid officiel : frontend, L1 et API opérationnels; maintenance du 12 décembre terminée; aucune nouvelle fenêtre planifiée dans les prochaines 24 h.
 - Cette garde reste complémentaire et horaire; elle ne garantit ni notification immédiate ni livraison Telegram.
+
+
+## Garde indépendante — 2026-12-12 20:09:25 EST
+
+**Fenêtre contrôlée :** 2026-12-12 19:10–20:09 America/Toronto. Contrôle indépendant depuis ChatGPT, strictement en lecture seule : aucun ordre, replay, réarmement, changement de risque, rollback ou désactivation de protection.
+
+- Les quatre projets Railway restent accessibles. Aucun nouveau déploiement, aucun `FAILED`/`CRASHED` et aucun changement staged.
+- **RAFALE3 / Hyperliquid :** nouvelle entrée SOLUSDT 30 min à 20:01:15 EST, remplie taille 1,53, puis `STOP_POSE` à 20:01:17 EST, déclencheur 53,10715347320503. Health confirme ensuite **24/24 positions contractuelles, 12/12 SL natifs requis**, RAFALE3 12/12 protégées nativement et Swing 12 suivies par contrat. Ne pas résumer en « 24 positions avec SL ». Les clôtures 19:30 et 20:00 ont été traitées sans erreur de cycle; `LITUSDT KLINE_INVALID` persiste sans halt global.
+- Health reste `OK sources=5/5`, zéro échec/stall/critique/warning et `telegram=VERIFIED`. Aucun nouveau `TG-CACHÉ` ni nouvel événement de notification n'apparaît dans cette fenêtre.
+- Guardian conserve exactement les incidents connus R20_HL `EXECUTION_NOT_READY` CRITICAL et `EXTRA_SOURCE_UNHEALTHY` WARNING. **R20_HL reste BOT BLOQUÉ / TRADING IMPOSSIBLE**; 0 GET `/ready` sur 1 h. Les 401 périodiques du retrait Control persistent.
+- RECENT40 #63 reste figé : `lastBatchComplete=false`, `lastProcessedAt=1795168800000`, 63/63 contextes reçus, aucun contexte manquant, 0 POST `/candles` sur 1 h et 24 h. Le bilan six-heures et `DELIVERY_UNVERIFIED` ont été signalés à 19:10 EST; aucune aggravation ni preuve de reprise ne justifie une alerte identique une heure plus tard.
+- BRIQUES RÉEL / BloFin reste à 8 pièces sur 3 cryptos, équité 1 280,36 USD, 3 positions et 65 trades fermés, sans ouverture ni fermeture au cycle de 19:15:48 EST. BRIQUES reste hors Health/Guardian; protections natives individuelles NON VÉRIFIÉES indépendamment, sans aggravation.
+- CONTINUATION : 0 POST `/continuation/webhook` sur 1 h et 24 h; lot 78/78 et fréquence 499 restent NON VÉRIFIÉS. Signer, HWR, OUTSIDER et DP60 n'ont fourni aucun nouveau journal métier.
+- BANDECYCLE reste `regimeReady=true`, `missing=0`, sans position/ordre ni erreur réelle. SNAPBACK/REBOND+ÉLAN reste en mode RÉEL avec 0 position et 0 stop requis.
+- Facturation Railway : **15,58 USD** (15,51 au contrôle précédent), ressources 13,73 USD, agents 1,85 USD, projection 36,26 USD; hard limits usage 80 USD et agents 10 USD. Aucun risque de hard stop dans 24–48 h selon la tendance actuelle. Aucun nouveau courriel Railway de limite, arrêt, ressources ou failure.
+- Hyperliquid officiel : frontend, L1 et API opérationnels; aucun incident le 13 décembre et aucune nouvelle maintenance annoncée dans les prochaines 24 h.
+- Aucun nouveau défaut critique ni aggravation significative depuis l'alerte de 19:10 : pas de notification utilisateur supplémentaire. La garde reste complémentaire et horaire; elle ne garantit ni notification immédiate ni livraison Telegram.
