@@ -4681,3 +4681,25 @@ Contrôle externe strictement en lecture seule de 13:09 à 14:12 EST. Révision 
 - Gmail : aucun nouveau courriel Railway de limite, arrêt de déploiements, ressources ou failure depuis le contrôle de 03:10 EST.
 - Hyperliquid officiel : tous systèmes opérationnels; aucun incident le 13 décembre et aucune maintenance planifiée dans les prochaines 24 h. La maintenance du 12 décembre est terminée.
 - Notifications : `telegram=VERIFIED` côté Health au contrôle courant; aucune nouvelle preuve de défaut de livraison. Aucun nouvel incident matériel ni aggravation confirmée à notifier à 04:10:54 EST.
+
+
+## Garde indépendante — 2026-12-13 05:11:35 EST
+
+- Portée et méthode : contrôle indépendant hors Railway, strictement en lecture seule, des quatre projets demandés, des diagnostics Health/Guardian, des journaux structurés, des flux HTTP, de Gmail Railway et de la page officielle Hyperliquid. Aucun ordre, replay, changement de risque, désactivation de protection ou modification de service.
+- Railway/déploiements : aucun nouveau FAILED/CRASHED ni changement staged sur les services prioritaires. Les identifiants de déploiement restent inchangés; SUCCESS n'est pas utilisé seul pour conclure à la disponibilité métier.
+- Health à 05:08 EST : `OK sources=5/5 positions=27/27 contractConformity=27/27 nativeSL=15/15 noNativeSL=0 executionFailures=0 pipelineStalls=0 critical=0 warning=0 telegram=VERIFIED`. Répartition : RAFALE3 15 positions avec 15/15 SL natifs requis-présents; Swing1h 12 positions protégées par contrat dynamique, et non 27 positions avec SL natifs.
+- RAFALE2_SWING : Health a observé `SOURCE_UNAVAILABLE` à 04:18:41 EST (`sources=4/5`, 15/15 positions RAFALE3 toujours conformes), puis retour à 5/5 et 12/12 Swing protégées à 04:19:31 EST. Guardian a retiré l'avertissement dans le même intervalle. Motif transitoire déjà observé, sans panne active ni exposition non protégée démontrée.
+- RAFALE3/Hyperliquid : aucune nouvelle entrée, fill ou création de stop pendant cette heure. Cycle 04:30 16/16 sans signal; cycle 05:00 : 1 h 29 traités pour univers 28, 30 min 16/16, zéro signal et zéro erreur de cycle. Le différentiel connu `ouverts=16` moteur contre 15 positions natives reste à expliquer. `LITUSDT KLINE_INVALID` a encore produit deux erreurs puis `DONNEES_SAUTEES`, sans halt global.
+- Guardian/R20 : à 05:08 EST, Guardian reste `CRITICAL` avec R20_HL `EXECUTION_NOT_READY` et `EXTRA_SOURCE_UNHEALTHY`; contrôles Control HTTP 401 et aucun trafic `GET /ready` sur 1 h. **BOT BLOQUÉ / TRADING IMPOSSIBLE**. Incident actif inchangé, sans nouvelle aggravation.
+- RECENT40 : incident actif inchangé; `lastBatchComplete=false`, dernier traitement figé à `1795168800000`, 63/63 reçus, aucun contexte manquant mais checkpoint non repris. 0 `POST /candles` sur 1 h et 24 h; aucun 409 dans ces fenêtres. Aucun nombre de trades manqués n'est déduit. Prochain bilan six heures attendu vers 07:10 EST.
+- CONTINUATION : aucun journal de cycle et 0 `POST /continuation/webhook` sur 1 h et 24 h; lot 78/78 et fréquence 499 restent **NON VÉRIFIÉS**. Les 60 requêtes de l'heure sont uniquement des `GET /blofin/diag-positions` 200.
+- HWR et OUTSIDER : déploiements inchangés mais aucun journal métier frais; les deux clôtures saines, `PREPARED_RUNTIME` et `ordersPossible` restent non vérifiés, sans déclaration de bon fonctionnement sur SUCCESS seul.
+- Triple/BloFin : chargement de 110 actifs commencé à 05:06:25 EST et terminé à 05:09:38 EST en 193 s, sous le seuil critique de 5 minutes; 0 ordre, 0 position/stops natifs et aucun problème de stop dans ce cycle.
+- BRIQUES : cycle 04:00 terminé; 3 positions, 65 trades fermés, équité 1 282,09 USD et nouvelles entrées bloquées par la règle BTC/MM200. Service toujours hors couverture Health/Guardian; OID et reduceOnly natifs non vérifiés.
+- Bande & Cycle : clôtures 5 min continues jusqu'à 05:05, `regimeReady=true`, `missing=0`, `real.error=null`; aucun signal, position ou ordre LIVE à 05:00.
+- SNAPBACK : mode RÉEL, équité 623,77 USD, 0 position et 0 stop au contrôle.
+- DP60 lecture seule : 60 `GET /snapshot` sur 1 h, tous 200; aucune nouvelle anomalie d'exécution prouvée.
+- Coûts Railway : usage courant 16,21 USD (ressources 14,36; agents 1,85), projection 36,72 USD, limites 80 USD et 10 USD agents; hausse de 0,07 USD depuis le passage précédent et aucun risque de hard stop dans les prochaines 24–48 h d'après le relevé actuel.
+- Gmail : aucun nouveau courriel Railway de limite, arrêt de déploiements, ressources ou failure depuis 04:10:54 EST.
+- Hyperliquid officiel : tous systèmes opérationnels, aucun incident le 13 décembre et aucune maintenance planifiée dans les prochaines 24 h; maintenance du 12 décembre terminée.
+- Référentiel : issues #63, #64 et #65 toujours ouvertes sans nouvelle mise à jour; #77 fermée. Aucun nouvel incident matériel ni aggravation confirmée à notifier à 05:11:35 EST.
