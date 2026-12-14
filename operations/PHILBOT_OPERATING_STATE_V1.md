@@ -4913,7 +4913,7 @@ Contrôle Railway/Gmail/GitHub/Statuspage en lecture seule. Aucun ordre, stop, v
 Escalade à retenir à ce passage : scan Recent40/Health figé depuis le 20 nov. malgré les logs agrégés OK; R20 reste bloqué comme incident connu #97. Aucun ordre ni correctif appliqué.
 
  
-## Garde externe indépendante — 2026-12-14 01:10Z (2026-12-13 20:10 America/Toronto)
+## Garde externe indépendante — 2026-12-14 01:08:03Z (2026-12-13 20:08:03 America/Toronto)
 
 Contrôle Railway/Gmail/GitHub/Statuspage en lecture seule. Aucun ordre, bot, variable, déploiement, volume, protection, replay ni limite de facturation modifié. Mise à jour limitée à ce journal de reprise.
 
@@ -4929,3 +4929,6 @@ Contrôle Railway/Gmail/GitHub/Statuspage en lecture seule. Aucun ordre, bot, va
 - Facturation live Railway : période 04/12/2026 00:51:47Z–04/01/2027 00:51:47Z; usage 17.24 USD (ressources 15.39, agents 1.85), facture courante 17.24 USD, projection 37.45 USD; soft limit 5 USD, hard limit 80 USD, hard agents 10 USD. Hard stop non imminent selon le relevé live; ancien cap 55 USD et alertes précédentes ne sont pas le cap courant. Factures précédentes payées : 68.30 USD (04/11–04/12) et 71.91 USD (04/10–04/11). Gmail (7 jours) : avis usage à 10.03 USD le 10 déc., soft-limit 5.02 USD le 7 déc.; aucun nouveau mail de hard-stop, arrêt, ressources ou failure. Les avis ne remplacent pas le relevé live.
 - Hyperliquid Statuspage officielle consultée : All Systems Operational; aucun incident le 13 déc.; maintenance du 12 déc. 08:00–08:20Z terminée; aucune fenêtre planifiée dans les 24 h visibles.
 - Tickets #63, #64, #65, #97 restent ouverts; #77 fermé. #63 et #97 restent des blocages actifs connus, bilan de persistance après >6 h; #65 reste le dossier historique Phoenix et ne prouve pas une réinitialisation de ces SHADOW à ce passage. Aucun nouveau défaut LIVE P0 distinct, aucune position exposée sans stop confirmée, aucun hard stop ni panne généralisée. Aucun push urgent déclenché dans cette exécution : notifications de l'automatisation non activées; DELIVERY_UNVERIFIED pour Guardian demeure explicitement non résolu.
+
+
+Précision de provenance Health pour la garde du 14 décembre : Railway deployment bb431995-1065-44b9-85a9-7c6ead75e2a8 installe exactement le commit GitHub d22610287b51949f1ecb0731847a371ac1a5ddd5 sur feat/health-poste-telegram-20261114. Le message du commit annonce 199/199 tests; fetch_commit confirme l'objet SHA, mais aucun workflow GitHub push n'est associé. Les deux cycles métier post-déploiement observés dans les logs restent le contrôle runtime, pas une preuve indépendante de la suite complète.
