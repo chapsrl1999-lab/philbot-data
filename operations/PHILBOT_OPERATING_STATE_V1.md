@@ -5037,3 +5037,38 @@ Contrôle externe Railway/Gmail/GitHub/Hyperliquid, lecture seule des bots et se
 - Tickets #63, #64, #65 et #97 relus : #63, #64 et #97 ouverts; #65 ouvert et historique Phoenix. Les blocages RECENT40 et R20 restent actifs et connus, sans preuve de correction. Telegram Guardian : aucune preuve native message_id relevée dans cette fenêtre; livraison reste DELIVERY_UNVERIFIED, sans nouveau défaut distinct prouvé.
 
 Aucune nouvelle panne P0 distincte, aucun hard stop, aucune exposition sans stop native confirmée et aucune coupure généralisée établis dans ce passage. Aucun push urgent déclenché; les incidents connus #63/#97 ne sont pas renotifiés à l'identique avant le bilan périodique. Surveillance indépendante partiellement indisponible pour R20 positions/stops natifs, readiness Hybrid/Outsider, lot/webhook CONTINUATION, et métriques POST /candles sans échantillons. Ces lacunes ne sont pas assimilées à une panne additionnelle.
+
+
+## Garde externe indépendante — 2026-12-14 06:09 EST (11:09Z)
+
+Contrôle Railway/Gmail/GitHub/Statuspage en lecture seule. Aucun ordre, stop, variable, service, déploiement, volume, stratégie, compte, limite ou replay modifié. Seul ce dossier d'exploitation est consigné.
+
+### Inventaire et disponibilité
+- Inventaire : zesty-learning 23 services, DP60 4, R20 1, Recent40 1. Les quatre projets sont accessibles. Les services prioritaires présents sont ONLINE/SUCCESS, sans échec de déploiement récent signalé sur 24h. PendingWork zesty et R20 ne décrit aucun changement; aucune mutation live n'en est déduite.
+- philbot-snapback-v10r1 absent de l'inventaire. Aucun service nommé exactement rafale2-blofin-dp60 dans DP60 (triple-blofin, philbot-dp60-readonly, philbot-suivi, triple-relay). philbot-personal-snapshots reste OFFLINE/cronFailed, auxiliaire déjà connu.
+
+### Health et Guardian
+- Health à 11:08:15Z : OK, sources=5/5, positions=26/26, conformité=26/26, nativeSL=17/17, noNativeSL=0, executionFailures=0, pipelineStalls=0, critical=0, warning=0, Telegram=VERIFIED. RAFALE3 17/17 et RAFALE2_SWING/BloFin 9/9 suivies/protégées. Ce résumé ne certifie pas OID/trigger/reduceOnly natifs individuellement.
+- Guardian à 10:55:21Z : CRITICAL, source=ok, 1 CRITICAL et 1 WARNING actifs : EXECUTION_NOT_READY R20_HL/Hyperliquid et EXTRA_SOURCE_UNHEALTHY. PhilBot Control retraits HTTP 401 à 11:05:15Z. R20 est un blocage déjà connu (#97), sans nouvelle cause ni preuve de rétablissement : BOT BLOQUÉ / TRADING IMPOSSIBLE pour les nouvelles entrées. Logs runtime R20 non retournés; positions/stops natifs individuels NON VÉRIFIÉS. Les endpoints /monitor et /guardian répondent en 200; taux /ready 1h/24h NON VÉRIFIÉS (aucune série /ready retournée).
+
+### RECENT40 — nouvelle preuve de progression incomplète
+- Service ONLINE/SUCCESS, mais aucun log runtime retourné. Les métriques HTTP n'ont fourni aucune série POST /candles sur 1h/24h ni POST global; cela ne signifie ni zéro acceptation ni zéro rejet. feedConflict/checkpoint et taux d'acceptation NON VÉRIFIÉS.
+- Health [PHILBOT-HEALTH][SCAN] à 11:08:15.377Z : lastBatchComplete=false, cadence 900000 ms, grace 300000 ms, receivedContexts=63, expectedContexts=63, missingContexts=[]. lastProcessedAt=1795168800000 (2026-11-20 10:00:00Z), lastReceivedAt=1797246481566 (2026-12-14 11:08:01.566Z). Donc 63 contextes récemment reçus, mais aucune clôture/complétion démontrée depuis environ 24 jours. Health marque pourtant RECENT40 ok=true et le résumé global OK.
+- Nouvelle preuve d'un défaut de progression/anti-silence Health, à escalader via #63/#64. Ne prouve pas 63 trades manqués ni une ingestion 4xx. L'ancien état indiquait une pause volontaire des entrées; le mode d'exécution courant n'a pas été relu par endpoint métier ce passage. Scan incomplet / trading courant NON VÉRIFIÉ (historiquement désactivé). Action de maintenance : comparer checkpoint/ledger et frontière attendue, confirmer mode de pause et état du modèle en lecture seule; aucun replay ni déverrouillage.
+
+### Autres moteurs
+- RAFALE3 : clôtures 30m/1h observées autour de 11:00Z; 16/16 en 30m, 29 actifs traités pour univers 28 en 1h, erreurs=0; une donnée LITUSDT rejetée KLINE_INVALID à 11:01–11:02Z, isolée. Health 17/17 agrégé.
+- Bande/Cycle BloFin : régime prêt, missing=0, 0 position réelle signalée par le moteur à 11:05Z; pas une lecture native.
+- Signer/CONTINUATION : ONLINE, mais aucun log runtime courant retourné. 78/78 strict, 499 et lastBatchStrictComplete NON VÉRIFIÉS.
+- Hybrid et Outsider ONLINE, mais logs métier courants non retournés; readiness métier et protections individuelles NON VÉRIFIÉES. R20 runtime logs également indisponibles.
+
+### Gmail, facturation et marché
+- Avis Railway du 10 déc. 20:28:07Z : usage 10,03 USD. Avis support du 7 déc. 08:14:51Z : 5,02 USD, soft limit 5 USD atteint, cycle se terminant le 4 janv. 2027. Écart affiché +5,01 USD entre les avis, sans projection fiable. Aucun nouveau mail hard-stop, arrêt de déploiements, warning ressources ou failure postérieur au 10 déc. dans la recherche. Hard limit actuel et usage facturé direct NON VÉRIFIÉS; le soft limit n'est pas le hard cap.
+- Railway get-usage refusé (« Usage queries are not enabled ») : relevé FinOps courant indisponible. Ne pas réutiliser les anciens hard caps 55/80 USD.
+- Statuspage Hyperliquid : All Systems Operational; aucun incident le 14 déc.; maintenance du 12 déc. terminée; aucune fenêtre planifiée visible dans les 24h. https://hyperliquid.statuspage.io/.
+- Issues #63, #64, #65 et #97 restent ouvertes selon les lectures effectuées; #97 R20 est connu et non renotifié comme incident neuf.
+
+### Conclusion
+- Nouvelle anomalie : RECENT40 lastBatchComplete=false et lastProcessedAt figé au 20 nov. malgré 63/63 contextes reçus le 14 déc.; Health indique à tort ok=true. Début réel au plus tard 20 nov. 10:00Z; première détection indépendante 14 déc. 11:08:15Z (06:08:15 EST). Pas de preuve de trades manqués; entrées historiquement en pause volontaire.
+- R20 demeure BOT BLOQUÉ / TRADING IMPOSSIBLE, incident connu #97. Pas de preuve nouvelle d'exposition sans stop, de coupure générale, de hard stop ou de défaut Telegram nouveau.
+- Surveillance indépendante partiellement indisponible pour logs Signer/R20/Hybrid/Outsider, HTTP Recent40 /candles, facturation courante et preuves natives individuelles. Défaut d'accès connecteur non imputé aux bots. Aucun signal périmé rejoué, aucune réparation automatique supposée, aucune mutation de trading/protection.
