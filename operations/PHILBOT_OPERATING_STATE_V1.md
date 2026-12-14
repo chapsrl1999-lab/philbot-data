@@ -4985,3 +4985,20 @@ Contrôle Railway/Gmail/Hyperliquid en lecture seule. Aucun ordre, bot, variable
 - #63 et #97 restent les blocages connus. Aucun nouvel incident P0 distinct, aucune panne généralisée, aucun stop absent démontré. Livraison Telegram Guardian sans message_id natif prouvé; DELIVERY_UNVERIFIED distinct de telegram=VERIFIED agrégé Health.
 
 Surveillance indépendante partiellement indisponible : usage/cap non lisible, R20 runtime et snapshots natifs inaccessibles, POST /candles sans échantillons, batch/webhook CONTINUATION non prouvés. Ces lacunes ne sont pas assimilées à des pannes supplémentaires.
+
+
+## Garde indépendante — 2026-12-14 06:08Z (01:08 America/Toronto)
+
+Contrôle Railway/Gmail/Hyperliquid en lecture seule. Aucun ordre, bot, variable, configuration, déploiement, volume, replay ou plafond modifié.
+
+- Inventaires production reconfirmés : zesty-learning 23 services, DP60 4, R20 1, Recent40 1; aucun patch staged. Volumes Health/Guardian/Signer/RAFALE3/BloFin/Hybrid/Outsider/R20/Recent40 montés. DP60 exact rafale2-blofin-dp60 absent; philbot-dp60-readonly sans volume, volume rafale2-blofin-dp60-data détaché. Snapback exact absent, Rebond/Elan présent et monté.
+- Health jusqu'à 06:03Z : 5/5 sources, 28/28 positions contractuelles, 17/17 SL natifs requis, 0 executionFailures/pipelineStalls, résumé OK. Périmètre ne couvre pas R20 ni CONTINUATION/Hybrid/Outsider. Scan RECENT40 demeure lastBatchComplete=false, 63/63 reçus, missing=[], lastProcessedAt figé au 20 nov. 10:00Z, tandis que lastReceivedAt avance. #63 demeure panne active connue.
+- Guardian 05:55:10Z : status=CRITICAL, active=2; R20_HL/HYPERLIQUID EXECUTION_NOT_READY CRITICAL + EXTRA_SOURCE_UNHEALTHY WARNING. PhilBot Control retrait HTTP401 à 06:05:04Z. R20 reçoit des GET /monitor et /guardian 200 (180 2xx/1h, 0 4xx/5xx), mais aucune preuve de readiness métier ni snapshot positions/stops natifs; logs métier non disponibles. BOT BLOQUÉ / TRADING IMPOSSIBLE pour nouvelles entrées R20. Incident #97/#64 déjà connu, aucune nouvelle preuve de stop absent.
+- Recent40 : événement structuré à 06:06:16Z, message vide, attributs entryBlockAlert=SENT et blockedSince=1795169142988. POST /candles http_requests retourne 0 buckets/0 requête sur 1h et 24h : taux d'acceptation non calculable; ne pas interpréter comme nombre de 409 ou trades manqués. #63 inchangé.
+- RAFALE3 : clôture 1h 06:00Z 29/29 (univers 28), erreurs=0, 30m 16/16 erreurs=0, 19 positions affichées. LITUSDT KLINE_INVALID rejeté et sauté. Health reste à 17 positions RAFALE3 : écart de 2 à réconcilier; aucun stop absent démontré, OID/trigger/reduceOnly de toutes les positions non vérifiés individuellement.
+- Signer/CONTINUATION : aucune ligne runtime sur la fenêtre consultée; lot strict 78/78, POST webhook et 499 NON VÉRIFIÉS. BloFin bande/cycle : derniers diagnostics antérieurs regimeReady=true, missing=0, 77 trades fictifs; compte natif/stops non prouvés.
+- Gmail : aucun courriel Railway correspondant depuis le 13 déc. get_usage refusé par permissions (« Usage queries are not enabled for this account »); coûts et hard limit actuels NON VÉRIFIÉS, pas de hard stop confirmé.
+- Hyperliquid Statuspage officielle : All Systems Operational, aucun incident le 14 déc., aucune maintenance dans les 24 h à venir; maintenance du 12 déc. terminée. Source https://hyperliquid.statuspage.io/.
+- Aucun nouvel incident P0 distinct, aucune exposition sans stop confirmée. Telegram Guardian toujours DELIVERY_UNVERIFIED faute de message_id natif; telegram=VERIFIED Health ne prouve pas la livraison de Guardian.
+
+Surveillance indépendante partiellement indisponible : coût/cap live, runtime R20 et positions/stops natifs, métriques POST /candles sans échantillons, preuve batch/webhook CONTINUATION et OID natifs RAFALE3 non accessibles dans ce passage. Les incidents #63 et #97 restent actifs et connus; aucune alerte répétitive envoyée.
